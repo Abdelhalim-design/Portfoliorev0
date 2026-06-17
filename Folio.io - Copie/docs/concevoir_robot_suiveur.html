@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concevoir - Robot Suiveur | Portfolio GEII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --primary-light: #3385FF;
+            --secondary: #00D9FF;
+            --accent: #FFB800;
+            --success: #00E676;
+            --purple: #7C3AED;
+            --pink: #EC4899;
+            
+            --dark: #0A0E27;
+            --dark-secondary: #151B35;
+            --dark-tertiary: #1F2843;
+            --gray: #8B92B0;
+            --gray-light: #C4C9E0;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--gray-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== BACKGROUNDS ===== */
+        .particles-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float-particle 20s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(100px, -100px); }
+            50% { transform: translate(-50px, -200px); }
+            75% { transform: translate(150px, -150px); }
+        }
+
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .spotlight {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.5);
+            backdrop-filter: blur(40px) saturate(180%);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 14, 39, 0.95);
+            box-shadow: 0 8px 32px rgba(0, 102, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo::before {
+            content: '⚡';
+            font-size: 1.8rem;
+            animation: pulse 2s infinite;
+            -webkit-text-fill-color: currentColor;
+            background: none;
+            filter: drop-shadow(0 0 10px rgba(0, 102, 255, 0.5));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.8; }
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.3rem;
+            color: var(--gray-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.3), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--white);
+            background: rgba(0, 102, 255, 0.15);
+            box-shadow: 0 0 25px rgba(0, 102, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 1rem);
+            left: 0;
+            min-width: 360px;
+            background: rgba(21, 27, 53, 0.98);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 20px;
+            padding: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-15px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .dropdown-title::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            padding: 0.9rem 1.1rem;
+            color: var(--gray-light);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            transform: scaleY(0);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .dropdown-link:hover {
+            background: rgba(0, 102, 255, 0.15);
+            color: var(--white);
+            transform: translateX(10px);
+        }
+
+        .dropdown-link:hover::before {
+            transform: scaleY(1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 0.7rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(0, 102, 255, 0.1);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 140px 2rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(0, 217, 255, 0.2));
+            border: 2px solid rgba(0, 102, 255, 0.4);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--purple));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 6s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: linear-gradient(135deg, rgba(21, 27, 53, 0.9), rgba(31, 40, 67, 0.9));
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--purple));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 102, 255, 0.6);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.4);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-light);
+            margin: 2.5rem 0 1.5rem;
+            font-weight: 700;
+        }
+
+        .card h4 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+            font-weight: 600;
+        }
+
+        /* ===== BADGES ===== */
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(0, 102, 255, 0.15);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary-light);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            background: rgba(0, 102, 255, 0.25);
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .badge.competence {
+            background: rgba(124, 58, 237, 0.15);
+            border-color: rgba(124, 58, 237, 0.3);
+            color: var(--purple);
+        }
+
+        /* ===== TABLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: rgba(10, 14, 39, 0.5);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        thead {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(0, 217, 255, 0.2));
+        }
+
+        th {
+            padding: 1.2rem;
+            text-align: left;
+            color: var(--white);
+            font-weight: 700;
+            border-bottom: 2px solid rgba(0, 102, 255, 0.3);
+        }
+
+        td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+            color: var(--gray-light);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(0, 102, 255, 0.08);
+        }
+
+        /* ===== IMAGES ===== */
+        img {
+            max-width: 70%;
+            width: 100%;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 16px;
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 102, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        img:hover {
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.4);
+        }
+
+        /* Images dans une grille et tableaux gardent leur taille */
+        .image-grid img,
+        table img {
+            max-width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            img {
+                max-width: 90%;
+            }
+        }
+
+        .image-caption {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* ===== CODE & DETAILS ===== */
+        details {
+            background: rgba(10, 14, 39, 0.6);
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+
+        details:hover {
+            border-color: rgba(0, 102, 255, 0.4);
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--primary-light);
+            padding: 0.5rem;
+            user-select: none;
+            font-size: 1.1rem;
+        }
+
+        summary:hover {
+            color: var(--secondary);
+        }
+
+        pre {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--primary-light);
+            line-height: 1.6;
+        }
+
+        /* ===== BLOCKQUOTE ===== */
+        blockquote {
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem 2rem;
+            background: rgba(0, 102, 255, 0.1);
+            border-radius: 0 12px 12px 0;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--gray-light);
+            box-shadow: 0 5px 20px rgba(0, 102, 255, 0.2);
+        }
+
+        /* ===== LISTS ===== */
+        ul, ol {
+            padding-left: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        li {
+            margin: 0.8rem 0;
+            color: var(--gray-light);
+            line-height: 1.8;
+        }
+
+        /* ===== BILAN ===== */
+        .bilan {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.15), rgba(124, 58, 237, 0.15));
+            border: 2px solid rgba(0, 102, 255, 0.4);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 4rem 0;
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        }
+
+        .bilan h2 {
+            color: var(--white);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.5);
+            z-index: 999;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.7);
+        }
+
+        .scroll-to-top::before {
+            content: '↑';
+            font-size: 1.8rem;
+            color: var(--white);
+            font-weight: 900;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(10, 14, 39, 0.98);
+                backdrop-filter: blur(40px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                transform: translateX(100%);
+                transition: all 0.4s ease;
+                height: calc(100vh - 80px);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                transform: translateX(0);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+                padding: 0;
+            }
+
+            .nav-item.open .dropdown {
+                max-height: 1000px;
+                padding: 1.2rem;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 120px 1.5rem 3rem;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            border: 2px solid var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--primary-light), var(--secondary));
+            box-shadow: 0 0 10px var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particles Background -->
+    <div class="particles-background" id="particles"></div>
+
+    <!-- Grid Background -->
+    <div class="grid-background"></div>
+
+    <!-- Spotlight -->
+    <div class="spotlight" id="spotlight"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">AZ.GEII</a>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a href="referenciel.html" class="nav-link">Référentiel</a>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link active">
+                        Projets
+                        <span>▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <div class="dropdown-title">📌 1ère année</div>
+                        <a href="Pompe.html" class="dropdown-link">💧 Station de Pompage</a>
+                        <a href="Robot_suiveur.html" class="dropdown-link">🤖 Robot Suiveur</a>
+                        <a href="sae_drone.html" class="dropdown-link">🚁 Moteur de Drone</a>
+                        <a href="sae_snake.html" class="dropdown-link">🎮 Jeu Snake</a>
+                    </div>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">
+                        Expérience
+                        <span>▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <a href="projet_realiser.html" class="dropdown-link">🏆 Projets Perso</a>
+                        <a href="competence_aquise.html" class="dropdown-link">🔧 Compétences</a>
+                        <a href="alternace.html" class="dropdown-link">💼 Expérience Pro</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <div class="hero-badge">
+                <span class="gradient-text">🤖 PARTIE CONCEVOIR - Compétence C1</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="gradient-text">Robot Suiveur de Ligne</span>
+            </h1>
+            <p class="hero-subtitle">SAE HC-LineBoT - Conception complète d'un robot autonome</p>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Objectif du Projet</h2>
+            <p>Cette page présente toutes les étapes de <strong>conception</strong> réalisées durant le projet SAE HC-LineBoT : de l'analyse fonctionnelle jusqu'à la fabrication du prototype. Elle met en valeur la <strong>compétence C1</strong> du référentiel BUT GEII.</p>
+            
+            <div class="badge-group">
+                <span class="badge competence">💡 Compétence C1</span>
+                <span class="badge">📚 Physique appliquée</span>
+                <span class="badge">⚡ Électronique</span>
+                <span class="badge">💻 Informatique embarquée</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📅 Planning du Projet</h2>
+            <img src="images/sae robot/planingf de la sae.png" alt="Planning SAE">
+            <p class="image-caption">Répartition des 6 séances - Organisation méthodique du travail</p>
+            
+            <blockquote>
+                📝 Cette planification m'a appris à structurer un projet dans le temps et à gérer les priorités : conception, tests, programmation.
+            </blockquote>
+        </div>
+
+        <div class="card">
+            <h2>📋 Analyse Fonctionnelle</h2>
+            
+            <img src="images/sae robot/chasis.jpg" alt="Châssis du robot">
+            <p class="image-caption">Châssis du robot - Identification des fonctions essentielles</p>
+
+            <h3>📊 Fonctions Principales</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonction</th>
+                        <th>Description</th>
+                        <th>Critère de Performance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>FP1</strong></td>
+                        <td>Se déplacer sur un trajet noir</td>
+                        <td>Vitesse min. 10 cm/s</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FP2</strong></td>
+                        <td>Détecter la ligne noire</td>
+                        <td>Capteur IR, distance < 1 cm</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FP3</strong></td>
+                        <td>Réagir aux capteurs, contrôler LEDs</td>
+                        <td>Temps de réaction < 200 ms</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="badge-group">
+                <span class="badge competence">💡 Compétence C1a - Analyse fonctionnelle</span>
+                <span class="badge">📚 Physique appliquée</span>
+                <span class="badge">⚙️ Automatisme</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔍 Étude Technique & Choix des Composants</h2>
+            
+            <h3>⚙️ Moteur DC - Analyse et Sélection</h3>
+            <img src="images/sae robot/moteur.png" alt="Moteur DC">
+            
+            <p>Caractéristiques du moteur sélectionné :</p>
+            <ul>
+                <li><strong>Tension nominale :</strong> 6V</li>
+                <li><strong>Vitesse :</strong> 300 tr/min</li>
+                <li><strong>Couple :</strong> 157 mN·m</li>
+            </ul>
+
+            <blockquote>
+                📝 La lecture de la datasheet m'a permis de choisir un composant adapté en fonction du couple et de la vitesse requis.
+            </blockquote>
+
+            <h3>📍 Fonction FP1 - Mouvement</h3>
+            <img src="images/sae robot/fonction fp1.png" alt="Schéma FP1">
+            
+            <p>Ce schéma représente la chaîne de mouvement du robot :</p>
+            <ul>
+                <li>Association moteur / roues</li>
+                <li>Justification du choix du couple</li>
+                <li>Dimensionnement des résistances</li>
+            </ul>
+
+            <h3>📍 Fonction FP2 - Détection</h3>
+            <img src="images/sae robot/fonction_fp2.png" alt="Schéma FP2">
+            
+            <p>Le capteur infrarouge détecte le contraste noir/blanc :</p>
+            <ul>
+                <li>Principe de fonctionnement par réflexion</li>
+                <li>Branchement en pont diviseur de tension</li>
+                <li>Calibration de la distance de détection</li>
+            </ul>
+
+            <div class="badge-group">
+                <span class="badge competence">💡 Compétence C1b - Choix technique</span>
+                <span class="badge">📐 Mathématiques</span>
+                <span class="badge">🔬 Physique</span>
+                <span class="badge">🌐 Anglais technique</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📐 Calculs & Dimensionnement</h2>
+            
+            <details>
+                <summary><strong>📊 Voir les calculs détaillés</strong></summary>
+                <div style="margin-top: 1.5rem;">
+                    <h4>🔹 Courant pour couple maximum</h4>
+                    <pre><code>I = C / k = 157 × 10⁻³ / 0,436 ≈ 0,36 A</code></pre>
+
+                    <h4>🔹 Vitesse à 3,7V</h4>
+                    <pre><code>V₃,₇V = 300 × (3,7 / 6) = 185 tr/min</code></pre>
+
+                    <h4>🔹 Résistance pour LED</h4>
+                    <pre><code>R = (3,7 - 1,7) / 0,005 = 400 Ω
+Valeur normalisée : 470 Ω</code></pre>
+
+                    <h4>🔹 Résistances capteurs</h4>
+                    <pre><code>R1 = (3,7 - 1,1) / 20×10⁻³ = 130 Ω
+R2 ≈ 8 kΩ (pont diviseur)
+R7 = R8 = (3,7 - 0,6) / 0,005 = 620 Ω → 680 Ω</code></pre>
+                </div>
+            </details>
+
+            <h3>🧪 Prototype sur Labtech</h3>
+            <img src="images/sae robot/prototype.png" alt="Prototype">
+            <p class="image-caption">Test du pont diviseur de tension et validation des valeurs calculées</p>
+
+            <div class="badge-group">
+                <span class="badge competence">💡 Compétence C1b - Réalisation prototype</span>
+                <span class="badge">⚡ Électronique TP</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🖥️ Conception Électronique - KiCad</h2>
+            
+            <h3>📸 Schéma de Test</h3>
+            <div class="image-grid">
+                <div>
+                    <img src="images/sae robot/image_fs34.png" alt="Schéma test">
+                    <p class="image-caption">Schéma de validation</p>
+                </div>
+                <div>
+                    <img src="images/sae robot/KIkad2.jpg" alt="Routage">
+                    <p class="image-caption">Routage partiel</p>
+                </div>
+            </div>
+
+            <h3>📸 Routage Final</h3>
+            <img src="images/sae robot/optimisation_kikad.png" alt="Vue 3D PCB">
+            <p class="image-caption">Routage double face avec placement optimisé des composants</p>
+
+            <h3>📸 Schéma Complet</h3>
+            <img src="images/sae robot/schema final kikad.jpg" alt="Schéma final">
+
+            <blockquote>
+                📝 Le routage en double face m'a appris à optimiser l'espace disponible et à minimiser les croisements de pistes.
+            </blockquote>
+
+            <div class="badge-group">
+                <span class="badge competence">💡 Compétence C1b - Traduction schéma ↔ PCB</span>
+                <span class="badge">⚡ Électronique</span>
+                <span class="badge">🖥️ CAO</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔧 Fabrication de la Carte</h2>
+            
+            <h3>📸 Outils de Soudure</h3>
+            <img src="images/sae robot/Fer_souder.png" alt="Fer à souder">
+            <p class="image-caption">Équipement de soudure : fer, pompe à dessouder, pinces de précision</p>
+
+            <h3>📸 Plan d'Implantation</h3>
+            <img src="images/aplan.png" alt="Plan d'implantation">
+            <p class="image-caption">Guide pour le positionnement des composants</p>
+
+            <h3>📸 Carte Finale</h3>
+            <img src="images/sae robot/pcb_finaljpg.jpg" alt="Carte finale">
+            <p class="image-caption">Circuit complet assemblé et fonctionnel</p>
+
+            <blockquote>
+                🛠️ Cette étape pratique a renforcé ma maîtrise de la soudure et m'a appris l'importance de la rigueur dans l'assemblage.
+            </blockquote>
+
+            <div class="badge-group">
+                <span class="badge competence">💡 Compétence C1c - Réalisation matérielle</span>
+                <span class="badge">⚡ Électronique</span>
+                <span class="badge">🔬 Physique appliquée</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💻 Programmation Embarquée</h2>
+            
+            <p>Développement du code avec <strong>MPLAB X</strong> et la bibliothèque <strong>RSL_lib</strong>.</p>
+
+            <h3>🧾 Logique du Programme</h3>
+            <ul>
+                <li>Attente via bouton poussoir</li>
+                <li>Lecture des capteurs IR</li>
+                <li>Contrôle différentiel des moteurs</li>
+                <li>Gestion des LEDs de débogage</li>
+                <li>Rotation finale 360° (bonus)</li>
+            </ul>
+
+            <h3>🔄 Algorithme Principal</h3>
+            <pre><code>void main() {
+    init_capteurs();
+    
+    // Attente démarrage
+    while (!bouton_poussoir()) { }
+    __delay_ms(5000);
+    
+    // Boucle principale
+    while (1) {
+        lire_capteurs();
+        controler_moteurs();
+        afficher_etat_leds();
+        
+        if (fin_de_course) break;
+    }
+    
+    rotation_360();
+}</code></pre>
+
+            <details>
+                <summary><strong>🔍 Voir le code complet avec explications</strong></summary>
+                <div style="margin-top: 1.5rem;">
+                    <pre><code>// Attente bouton poussoir
+while (BP_GetValue() != 0) { }
+__delay_ms(5000);
+
+// Démarrage progressif
+avance_robot(160);
+
+while (1) {
+    // Capteur droit=blanc, gauche=noir → tourner gauche
+    if (lire_capteur_droit() == 0 && lire_capteur_gauche() == 1) {
+        tourne_gauche_robot(100);
+        allume_LED_V();
+        eteindre_LED_R();
+    }
+    
+    // Capteur droit=noir, gauche=blanc → tourner droite
+    if (lire_capteur_droit() == 1 && lire_capteur_gauche() == 0) {
+        tourne_droite_robot(100);
+        eteindre_LED_V();
+        allume_LED_R();
+    }
+    
+    // Les deux capteurs sur blanc → avancer
+    if (lire_capteur_droit() == 0 && lire_capteur_gauche() == 0) {
+        avance_robot(230);
+        allume_LED_R();
+        allume_LED_V();
+    }
+    
+    // Détection fin de parcours
+    if (lire_capteur_lateral() == 1) {
+        break;
+    }
+}
+
+// Arrêt et rotation finale
+avance_robot(0);
+__delay_ms(1000);
+tourne_droite_robot(180);
+__delay_ms(3600);</code></pre>
+                </div>
+            </details>
+
+            <img src="images/sae robot/codage_final.png" alt="Code final">
+            <p class="image-caption">Capture du code dans MPLAB X</p>
+
+            <div class="badge-group">
+                <span class="badge competence">💡 Compétence C1b - Programmation embarquée</span>
+                <span class="badge">💻 Informatique</span>
+                <span class="badge">⚙️ Automatisme</span>
+            </div>
+        </div>
+
+        <div class="bilan">
+            <h2>📝 Bilan Personnel - Partie CONCEVOIR</h2>
+            
+            <p>Durant cette phase de conception du robot suiveur de ligne, j'ai appris à <strong>structurer un projet complet</strong> en plusieurs étapes méthodiques :</p>
+            
+            <ul>
+                <li><strong>Analyse fonctionnelle</strong> : Identifier les besoins et contraintes du système</li>
+                <li><strong>Choix techniques</strong> : Sélectionner les composants adaptés via datasheets</li>
+                <li><strong>Dimensionnement</strong> : Calculer les valeurs de résistances et vérifier la cohérence</li>
+                <li><strong>CAO électronique</strong> : Concevoir et router un PCB fonctionnel</li>
+                <li><strong>Fabrication</strong> : Réaliser la soudure avec précision</li>
+                <li><strong>Programmation</strong> : Développer un code embarqué structuré</li>
+            </ul>
+
+            <blockquote>
+                Ce projet m'a permis de <strong>relier théorie et pratique</strong> en appliquant les connaissances de plusieurs matières (électronique, informatique, physique) dans un système concret et fonctionnel.
+            </blockquote>
+
+            <p style="margin-top: 1.5rem;">J'ai particulièrement apprécié l'aspect <strong>itératif</strong> du projet : tester, ajuster, corriger. Cette méthodologie est essentielle dans le métier d'ingénieur GEII.</p>
+        </div>
+
+        <div class="card">
+            <h2>📊 Synthèse des Compétences</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Étape</th>
+                        <th>Compétence C1</th>
+                        <th>Matières Mobilisées</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Analyse fonctionnelle</td>
+                        <td><strong>C1a</strong></td>
+                        <td>Physique, Automatisme, PPP</td>
+                    </tr>
+                    <tr>
+                        <td>Calculs & composants</td>
+                        <td><strong>C1b</strong></td>
+                        <td>Mathématiques, Physique, Électronique</td>
+                    </tr>
+                    <tr>
+                        <td>CAO avec KiCad</td>
+                        <td><strong>C1b</strong></td>
+                        <td>Électronique, Informatique, CAO</td>
+                    </tr>
+                    <tr>
+                        <td>Fabrication PCB</td>
+                        <td><strong>C1c</strong></td>
+                        <td>Électronique, Énergie</td>
+                    </tr>
+                    <tr>
+                        <td>Programmation</td>
+                        <td><strong>C1b</strong></td>
+                        <td>Informatique, Automatisme</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop"></div>
+
+    <script>
+        // Create Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Spotlight Effect
+        const spotlight = document.getElementById('spotlight');
+        document.addEventListener('mousemove', (e) => {
+            spotlight.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
+        });
+
+        // Navigation Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            const scrollBtn = document.getElementById('scrollToTop');
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+
+        // Scroll to Top
+        document.getElementById('scrollToTop').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            const spans = hamburger.querySelectorAll('span');
+            if (navMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(7px, 7px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(8px, -8px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Dropdown Mobile
+        const dropdownLinks = document.querySelectorAll('.has-dropdown > .nav-link');
+        
+        dropdownLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 1024) {
+                    e.preventDefault();
+                    const parent = link.parentElement;
+                    parent.classList.toggle('open');
+                }
+            });
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-menu a:not(.has-dropdown > .nav-link)').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    navMenu.classList.remove('active');
+                    const spans = hamburger.querySelectorAll('span');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                }
+            });
+        });
+
+        // Smooth animation on scroll (fade-in uniquement)
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                    cardObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(40px)';
+            card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            cardObserver.observe(card);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Référentiel des Compétences | Portfolio GEII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --primary-light: #3385FF;
+            --secondary: #00D9FF;
+            --accent: #FFB800;
+            --success: #00E676;
+            --purple: #7C3AED;
+            --pink: #EC4899;
+            
+            --dark: #0A0E27;
+            --dark-secondary: #151B35;
+            --dark-tertiary: #1F2843;
+            --gray: #8B92B0;
+            --gray-light: #C4C9E0;
+            --white: #FFFFFF;
+
+            --color-concevoir: #10b981;
+            --color-verifier: #f59e0b;
+            --color-maintenir: #ef4444;
+            --color-installer: #8b5cf6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--gray-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED PARTICLES BACKGROUND ===== */
+        .particles-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float-particle 20s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(100px, -100px); }
+            50% { transform: translate(-50px, -200px); }
+            75% { transform: translate(150px, -150px); }
+        }
+
+        /* ===== GRID BACKGROUND ===== */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== SPOTLIGHT EFFECT ===== */
+        .spotlight {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        /* ===== NAVIGATION PREMIUM ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.5);
+            backdrop-filter: blur(40px) saturate(180%);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 14, 39, 0.95);
+            box-shadow: 0 8px 32px rgba(0, 102, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-logo::before {
+            content: '⚡';
+            font-size: 1.8rem;
+            animation: pulse 2s infinite;
+            -webkit-text-fill-color: currentColor;
+            background: none;
+            filter: drop-shadow(0 0 10px rgba(0, 102, 255, 0.5));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.8; }
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.3rem;
+            color: var(--gray-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.3), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--white);
+            background: rgba(0, 102, 255, 0.15);
+            box-shadow: 0 0 25px rgba(0, 102, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 1rem);
+            left: 0;
+            min-width: 360px;
+            background: rgba(21, 27, 53, 0.98);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 20px;
+            padding: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-15px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .dropdown-title::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            padding: 0.9rem 1.1rem;
+            color: var(--gray-light);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            transform: scaleY(0);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .dropdown-link:hover {
+            background: rgba(0, 102, 255, 0.15);
+            color: var(--white);
+            transform: translateX(10px);
+        }
+
+        .dropdown-link:hover::before {
+            transform: scaleY(1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 0.7rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(0, 102, 255, 0.1);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+
+        .hamburger:hover {
+            background: rgba(0, 102, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 2rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 5rem;
+            padding: 3rem 0;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--purple));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            animation: gradientFlow 4s ease infinite;
+            filter: drop-shadow(0 0 30px rgba(0, 102, 255, 0.3));
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ===== INFO BOX ===== */
+        .info-box {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.15), rgba(0, 217, 255, 0.08));
+            border: 3px solid rgba(0, 102, 255, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 102, 255, 0.05), transparent);
+            transform: rotate(45deg);
+            animation: shine 6s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .info-box h4 {
+            color: var(--primary-light);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-box p {
+            color: var(--gray-light);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin: 0.8rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== COMPETENCE GRID ===== */
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 3rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .competence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .competence-card {
+            background: linear-gradient(135deg, rgba(21, 27, 53, 0.9), rgba(31, 40, 67, 0.9));
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .competence-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .competence-card.concevoir::before {
+            background: linear-gradient(90deg, var(--color-concevoir), #34d399);
+            box-shadow: 0 0 15px var(--color-concevoir);
+        }
+
+        .competence-card.verifier::before {
+            background: linear-gradient(90deg, var(--color-verifier), #fbbf24);
+            box-shadow: 0 0 15px var(--color-verifier);
+        }
+
+        .competence-card.maintenir::before {
+            background: linear-gradient(90deg, var(--color-maintenir), #f87171);
+            box-shadow: 0 0 15px var(--color-maintenir);
+        }
+
+        .competence-card.installer::before {
+            background: linear-gradient(90deg, var(--color-installer), #a78bfa);
+            box-shadow: 0 0 15px var(--color-installer);
+        }
+
+        .competence-card:hover {
+            border-color: rgba(0, 102, 255, 0.6);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.4);
+        }
+
+        .competence-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .competence-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .concevoir .competence-icon {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(16, 185, 129, 0.15));
+            color: var(--color-concevoir);
+        }
+
+        .verifier .competence-icon {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(245, 158, 11, 0.15));
+            color: var(--color-verifier);
+        }
+
+        .maintenir .competence-icon {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(239, 68, 68, 0.15));
+            color: var(--color-maintenir);
+        }
+
+        .installer .competence-icon {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(139, 92, 246, 0.15));
+            color: var(--color-installer);
+        }
+
+        .competence-card h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .competence-card p {
+            color: var(--gray);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* ===== DETAIL SECTIONS ===== */
+        .detail-section {
+            background: linear-gradient(135deg, rgba(21, 27, 53, 0.9), rgba(31, 40, 67, 0.9));
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.2);
+        }
+
+        .detail-section h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid rgba(0, 102, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .detail-section h3 {
+            font-size: 1.6rem;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--primary-light);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .detail-section h4 {
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        /* ===== NIVEAU CARDS ===== */
+        .niveau-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .niveau-card {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 217, 255, 0.05));
+            border: 2px solid rgba(0, 102, 255, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .niveau-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 102, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .niveau-card:hover {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.15), rgba(0, 217, 255, 0.1));
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.4);
+        }
+
+        .niveau-card:hover::after {
+            animation: shine 1.5s ease-in-out;
+        }
+
+        .niveau-badge {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .niveau-card p {
+            color: var(--gray-light);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== COMPOSANTE LIST ===== */
+        .composante-list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .composante-list li {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.08), rgba(0, 217, 255, 0.05));
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem 2rem;
+            margin: 1rem 0;
+            border-radius: 0 12px 12px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .composante-list li:hover {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.15), rgba(0, 217, 255, 0.1));
+            transform: translateX(8px);
+            box-shadow: 0 5px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .composante-code {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-right: 1rem;
+            box-shadow: 0 3px 10px rgba(0, 102, 255, 0.4);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ===== AC LIST ===== */
+        .ac-list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .ac-list li {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(124, 58, 237, 0.05));
+            border-left: 5px solid var(--purple);
+            padding: 1.5rem 2rem;
+            margin: 1rem 0;
+            border-radius: 0 12px 12px 0;
+            transition: all 0.3s ease;
+        }
+
+        .ac-list li:hover {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(124, 58, 237, 0.1));
+            transform: translateX(8px);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .ac-code {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--purple), #a78bfa);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-right: 1rem;
+            box-shadow: 0 3px 10px rgba(139, 92, 246, 0.4);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ===== SITUATIONS ===== */
+        .situation-box {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.12), rgba(139, 92, 246, 0.12));
+            border: 2px solid rgba(0, 102, 255, 0.4);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .situation-box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--purple), var(--primary));
+            background-size: 300% 300%;
+            border-radius: 16px;
+            z-index: -1;
+            animation: borderGlow 6s ease infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .situation-box h4 {
+            color: var(--primary-light);
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+        }
+
+        .situation-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .situation-box li {
+            padding: 0.8rem 0;
+            color: var(--gray-light);
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .situation-box li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* ===== PROGRESSION SCHEMA ===== */
+        .progression-schema {
+            background: linear-gradient(135deg, rgba(21, 27, 53, 0.9), rgba(31, 40, 67, 0.9));
+            border: 3px solid rgba(0, 102, 255, 0.3);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 4rem 0;
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        }
+
+        .progression-schema h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 3rem;
+        }
+
+        .progression-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .progression-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--purple));
+            z-index: 0;
+            border-radius: 2px;
+            box-shadow: 0 0 15px rgba(0, 102, 255, 0.5);
+        }
+
+        .progression-step {
+            background: linear-gradient(135deg, rgba(21, 27, 53, 0.95), rgba(31, 40, 67, 0.95));
+            border: 3px solid var(--primary);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            z-index: 1;
+            position: relative;
+            flex: 1;
+            margin: 0 1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .progression-step:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.5);
+            border-color: var(--secondary);
+        }
+
+        .progression-step strong {
+            display: block;
+            color: var(--primary-light);
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+        }
+
+        .progression-step span {
+            color: var(--gray-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .progression-schema > p {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-top: 3rem;
+        }
+
+        /* ===== HR ===== */
+        hr {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+            margin: 4rem 0;
+            box-shadow: 0 0 15px rgba(0, 102, 255, 0.5);
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.5);
+            z-index: 999;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.7);
+        }
+
+        .scroll-to-top::before {
+            content: '↑';
+            font-size: 1.8rem;
+            color: var(--white);
+            font-weight: 900;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(10, 14, 39, 0.98);
+                backdrop-filter: blur(40px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                transform: translateX(100%);
+                transition: all 0.4s ease;
+                height: calc(100vh - 80px);
+                overflow-y: auto;
+                border-top: 2px solid rgba(0, 102, 255, 0.3);
+            }
+
+            .nav-menu.active {
+                transform: translateX(0);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                margin-top: 0.5rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+                padding: 0;
+            }
+
+            .nav-item.open .dropdown {
+                max-height: 1000px;
+                padding: 1.2rem;
+            }
+
+            .competence-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .progression-line {
+                flex-direction: column;
+            }
+
+            .progression-line::before {
+                width: 4px;
+                height: 100%;
+                left: 50%;
+                top: 0;
+            }
+
+            .progression-step {
+                margin: 1rem 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .container {
+                padding: 100px 1.5rem 3rem;
+            }
+
+            .detail-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .niveau-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scroll-to-top {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            border: 2px solid var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--primary-light), var(--secondary));
+            box-shadow: 0 0 10px var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particles Background -->
+    <div class="particles-background" id="particles"></div>
+
+    <!-- Grid Background -->
+    <div class="grid-background"></div>
+
+    <!-- Spotlight -->
+    <div class="spotlight" id="spotlight"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">AZ.GEII</a>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="referenciel.html" class="nav-link active">Référentiel</a>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">
+                        Projets
+                        <span class="dropdown-arrow">▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">📌 1ère année</div>
+                            
+                            <div class="dropdown-title" style="margin-top: 0.8rem; margin-left: 1rem; font-size: 0.7rem;">Semestre 1</div>
+                            <a href="Pompe.html" class="dropdown-link">
+                                <span class="dropdown-icon">💧</span>
+                                Station de Pompage
+                            </a>
+                            <a href="Robot_suiveur.html" class="dropdown-link">
+                                <span class="dropdown-icon">🤖</span>
+                                Robot Suiveur
+                            </a>
+
+                            <div class="dropdown-title" style="margin-top: 0.8rem; margin-left: 1rem; font-size: 0.7rem;">Semestre 2</div>
+                            <a href="sae_drone.html" class="dropdown-link">
+                                <span class="dropdown-icon">🚁</span>
+                                Moteur de Drone
+                            </a>
+                            <a href="sae_snake.html" class="dropdown-link">
+                                <span class="dropdown-icon">🎮</span>
+                                Jeu Snake
+                            </a>
+                        </div>
+
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">🎓 2ème année</div>
+                            
+                            <div class="dropdown-title" style="margin-top: 0.8rem; margin-left: 1rem; font-size: 0.7rem;">Semestre 3</div>
+                            <a href="#" class="dropdown-link" style="opacity: 0.5;">
+                                <span class="dropdown-icon">⏳</span>
+                                À venir
+                            </a>
+
+                            <div class="dropdown-title" style="margin-top: 0.8rem; margin-left: 1rem; font-size: 0.7rem;">Semestre 4</div>
+                            <a href="#" class="dropdown-link" style="opacity: 0.5;">
+                                <span class="dropdown-icon">⏳</span>
+                                À venir
+                            </a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">
+                        Expérience
+                        <span class="dropdown-arrow">▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <a href="projet_realiser.html" class="dropdown-link">
+                            <span class="dropdown-icon">🏆</span>
+                            Projets Perso
+                        </a>
+                        <a href="competence_aquise.html" class="dropdown-link">
+                            <span class="dropdown-icon">🔧</span>
+                            Compétences Acquises
+                        </a>
+                        <a href="alternace.html" class="dropdown-link">
+                            <span class="dropdown-icon">💼</span>
+                            Expérience Professionnelle
+                        </a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Container -->
+    <div class="container">
+        
+        <!-- Hero -->
+        <div class="hero">
+            <h1 class="hero-title">📊 Référentiel des Compétences</h1>
+            <p class="hero-subtitle">Formation BUT GEII - Génie Électrique et Informatique Industrielle<br>Année 2022-2023 | Apprentissage</p>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <h4>💡 Qu'est-ce qu'une compétence ?</h4>
+            <p>Une compétence est un <strong style="color: var(--white);">"savoir-agir complexe, prenant appui sur la mobilisation et la combinaison efficaces d'une variété de ressources à l'intérieur d'une famille de situations"</strong> (Tardif, 2006).</p>
+            <p>Les ressources désignent les <strong style="color: var(--white);">savoirs, savoir-faire et savoir-être</strong> dont dispose un individu et qui lui permettent de mettre en œuvre la compétence.</p>
+        </div>
+
+        <!-- Competence Grid -->
+        <div class="section-header">
+            <h2>Les 6 Compétences Principales</h2>
+        </div>
+        
+        <div class="competence-grid">
+            <div class="competence-card concevoir">
+                <div class="competence-icon">🎯</div>
+                <h2>Concevoir</h2>
+                <p>Concevoir la partie GEII d'un système en intégrant une démarche projet et une approche holistique des innovations technologiques.</p>
+            </div>
+
+            <div class="competence-card verifier">
+                <div class="competence-icon">✅</div>
+                <h2>Vérifier</h2>
+                <p>Vérifier la partie GEII d'un système en mettant en œuvre un plan d'essais et d'évaluations dans une visée d'analyse qualitative et corrective.</p>
+            </div>
+
+            <div class="competence-card maintenir">
+                <div class="competence-icon">🔧</div>
+                <h2>Maintenir</h2>
+                <p>Assurer le maintien en condition opérationnelle d'un système en adoptant une approche holistique et une communication proactive.</p>
+            </div>
+
+            <div class="competence-card installer">
+                <div class="competence-icon">⚙️</div>
+                <h2>Implanter</h2>
+                <p>Implanter un système matériel et logiciel en garantissant un livrable conforme et un accompagnement client dans une démarche qualité.</p>
+            </div>
+
+            <div class="competence-card installer">
+                <div class="competence-icon">🔌</div>
+                <h2>Intégrer</h2>
+                <p>Intégrer un système de commande et de contrôle dans un procédé industriel en gérant les réseaux industriels de communication.</p>
+            </div>
+
+            <div class="competence-card installer">
+                <div class="competence-icon">⚡</div>
+                <h2>Installer</h2>
+                <p>Installer tout ou partie d'un système de production, de conversion et de gestion d'énergie en respectant les normes et contraintes réglementaires.</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Concevoir Section -->
+        <div class="detail-section">
+            <h2><span style="color: var(--color-concevoir);">🎯</span> Concevoir - Concevoir la partie GEII d'un système</h2>
+            
+            <h3>📋 Composantes Essentielles</h3>
+            <ul class="composante-list">
+                <li>
+                    <span class="composante-code">CE1.01</span>
+                    En adoptant une approche holistique intégrant les innovations technologiques en lien avec la stratégie de l'entreprise pour répondre à un besoin client.
+                </li>
+                <li>
+                    <span class="composante-code">CE1.02</span>
+                    En produisant l'ensemble des documents nécessaires pour le client et les différents prestataires.
+                </li>
+                <li>
+                    <span class="composante-code">CE1.03</span>
+                    En communiquant de façon adaptée avec les différents acteurs avant et pendant la phase de conception.
+                </li>
+            </ul>
+
+            <h3>🎓 Niveaux de Développement</h3>
+            <div class="niveau-grid">
+                <div class="niveau-card">
+                    <span class="niveau-badge">BUT 1</span>
+                    <p>Mener une conception partielle intégrant une démarche projet</p>
+                </div>
+                <div class="niveau-card">
+                    <span class="niveau-badge">BUT 2</span>
+                    <p>Concevoir un système en fiabilisant les solutions proposées</p>
+                </div>
+                <div class="niveau-card">
+                    <span class="niveau-badge">BUT 3</span>
+                    <p>Concevoir un système en adoptant une approche sélective dans ses choix technologiques</p>
+                </div>
+            </div>
+
+            <h3>📚 Apprentissages Critiques (BUT 1)</h3>
+            <ul class="ac-list">
+                <li>
+                    <span class="ac-code">AC11.01</span>
+                    Produire une analyse fonctionnelle d'un système simple
+                </li>
+                <li>
+                    <span class="ac-code">AC11.02</span>
+                    Réaliser un prototype pour des solutions techniques matériel et/ou logiciel
+                </li>
+                <li>
+                    <span class="ac-code">AC11.03</span>
+                    Rédiger un dossier de fabrication à partir d'un dossier de conception
+                </li>
+            </ul>
+
+            <h3>📚 Apprentissages Critiques (BUT 2)</h3>
+            <ul class="ac-list">
+                <li>
+                    <span class="ac-code">AC21.01</span>
+                    Proposer des solutions techniques liées à l'analyse fonctionnelle
+                </li>
+                <li>
+                    <span class="ac-code">AC21.02</span>
+                    Dérisquer les solutions techniques retenues
+                </li>
+            </ul>
+
+            <h3>🏢 Situations Professionnelles</h3>
+            <div class="situation-box">
+                <h4>Contextes d'application :</h4>
+                <ul>
+                    <li>Conseil au client en menant une étude de faisabilité à partir d'un cahier des charges</li>
+                    <li>Chiffrage pour la réalisation d'un prototype ou d'un système industriel en GEII</li>
+                    <li>Conception d'un prototype ou d'un sous système à partir d'un cahier des charges partiel</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Vérifier Section -->
+        <div class="detail-section">
+            <h2><span style="color: var(--color-verifier);">✅</span> Vérifier - Vérifier la partie GEII d'un système</h2>
+            
+            <h3>📋 Composantes Essentielles</h3>
+            <ul class="composante-list">
+                <li>
+                    <span class="composante-code">CE2.01</span>
+                    En tenant compte des spécificités matérielles, réglementaires et contextuelles.
+                </li>
+                <li>
+                    <span class="composante-code">CE2.02</span>
+                    En mettant en œuvre un plan d'essais et d'évaluations, dans une visée d'analyse qualitative et corrective.
+                </li>
+                <li>
+                    <span class="composante-code">CE2.03</span>
+                    En tenant compte des enjeux économiques, environnementaux et réglementaires de la société.
+                </li>
+            </ul>
+
+            <h3>🎓 Niveaux de Développement</h3>
+            <div class="niveau-grid">
+                <div class="niveau-card">
+                    <span class="niveau-badge">BUT 1</span>
+                    <p>Effectuer les tests et mesures nécessaires à une vérification d'un système</p>
+                </div>
+                <div class="niveau-card">
+                    <span class="niveau-badge">BUT 2</span>
+                    <p>Mettre en place un protocole de tests pour valider le fonctionnement d'un système</p>
+                </div>
+                <div class="niveau-card">
+                    <span class="niveau-badge">BUT 3</span>
+                    <p>Élaborer une procédure intégrant une démarche qualité pour valider le fonctionnement d'un système</p>
+                </div>
+            </div>
+
+            <h3>📚 Apprentissages Critiques (BUT 1)</h3>
+            <ul class="ac-list">
+                <li>
+                    <span class="ac-code">AC12.01</span>
+                    Appliquer une procédure d'essais
+                </li>
+                <li>
+                    <span class="ac-code">AC12.02</span>
+                    Identifier un dysfonctionnement
+                </li>
+                <li>
+                    <span class="ac-code">AC12.03</span>
+                    Décrire un dysfonctionnement
+                </li>
+            </ul>
+
+            <h3>📚 Apprentissages Critiques (BUT 2)</h3>
+            <ul class="ac-list">
+                <li>
+                    <span class="ac-code">AC22.01</span>
+                    Identifier les tests et mesures à mettre en place pour valider le fonctionnement d'un système
+                </li>
+                <li>
+                    <span class="ac-code">AC22.02</span>
+                    Certifier le fonctionnement d'un nouvel équipement industriel
+                </li>
+            </ul>
+
+            <h3>🏢 Situations Professionnelles</h3>
+            <div class="situation-box">
+                <h4>Contextes d'application :</h4>
+                <ul>
+                    <li>Mise en place d'un protocole de tests et de mesures dans les domaines de la gestion, production et maîtrise de l'énergie</li>
+                    <li>Mise en place d'un protocole de tests et de mesures dans les process industriels</li>
+                    <li>Mise en place d'un protocole de tests et de mesures dans les systèmes embarqués</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Maintenir Section -->
+        <div class="detail-section">
+            <h2><span style="color: var(--color-maintenir);">🔧</span> Maintenir - Assurer le maintien en condition opérationnelle d'un système</h2>
+            
+            <h3>📋 Composantes Essentielles</h3>
+            <ul class="composante-list">
+                <li>
+                    <span class="composante-code">CE3.01</span>
+                    En adoptant une communication proactive avec les différents acteurs.
+                </li>
+                <li>
+                    <span class="composante-code">CE3.02</span>
+                    En adoptant une approche holistique intégrant les nouvelles technologies et la transformation digitale.
+                </li>
+            </ul>
+
+            <h3>🎓 Niveaux de Développement</h3>
+            <div class="niveau-grid">
+                <div class="niveau-card">
+                    <span class="niveau-badge">BUT 1</span>
+                    <p>Intervenir sur un système pour effectuer une opération de maintenance</p>
+                </div>
+                <div class="niveau-card">
+                    <span class="niveau-badge">BUT 2 & 3</span>
+                    <p>Mettre en place une stratégie de maintenance pour garantir un fonctionnement optimal</p>
+                </div>
+            </div>
+
+            <h3>📚 Apprentissages Critiques (BUT 2)</h3>
+            <ul class="ac-list">
+                <li>
+                    <span class="ac-code">AC23.01</span>
+                    Exécuter l'entretien et le contrôle d'un système en respectant une procédure
+                </li>
+                <li>
+                    <span class="ac-code">AC23.02</span>
+                    Exécuter une opération de maintenance (corrective, préventive, améliorative)
+                </li>
+                <li>
+                    <span class="ac-code">AC23.03</span>
+                    Diagnostiquer un dysfonctionnement dans un système
+                </li>
+                <li>
+                    <span class="ac-code">AC23.04</span>
+                    Identifier la cause racine du dysfonctionnement
+                </li>
+            </ul>
+
+            <h3>🏢 Situations Professionnelles</h3>
+            <div class="situation-box">
+                <h4>Contextes d'application :</h4>
+                <ul>
+                    <li>Maintenance corrective, préventive et améliorative dans les domaines de la gestion, production et maîtrise de l'énergie</li>
+                    <li>Maintenance corrective, préventive et améliorative dans les process industriels</li>
+                    <li>Maintenance corrective, préventive et améliorative dans les systèmes embarqués</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Progression Schema -->
+        <div class="progression-schema">
+            <h2>📈 Progression des Compétences</h2>
+            
+            <div class="progression-line">
+                <div class="progression-step">
+                    <strong>BUT 1</strong>
+                    <span>Apprentissage des fondamentaux</span>
+                </div>
+                <div class="progression-step">
+                    <strong>BUT 2</strong>
+                    <span>Développement et fiabilisation</span>
+                </div>
+                <div class="progression-step">
+                    <strong>BUT 3</strong>
+                    <span>Maîtrise et autonomie</span>
+                </div>
+            </div>
+
+            <p>
+                Les compétences se développent progressivement sur les 3 années du BUT, en passant d'une application guidée à une autonomie complète dans des contextes complexes.
+            </p>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="info-box" style="margin-top: 4rem;">
+            <h4>📝 À propos de ce référentiel</h4>
+            <p><strong style="color: var(--white);">Formation :</strong> BUT GEII (Génie Électrique et Informatique Industrielle)</p>
+            <p><strong style="color: var(--white);">Mode :</strong> Formation par apprentissage</p>
+            <p><strong style="color: var(--white);">Année :</strong> 2022-2023</p>
+            <p><strong style="color: var(--white);">Enseignant référent :</strong> Thierry Taliercio (thierry.taliercio@umontpellier.fr)</p>
+        </div>
+
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop"></div>
+
+    <script>
+        // Create Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Spotlight Effect
+        const spotlight = document.getElementById('spotlight');
+        document.addEventListener('mousemove', (e) => {
+            spotlight.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
+        });
+
+        // Navigation Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            const scrollBtn = document.getElementById('scrollToTop');
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+
+        // Scroll to Top
+        document.getElementById('scrollToTop').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            const spans = hamburger.querySelectorAll('span');
+            if (navMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(7px, 7px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(8px, -8px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Dropdown Mobile
+        const dropdownLinks = document.querySelectorAll('.has-dropdown > .nav-link');
+        
+        dropdownLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 1024) {
+                    e.preventDefault();
+                    const parent = link.parentElement;
+                    parent.classList.toggle('open');
+                }
+            });
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-menu a:not(.has-dropdown > .nav-link)').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    navMenu.classList.remove('active');
+                    const spans = hamburger.querySelectorAll('span');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                }
+            });
+        });
+
+        // Prevent dropdown close on click inside
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            dropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Smooth Animations on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate cards on scroll
+        document.querySelectorAll('.competence-card, .niveau-card, .detail-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add 3D tilt effect to competence cards
+        document.querySelectorAll('.competence-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

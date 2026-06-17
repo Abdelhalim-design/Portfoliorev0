@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concevoir - Moteur de Drone | Portfolio GEII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --primary-light: #3385FF;
+            --secondary: #00D9FF;
+            --accent: #FFB800;
+            --success: #00E676;
+            --purple: #7C3AED;
+            --pink: #EC4899;
+            
+            --dark: #0A0E27;
+            --dark-secondary: #151B35;
+            --dark-tertiary: #1F2843;
+            --gray: #8B92B0;
+            --gray-light: #C4C9E0;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--gray-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== BACKGROUNDS ===== */
+        .particles-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float-particle 20s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(100px, -100px); }
+            50% { transform: translate(-50px, -200px); }
+            75% { transform: translate(150px, -150px); }
+        }
+
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .spotlight {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.5);
+            backdrop-filter: blur(40px) saturate(180%);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 14, 39, 0.95);
+            box-shadow: 0 8px 32px rgba(0, 102, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo::before {
+            content: '⚡';
+            font-size: 1.8rem;
+            animation: pulse 2s infinite;
+            -webkit-text-fill-color: currentColor;
+            background: none;
+            filter: drop-shadow(0 0 10px rgba(0, 102, 255, 0.5));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.8; }
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.3rem;
+            color: var(--gray-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.3), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--white);
+            background: rgba(0, 102, 255, 0.15);
+            box-shadow: 0 0 25px rgba(0, 102, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 1rem);
+            left: 0;
+            min-width: 360px;
+            background: rgba(21, 27, 53, 0.98);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 20px;
+            padding: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-15px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .dropdown-title::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            padding: 0.9rem 1.1rem;
+            color: var(--gray-light);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            transform: scaleY(0);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .dropdown-link:hover {
+            background: rgba(0, 102, 255, 0.15);
+            color: var(--white);
+            transform: translateX(10px);
+        }
+
+        .dropdown-link:hover::before {
+            transform: scaleY(1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 0.7rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(0, 102, 255, 0.1);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 140px 2rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(0, 217, 255, 0.2));
+            border: 2px solid rgba(0, 102, 255, 0.4);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--purple));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 6s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: linear-gradient(135deg, rgba(21, 27, 53, 0.9), rgba(31, 40, 67, 0.9));
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--purple));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 102, 255, 0.6);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.4);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-light);
+            margin: 2.5rem 0 1.5rem;
+            font-weight: 700;
+        }
+
+        /* ===== BADGES ===== */
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(0, 102, 255, 0.15);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary-light);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            background: rgba(0, 102, 255, 0.25);
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+        }
+
+        /* ===== TABLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: rgba(10, 14, 39, 0.5);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        thead {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(0, 217, 255, 0.2));
+        }
+
+        th {
+            padding: 1.2rem;
+            text-align: left;
+            color: var(--white);
+            font-weight: 700;
+            border-bottom: 2px solid rgba(0, 102, 255, 0.3);
+        }
+
+        td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+            color: var(--gray-light);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(0, 102, 255, 0.08);
+        }
+
+        /* ===== IMAGES ===== */
+        img {
+            width: 100%;
+            border-radius: 16px;
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            margin: 2rem 0;
+            box-shadow: 0 10px 40px rgba(0, 102, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        img:hover {
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.4);
+        }
+
+        .image-caption {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== TWO COLUMNS ===== */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .column-box {
+            background: linear-gradient(135deg, rgba(21, 27, 53, 0.9), rgba(31, 40, 67, 0.9));
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .column-box:hover {
+            border-color: rgba(0, 102, 255, 0.6);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.3);
+        }
+
+        .column-box h2,
+        .column-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        /* ===== CODE & DETAILS ===== */
+        details {
+            background: rgba(10, 14, 39, 0.6);
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+
+        details:hover {
+            border-color: rgba(0, 102, 255, 0.4);
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--primary-light);
+            padding: 0.5rem;
+            user-select: none;
+            font-size: 1.1rem;
+        }
+
+        summary:hover {
+            color: var(--secondary);
+        }
+
+        /* ===== BLOCKQUOTE ===== */
+        blockquote {
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem 2rem;
+            background: rgba(0, 102, 255, 0.1);
+            border-radius: 0 12px 12px 0;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--gray-light);
+            box-shadow: 0 5px 20px rgba(0, 102, 255, 0.2);
+        }
+
+        /* ===== LISTS ===== */
+        ul, ol {
+            padding-left: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        li {
+            margin: 0.8rem 0;
+            color: var(--gray-light);
+            line-height: 1.8;
+        }
+
+        /* ===== BILAN ===== */
+        .bilan {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.15), rgba(124, 58, 237, 0.15));
+            border: 2px solid rgba(0, 102, 255, 0.4);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 4rem 0;
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        }
+
+        .bilan h2 {
+            color: var(--white);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.5);
+            z-index: 999;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.7);
+        }
+
+        .scroll-to-top::before {
+            content: '↑';
+            font-size: 1.8rem;
+            color: var(--white);
+            font-weight: 900;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(10, 14, 39, 0.98);
+                backdrop-filter: blur(40px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                transform: translateX(100%);
+                transition: all 0.4s ease;
+                height: calc(100vh - 80px);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                transform: translateX(0);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+                padding: 0;
+            }
+
+            .nav-item.open .dropdown {
+                max-height: 1000px;
+                padding: 1.2rem;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 120px 1.5rem 3rem;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            border: 2px solid var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--primary-light), var(--secondary));
+            box-shadow: 0 0 10px var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particles Background -->
+    <div class="particles-background" id="particles"></div>
+
+    <!-- Grid Background -->
+    <div class="grid-background"></div>
+
+    <!-- Spotlight -->
+    <div class="spotlight" id="spotlight"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">AZ.GEII</a>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a href="referenciel.html" class="nav-link">Référentiel</a>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link active">
+                        Projets
+                        <span>▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <div class="dropdown-title">📌 1ère année</div>
+                        <a href="Pompe.html" class="dropdown-link">💧 Station de Pompage</a>
+                        <a href="Robot_suiveur.html" class="dropdown-link">🤖 Robot Suiveur</a>
+                        <a href="sae_drone.html" class="dropdown-link">🚁 Moteur de Drone</a>
+                        <a href="sae_snake.html" class="dropdown-link">🎮 Jeu Snake</a>
+                    </div>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">
+                        Expérience
+                        <span>▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <a href="projet_realiser.html" class="dropdown-link">🏆 Projets Perso</a>
+                        <a href="competence_aquise.html" class="dropdown-link">🔧 Compétences</a>
+                        <a href="alternace.html" class="dropdown-link">💼 Expérience Pro</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <div class="hero-badge">
+                <span class="gradient-text">🚁 PARTIE CONCEVOIR - Compétence C1</span>
+            </div>
+            <h1 class="hero-title">
+                Conception et Réalisation<br>
+                <span class="gradient-text">Moteur de Drone</span>
+            </h1>
+            <p class="hero-subtitle">Projet réalisé en binôme avec Clément Durand</p>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Introduction</h2>
+            <p>Cette SAÉ avait pour but de <strong>concevoir, bobiner, modéliser et tester un moteur de drone</strong> fonctionnant avec un stator bobiné et un rotor aimanté, tout en respectant une logique de fabrication artisanale et de validation expérimentale.</p>
+        </div>
+
+        <div class="two-columns">
+            <div class="column-box">
+                <h2>🎓 Objectifs pédagogiques</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Compétence</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>C1a</strong></td><td>Analyse fonctionnelle</td></tr>
+                        <tr><td><strong>C1b</strong></td><td>Réaliser un prototype</td></tr>
+                        <tr><td><strong>C1c</strong></td><td>Documenter la fabrication</td></tr>
+                        <tr><td><strong>C2a</strong></td><td>Tester le fonctionnement</td></tr>
+                        <tr><td><strong>C2b</strong></td><td>Valider les performances</td></tr>
+                        <tr><td><strong>C2c</strong></td><td>Corriger un défaut</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="column-box">
+                <h2>📚 Matières mobilisées</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matière</th>
+                            <th>Apport</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Électronique</strong></td><td>Bobinage, mesures</td></tr>
+                        <tr><td><strong>CAO</strong></td><td>Modélisation 3D</td></tr>
+                        <tr><td><strong>Électricité</strong></td><td>Oscilloscope, filtres</td></tr>
+                        <tr><td><strong>Physique</strong></td><td>Fréquence, modélisation</td></tr>
+                        <tr><td><strong>Projet</strong></td><td>Planification, docs</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔧 Conception du moteur</h2>
+
+            <h3>🖥️ Modélisation 3D avec SolidWorks</h3>
+            
+            <div class="badge-group">
+                <span class="badge">💡 Compétence C1b</span>
+                <span class="badge">📐 CAO & Mécanique</span>
+                <span class="badge">🔧 Prototype</span>
+            </div>
+
+            <ul>
+                <li>Modélisation du <strong>rotor</strong>, du <strong>stator</strong>, et des pièces structurelles</li>
+                <li>Création de cotes exactes pour assurer <strong>compatibilité et ajustement</strong></li>
+                <li>Assemblage global du moteur simulé dans SolidWorks</li>
+            </ul>
+
+            <table style="margin-top: 1.5rem;">
+                <thead>
+                    <tr>
+                        <th>Mise en Plan Rotor</th>
+                        <th>Mise en Plan Stator</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><img src="images/sae robot/sae motorisation de drone/misen plan stator.png" alt="Mise en plan rotor"></td>
+                        <td><img src="images/sae robot/sae motorisation de drone/mise en plan statorpng.png" alt="Mise en plan stator"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>📏 Relevés mécaniques & ajustements</h3>
+            <p>Après impression 3D, j'ai effectué <strong>des relevés réels et comparé aux plans CAO</strong>. Cela m'a permis de voir si les pièces étaient conformes, et de comprendre les écarts de fabrication.</p>
+
+            <blockquote>
+                📝 Cela m'a appris à anticiper les tolérances de fabrication et à ajuster mes choix en conséquence.
+            </blockquote>
+
+            <div class="badge-group">
+                <span class="badge">💡 Compétence C1a</span>
+                <span class="badge">📐 Analyse fonctionnelle</span>
+                <span class="badge">🔧 Physique appliquée</span>
+            </div>
+        </div>
+
+        <div class="two-columns">
+            <div class="column-box">
+                <h3>🌀 Rotor – Valeurs théoriques vs réelles</h3>
+                <table>
+                    <thead><tr><th>Caractéristique</th><th>Théorique</th><th>Pratique</th></tr></thead>
+                    <tbody>
+                        <tr><td>Épaisseur emplacement aimant</td><td>8 mm</td><td>7,5 mm</td></tr>
+                        <tr><td>Épaisseur rotor</td><td>10 cm</td><td>10 cm</td></tr>
+                        <tr><td>Support du rotor</td><td>10 mm</td><td>9,5 mm</td></tr>
+                        <tr><td>Diamètre rotor</td><td>65 mm</td><td>64 mm</td></tr>
+                        <tr><td>Trou central</td><td>—</td><td>15,1 mm</td></tr>
+                        <tr><td>Distance cercle central → aimant</td><td>9,5 mm</td><td>—</td></tr>
+                        <tr><td>Cercle intérieur (aimant)</td><td>3 mm</td><td>2,5 mm</td></tr>
+                        <tr><td>Cercle central</td><td>6 mm</td><td>5,9 mm</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="column-box">
+                <h3>⚙️ Stator – Valeurs théoriques vs réelles</h3>
+                <table>
+                    <thead><tr><th>Caractéristique</th><th>Théorique</th><th>Pratique</th></tr></thead>
+                    <tbody>
+                        <tr><td>Épaisseur</td><td>10 mm</td><td>10 mm</td></tr>
+                        <tr><td>Diamètre</td><td>84 mm</td><td>84 mm</td></tr>
+                        <tr><td>Cercle central</td><td>7 mm</td><td>7 mm</td></tr>
+                        <tr><td>Cercles sur pieds</td><td>3 mm</td><td>3 mm</td></tr>
+                        <tr><td>Longueur pied stator</td><td>—</td><td>100 mm</td></tr>
+                        <tr><td>Angle des spires</td><td>40°</td><td>40°</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <blockquote>
+            📝 Les écarts proviennent de la tolérance d'impression 3D et de l'usinage manuel.
+        </blockquote>
+
+        <div class="card">
+            <h2>🧲 Montage des aimants</h2>
+            <p>Une fois les pièces ajustées, j'ai procédé au <strong>montage des aimants selon leur polarité</strong> et au <strong>bobinage du stator</strong>. Ces deux étapes sont cruciales car elles conditionnent le bon fonctionnement magnétique et électrique du moteur.</p>
+
+            <div class="badge-group">
+                <span class="badge">💡 Compétence C1b</span>
+                <span class="badge">📐 Électronique & Physique</span>
+                <span class="badge">🔧 Polarité & Équilibrage</span>
+            </div>
+
+            <ul>
+                <li>Disposition en alternance Nord / Sud</li>
+                <li>Utilisation d'un aimant de référence pour les polarités</li>
+                <li>Outils spécifiques pour insérer et retirer sans dommage</li>
+            </ul>
+
+            <img src="images/sae robot/sae motorisation de drone/Aiment.png" alt="Aimants">
+            <p class="image-caption">Montage des aimants avec alternance de polarité</p>
+
+            <h3>📌 Outils utilisés</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Outillage spécialisé 1</th>
+                        <th>Outillage spécialisé 2</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><img src="images/Outillage.png" alt="Outillage 1"></td>
+                        <td><img src="images/sae motorisation de drone/outillage.jpg" alt="Outillage 2"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <blockquote>
+                🛠️ Cette étape a nécessité de la minutie et de la rigueur manuelle pour éviter les erreurs de champ magnétique.
+            </blockquote>
+        </div>
+
+        <div class="card">
+            <h2>🔌 Bobinage et Calculs Expérimentaux</h2>
+
+            <h3>📐 Estimation de la longueur totale de fil</h3>
+
+            <div class="badge-group">
+                <span class="badge">💡 Compétence C1c</span>
+                <span class="badge">📐 Documentation</span>
+                <span class="badge">🔧 Estimation matériaux</span>
+            </div>
+
+            <ul>
+                <li>Objectif : estimer la longueur de fil nécessaire pour les bobines</li>
+                <li>Méthode : calcul du périmètre d'enroulement, nombre de tours, couches, et bobines</li>
+                <li>Résultat : <strong>~12 mètres de fil</strong> pour l'ensemble du moteur</li>
+            </ul>
+
+            <details>
+                <summary><strong>📐 Calcul estimatif de la longueur de fil (cliquer pour voir)</strong></summary>
+                <div style="margin-top: 1.5rem;">
+                    <p><strong>Formule utilisée :</strong> périmètre = 2 × π × rayon</p>
+                    <p><strong>Rayon moyen :</strong> 75 mm ÷ 2 = 37,5 mm</p>
+                    <ul>
+                        <li>Périmètre complet : 2 × π × 37,5 ≈ 235,62 mm</li>
+                        <li>Demi-périmètre (cas pratique) ≈ 117,81 mm</li>
+                        <li>Longueur additionnelle par couche : 24,24 + 21,06 + 12,51 + 21,06 = 78,87 mm</li>
+                        <li>Nombre de tours : 24</li>
+                        <li>Longueur d'une bobine : 117,81 + (78,87 × 24) ≈ 2010,68 mm</li>
+                        <li>Pour 6 bobines : 2010,68 × 6 = <strong>12 064 mm ≈ 12,06 m</strong></li>
+                    </ul>
+                </div>
+            </details>
+
+            <blockquote>
+                📝 Ce calcul a permis de mieux anticiper le besoin en fil avant bobinage réel.
+            </blockquote>
+
+            <h3>🔄 Réalisation du bobinage</h3>
+            <img src="images/sae motorisation de drone/bobinage.jpg" alt="Bobinage">
+            <p class="image-caption">Processus de bobinage manuel du stator</p>
+
+            <blockquote>
+                Cette étape a demandé d'être très minutieux et concentré pour éviter de faire des erreurs dans le nombre de spires et donc avoir des écarts.
+            </blockquote>
+
+            <h3>📏 Mesures réelles et vérifications</h3>
+            <p>Après le bobinage, j'ai mesuré la <strong>résistance des bobines à l'aide d'un multimètre</strong>. Cela permet de vérifier que les spires sont bien en contact et qu'il n'y a pas de court-circuit.</p>
+
+            <div class="badge-group">
+                <span class="badge">💡 Compétences C2a & C2b</span>
+                <span class="badge">📐 Test & Validation</span>
+                <span class="badge">🔧 Mesures électriques</span>
+            </div>
+
+            <details>
+                <summary><strong>📐 Autres calculs et résultats de mesures (cliquer pour voir)</strong></summary>
+                <div class="two-columns" style="margin-top: 1.5rem;">
+                    <div class="column-box">
+                        <h3>🔹 Calcul de l'inductance (filtre RL)</h3>
+                        <p>Formule : L = R / (2 × π × fc)</p>
+                        <p>Avec : R = 47 Ω, fc = 477 000 Hz</p>
+                        <p><strong>Résultat :</strong> L ≈ 15,7 µH</p>
+
+                        <h3>🔹 Résistance pratique mesurée</h3>
+                        <p>Mesure avec les fils : 0,42 Ω</p>
+                        <p>Fils seuls : 0,30 Ω</p>
+                        <p><strong>Résistance réelle :</strong> 0,12 Ω</p>
+
+                        <h3>🔹 Résistance pour LED</h3>
+                        <p>R = (3,7 - 1,7) / 0,005 = <strong>400 Ω</strong></p>
+                        <p>Valeur utilisée : <strong>470 Ω</strong></p>
+                    </div>
+                    <div class="column-box">
+                        <h3>🔹 Validation des mesures</h3>
+                        <p>Les mesures effectuées permettent de vérifier la conformité du bobinage et d'identifier d'éventuels défauts de fabrication.</p>
+                        <p style="margin-top: 1rem;"><strong>Points de contrôle :</strong></p>
+                        <ul>
+                            <li>Continuité des bobinages</li>
+                            <li>Absence de court-circuits</li>
+                            <li>Équilibrage des phases</li>
+                            <li>Résistance cohérente entre bobines</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="bilan">
+            <h2>📝 Bilan Personnel - Partie CONCEVOIR</h2>
+            
+            <p>Durant cette phase de conception du moteur de drone, j'ai développé plusieurs compétences essentielles en ingénierie :</p>
+            
+            <ul>
+                <li><strong>Modélisation CAO</strong> : Maîtrise de SolidWorks pour créer des pièces précises et fonctionnelles</li>
+                <li><strong>Analyse critique</strong> : Comparaison entre conception théorique et réalisation pratique</li>
+                <li><strong>Fabrication artisanale</strong> : Montage d'aimants, bobinage manuel avec rigueur</li>
+                <li><strong>Calculs d'ingénierie</strong> : Estimation des besoins matériels et dimensionnement</li>
+                <li><strong>Validation expérimentale</strong> : Mesures électriques et vérification de conformité</li>
+            </ul>
+
+            <blockquote style="margin-top: 1.5rem;">
+                Ce projet m'a permis de <strong>relier théorie et pratique</strong> en appliquant les connaissances de plusieurs matières (CAO, électronique, physique) dans un système concret. La confrontation entre les valeurs calculées et mesurées a renforcé ma compréhension des écarts de fabrication et l'importance de la documentation rigoureuse.
+            </blockquote>
+
+            <p style="margin-top: 1.5rem;">J'ai particulièrement apprécié l'aspect <strong>multidisciplinaire</strong> du projet, nécessitant des compétences en mécanique, électronique et métrologie. Cette approche globale est essentielle pour tout projet d'ingénierie en GEII.</p>
+        </div>
+
+        <div class="card">
+            <h2>📊 Synthèse des Compétences</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Étape</th>
+                        <th>Compétence</th>
+                        <th>Matières Mobilisées</th>
+                        <th>Apprentissage Critique</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Modélisation 3D</td>
+                        <td><strong>C1b</strong></td>
+                        <td>CAO, Mécanique</td>
+                        <td>Précision des cotes et assemblages</td>
+                    </tr>
+                    <tr>
+                        <td>Relevés mécaniques</td>
+                        <td><strong>C1a</strong></td>
+                        <td>Physique appliquée, Fabrication</td>
+                        <td>Écarts fabrication/théorie</td>
+                    </tr>
+                    <tr>
+                        <td>Montage aimants</td>
+                        <td><strong>C1b</strong></td>
+                        <td>Électronique, Physique</td>
+                        <td>Respect polarité, équilibrage</td>
+                    </tr>
+                    <tr>
+                        <td>Estimation fil</td>
+                        <td><strong>C1c</strong></td>
+                        <td>Mathématiques, Électronique</td>
+                        <td>Anticipation besoins matériaux</td>
+                    </tr>
+                    <tr>
+                        <td>Bobinage</td>
+                        <td><strong>C1b</strong></td>
+                        <td>Électronique pratique</td>
+                        <td>Minutie et concentration</td>
+                    </tr>
+                    <tr>
+                        <td>Mesures/Vérifications</td>
+                        <td><strong>C2a, C2b</strong></td>
+                        <td>Électronique, Physique</td>
+                        <td>Validation expérimentale</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop"></div>
+
+    <script>
+        // Create Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Spotlight Effect
+        const spotlight = document.getElementById('spotlight');
+        document.addEventListener('mousemove', (e) => {
+            spotlight.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
+        });
+
+        // Navigation Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            const scrollBtn = document.getElementById('scrollToTop');
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+
+        // Scroll to Top
+        document.getElementById('scrollToTop').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            const spans = hamburger.querySelectorAll('span');
+            if (navMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(7px, 7px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(8px, -8px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Dropdown Mobile
+        const dropdownLinks = document.querySelectorAll('.has-dropdown > .nav-link');
+        
+        dropdownLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 1024) {
+                    e.preventDefault();
+                    const parent = link.parentElement;
+                    parent.classList.toggle('open');
+                }
+            });
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-menu a:not(.has-dropdown > .nav-link)').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    navMenu.classList.remove('active');
+                    const spans = hamburger.querySelectorAll('span');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                }
+            });
+        });
+
+        // Card animation on scroll
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                    cardObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .column-box').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(40px)';
+            card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            cardObserver.observe(card);
+        });
+
+        // Animations de scroll uniquement (pas d'effet 3D)
+        document.querySelectorAll('.card, .column-box').forEach(card => {
+            // Juste un effet de glow subtil au hover, pas de mouvement
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'all 0.3s ease';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alternance SNEF Power Service | Portfolio GEII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --primary-light: #3385FF;
+            --secondary: #00D9FF;
+            --accent: #FFB800;
+            --dark: #0A0E27;
+            --dark-secondary: #151B35;
+            --dark-tertiary: #1F2843;
+            --gray: #8B92B0;
+            --gray-light: #C4C9E0;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(0, 102, 255, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 102, 255, 0.15);
+            --shadow-lg: 0 8px 32px rgba(0, 102, 255, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-secondary) 100%);
+            color: var(--gray-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(10, 14, 39, 0.98);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .nav-logo:hover {
+            color: var(--primary-light);
+        }
+
+        .nav-logo::before {
+            content: '⚡';
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1rem;
+            color: var(--gray-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--white);
+            background: rgba(0, 102, 255, 0.1);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 80%;
+            height: 2px;
+            background: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 1rem);
+            left: 0;
+            min-width: 320px;
+            background: var(--dark-secondary);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            border-radius: 12px;
+            padding: 0.8rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            padding: 0 0.5rem;
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 0.8rem;
+            color: var(--gray-light);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .dropdown-link:hover {
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--white);
+            transform: translateX(4px);
+        }
+
+        .dropdown-icon {
+            font-size: 1.1rem;
+        }
+
+        .has-dropdown > .nav-link::after {
+            display: none;
+        }
+
+        .dropdown-arrow {
+            position: absolute;
+            right: 0.6rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.7rem;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .has-dropdown:hover .dropdown-arrow {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .hamburger:hover {
+            background: rgba(0, 102, 255, 0.1);
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(0, 102, 255, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 102, 255, 0.1);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            border-radius: 50px;
+            color: var(--primary-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        /* ===== QUICK NAV ===== */
+        .quick-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 900px;
+            margin: 2rem auto 0;
+        }
+
+        .quick-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 1rem 1.5rem;
+            background: var(--dark-secondary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .quick-nav-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        /* ===== PROJECT IMAGE ===== */
+        .project-image {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 32px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+
+        /* ===== INFO GRID ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: var(--dark-secondary);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .info-card-text {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ===== COMPETENCES ===== */
+        .competences-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .competence-item {
+            background: var(--dark-secondary);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .competence-item:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .competence-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+            background: rgba(0, 102, 255, 0.1);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .competence-text {
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        /* ===== MATIERES ===== */
+        .matieres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .matiere-tag {
+            background: var(--dark-secondary);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .matiere-tag:hover {
+            background: rgba(0, 102, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .matiere-name {
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .matiere-desc {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 217, 255, 0.05));
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .cta-text {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .cta-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--dark-secondary);
+            color: var(--white);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 102, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                transform: translateX(100%);
+                transition: var(--transition);
+                height: calc(100vh - 80px);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                transform: translateX(0);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                margin-top: 0.5rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .nav-item.open .dropdown {
+                max-height: 600px;
+            }
+
+            .quick-nav,
+            .cta-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .container {
+                padding: 0 1.5rem 3rem;
+            }
+
+            .info-grid,
+            .competences-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                AZ.GEII
+            </a>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="referenciel.html" class="nav-link">Référentiel</a>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">
+                        Projets
+                        <span class="dropdown-arrow">▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <div class="dropdown-title">📌 1ère année</div>
+                        
+                        <div class="dropdown-title" style="margin-top: 0.8rem; margin-left: 1rem; font-size: 0.7rem;">Semestre 1</div>
+                        <a href="Pompe.html" class="dropdown-link">
+                            <span class="dropdown-icon">💧</span>
+                            Station de Pompage
+                        </a>
+                        <a href="Robot_suiveur.html" class="dropdown-link">
+                            <span class="dropdown-icon">🤖</span>
+                            Robot Suiveur
+                        </a>
+
+                        <div class="dropdown-title" style="margin-top: 0.8rem; margin-left: 1rem; font-size: 0.7rem;">Semestre 2</div>
+                        <a href="sae_drone.html" class="dropdown-link">
+                            <span class="dropdown-icon">🚁</span>
+                            Moteur de Drone
+                        </a>
+                        <a href="sae_snake.html" class="dropdown-link">
+                            <span class="dropdown-icon">🎮</span>
+                            Jeu Snake
+                        </a>
+
+                        <div class="dropdown-title" style="margin-top: 1rem;">🎓 2ème année</div>
+                        <a href="#" class="dropdown-link" style="opacity: 0.5;">
+                            <span class="dropdown-icon">⏳</span>
+                            À venir
+                        </a>
+                    </div>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link active">
+                        Expérience
+                        <span class="dropdown-arrow">▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <a href="alternance_snef.html" class="dropdown-link">
+                            <span class="dropdown-icon">💼</span>
+                            Alternance SNEF
+                        </a>
+                        <a href="projet_realiser.html" class="dropdown-link">
+                            <span class="dropdown-icon">🏆</span>
+                            Projets Réalisés
+                        </a>
+                        <a href="competence_aquise.html" class="dropdown-link">
+                            <span class="dropdown-icon">🔧</span>
+                            Compétences Acquises
+                        </a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                💼 Alternance BUT GEII - 2ème Année
+            </div>
+            <h1 class="hero-title">
+                Alternance chez <span class="gradient-text">SNEF Power Service</span>
+            </h1>
+            <p class="hero-subtitle">
+                Bureau d'études en électricité industrielle spécialisé dans le secteur nucléaire - Conception de coffrets électriques, schématique AutoCAD et préparation de dossiers techniques
+            </p>
+            <div class="quick-nav">
+                <a href="concevoir_alternace.html" class="quick-nav-btn">
+                    🔧 Concevoir
+                </a>
+                <a href="verifier_alterance.html" class="quick-nav-btn">
+                    ✅ Vérifier
+                </a>
+                <a href="isntaller_alternance.html" class="quick-nav-btn">
+                    🔌 Installer
+                </a>
+                <a href="maintenir_alterance.html" class="quick-nav-btn">
+                    ⚙️ Maintenir
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTENU ===== -->
+    <div class="container">
+
+        <!-- ===== PRÉSENTATION ===== -->
+        <section class="section">
+            <h2 class="section-title">Présentation de l'Alternance</h2>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-icon">🏢</div>
+                    <h3 class="info-card-title">Entreprise</h3>
+                    <p class="info-card-text">
+                        <strong>SNEF Power Service</strong>, bureau d'études spécialisé dans la conception électrique pour le secteur nucléaire, avec une expertise en schématique, coffrets électriques et dossiers techniques.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon">🎯</div>
+                    <h3 class="info-card-title">Missions</h3>
+                    <p class="info-card-text">
+                        Conception de coffrets électriques sur AutoCAD, réalisation de schémas synoptiques, programmation AutoLISP, préparation des documents DOE et notices techniques pour le projet <strong>THF1</strong>.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon">📅</div>
+                    <h3 class="info-card-title">Durée & Rythme</h3>
+                    <p class="info-card-text">
+                        Alternance d'<strong>un an</strong> en 2ème année de BUT GEII, avec un rythme de <strong>3 semaines en entreprise / 1 semaine à l'IUT</strong>, débutée en septembre 2024.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== COMPÉTENCES ===== -->
+        <section class="section">
+            <h2 class="section-title">Compétences Développées en Alternance</h2>
+
+            <div class="competences-list">
+                <div class="competence-item">
+                    <span class="competence-badge">C1</span>
+                    <span class="competence-text">Concevoir des systèmes électriques industriels (coffrets, synoptiques, emboîtements)</span>
+                </div>
+
+                <div class="competence-item">
+                    <span class="competence-badge">C2</span>
+                    <span class="competence-text">Vérifier la conformité documentaire et technique selon les normes nucléaires</span>
+                </div>
+
+                <div class="competence-item">
+                    <span class="competence-badge">C3</span>
+                    <span class="competence-text">Maintenir et améliorer des systèmes existants (barrière automatique)</span>
+                </div>
+
+                <div class="competence-item">
+                    <span class="competence-badge">C4</span>
+                    <span class="competence-text">Préparer l'installation via schémas et documentation technique</span>
+                </div>
+
+                <div class="competence-item">
+                    <span class="competence-badge">C5</span>
+                    <span class="competence-text">Organiser et structurer des dossiers techniques complexes (DOE, certificats)</span>
+                </div>
+
+                <div class="competence-item">
+                    <span class="competence-badge">C6</span>
+                    <span class="competence-text">Communiquer avec les équipes et rédiger des notices techniques</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MATIÈRES ===== -->
+        <section class="section">
+            <h2 class="section-title">Matières & Compétences Mobilisées</h2>
+
+            <div class="matieres-grid">
+                <div class="matiere-tag">
+                    <div class="matiere-name">📐 CAO</div>
+                    <div class="matiere-desc">AutoCAD, schématique</div>
+                </div>
+
+                <div class="matiere-tag">
+                    <div class="matiere-name">⚡ Électrotechnique</div>
+                    <div class="matiere-desc">Normes BT, protection</div>
+                </div>
+
+                <div class="matiere-tag">
+                    <div class="matiere-name">💻 Programmation</div>
+                    <div class="matiere-desc">AutoLISP, automatisation</div>
+                </div>
+
+                <div class="matiere-tag">
+                    <div class="matiere-name">📋 Documentation</div>
+                    <div class="matiere-desc">Notices, DOE, certificats</div>
+                </div>
+
+                <div class="matiere-tag">
+                    <div class="matiere-name">☢️ Nucléaire</div>
+                    <div class="matiere-desc">Normes, procédures</div>
+                </div>
+
+                <div class="matiere-tag">
+                    <div class="matiere-name">🔍 Vérification</div>
+                    <div class="matiere-desc">LOMC, LOFC, contrôle</div>
+                </div>
+
+                <div class="matiere-tag">
+                    <div class="matiere-name">🤖 Automatisme</div>
+                    <div class="matiere-desc">Capteurs, logique</div>
+                </div>
+
+                <div class="matiere-tag">
+                    <div class="matiere-name">📊 Gestion projet</div>
+                    <div class="matiere-desc">Organisation, planning</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA ===== -->
+        <div class="cta-section">
+            <h2 class="cta-title">Découvrez Mon Parcours en Alternance</h2>

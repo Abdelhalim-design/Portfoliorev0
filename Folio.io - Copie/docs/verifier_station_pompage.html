@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vérifier - Station de Pompage | Portfolio GEII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --primary-light: #38bdf8;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            
+            --border: rgba(148, 163, 184, 0.1);
+            --border-hover: rgba(14, 165, 233, 0.3);
+            
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-glow: 0 0 20px rgba(14, 165, 233, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            border-bottom: 1px solid var(--border-hover);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 80px;
+        }
+
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo:hover {
+            color: var(--primary-light);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        .nav-link.active {
+            color: var(--primary-light);
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        .chevron {
+            margin-left: 0.25rem;
+            font-size: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover .chevron {
+            transform: rotate(180deg);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 0.75rem);
+            left: 0;
+            min-width: 320px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-category {
+            padding: 0.75rem 1rem 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-category:first-child {
+            margin-top: 0;
+        }
+
+        .dropdown-category::before {
+            content: '';
+            width: 3px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            transition: all 0.2s ease;
+            margin: 0.125rem 0;
+        }
+
+        .dropdown-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+            transform: translateX(4px);
+        }
+
+        .dropdown-link.active {
+            color: var(--primary-light);
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        .dropdown-sublink {
+            padding-left: 2.5rem;
+            font-size: 0.875rem;
+        }
+
+        .dropdown-sublink::before {
+            content: '→';
+            position: absolute;
+            left: 1.75rem;
+            color: var(--text-muted);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0.5rem;
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 2rem 4rem;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+
+        .card h2 {
+            font-size: 1.75rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--primary-light);
+            margin: 2rem 0 1rem;
+        }
+
+        /* ===== BADGES ===== */
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            color: var(--primary-light);
+            font-weight: 500;
+        }
+
+        .badge.competence {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.2);
+            color: var(--secondary);
+        }
+
+        .badge.matiere {
+            background: rgba(255, 152, 0, 0.1);
+            border-color: rgba(255, 152, 0, 0.2);
+            color: #ffa726;
+        }
+
+        /* ===== TABLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        thead {
+            background: var(--bg-hover);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            color: var(--primary-light);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        td ul {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        td ul li {
+            margin: 0.5rem 0;
+        }
+
+        /* ===== IMAGES ===== */
+        img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .image-caption {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== CONTENT BOX ===== */
+        .content-box {
+            background: rgba(14, 165, 233, 0.05);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .content-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .content-box li {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        /* ===== INFO BOX ===== */
+        .info-box {
+            background: rgba(14, 165, 233, 0.08);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-box ul {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .info-box li {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        /* ===== MATIERE BOX ===== */
+        .matiere-box {
+            background: rgba(255, 152, 0, 0.08);
+            border-left: 4px solid #ffa726;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .matiere-box ul {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .matiere-box li {
+            margin: 0.5rem 0;
+            color: #ffa726;
+        }
+
+        /* ===== BLOCKQUOTE ===== */
+        blockquote {
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            background: rgba(14, 165, 233, 0.05);
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        /* ===== BILAN ===== */
+        .bilan {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid var(--border-hover);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+
+        .bilan h2, .bilan h3 {
+            color: var(--primary-light);
+            border: none;
+        }
+
+        .bilan ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .bilan li {
+            margin: 0.5rem 0;
+        }
+
+        /* ===== HR ===== */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
+            margin: 2.5rem 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 0.5rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s ease;
+            }
+
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                max-height: 0;
+                padding: 0;
+                transition: max-height 0.3s ease;
+            }
+
+            .nav-item.open .dropdown {
+                max-height: 1000px;
+                padding: 0.5rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 100px 1rem 2rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            table {
+                font-size: 0.875rem;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">⚡</div>
+                <span>Portfolio GEII</span>
+            </a>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>🏠 Accueil</span>
+                        <span class="chevron">▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <a href="index.html" class="dropdown-link">👤 À propos</a>
+                        <a href="Somaires.html" class="dropdown-link">📑 Sommaire</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="referenciel.html" class="nav-link">📊 Référentiel</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <span>📚 Projets</span>
+                        <span class="chevron">▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <div class="dropdown-category">🎓 1ère Année</div>
+                        <div class="dropdown-category">Semestre 1</div>
+                        <a href="Pompe.html" class="dropdown-link">💧 Station de Pompage</a>
+                        <a href="concevoir_station_pompage.html" class="dropdown-link dropdown-sublink">Concevoir</a>
+                        <a href="verifier_station_pompage.html" class="dropdown-link dropdown-sublink active">Vérifier</a>
+                        
+                        <a href="Robot_suiveur.html" class="dropdown-link">🤖 Robot Suiveur</a>
+                        <a href="concevoir_robot_suiveur.html" class="dropdown-link dropdown-sublink">Concevoir</a>
+                        <a href="verifier_robot_suiveur.html" class="dropdown-link dropdown-sublink">Vérifier</a>
+
+                        <div class="dropdown-category">Semestre 2</div>
+                        <a href="sae_drone.html" class="dropdown-link">🚁 Moteur de Drone</a>
+                        <a href="concevoir_moteur_drone.html" class="dropdown-link dropdown-sublink">Concevoir</a>
+                        <a href="verifier_moteur_drone.html" class="dropdown-link dropdown-sublink">Vérifier</a>
+                        
+                        <a href="sae_snake.html" class="dropdown-link">🎮 Snake / Arkanoid</a>
+                        <a href="concevoir_sae_snake.html" class="dropdown-link dropdown-sublink">Concevoir</a>
+                        <a href="verifier_sae_snake.html" class="dropdown-link dropdown-sublink">Vérifier</a>
+
+                        <div class="dropdown-category">🎓 2ème Année</div>
+                        <div class="dropdown-category">Semestre 3</div>
+                        <a href="#" class="dropdown-link">🔧 Projet S3 (à venir)</a>
+                        <div class="dropdown-category">Semestre 4</div>
+                        <a href="#" class="dropdown-link">⚙️ Projet S4 (à venir)</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>💼 Expérience</span>
+                        <span class="chevron">▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <a href="projet_realiser.html" class="dropdown-link">🏆 Projets Réalisés</a>
+                        <a href="competence_aquise.html" class="dropdown-link">🔧 Compétences Acquises</a>
+                        <a href="alternace.html" class="dropdown-link">
+                            <span class="dropdown-icon">🔧</span>
+                            Experience professionnel
+                        </a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">📞 Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1 class="hero-title">✅ Station de Pompage</h1>
+            <p class="hero-subtitle">Partie VÉRIFIER - Compétence C2</p>
+        </div>
+
+        <div class="card">
+            <h2>🔹 C2a – Vérifier le fonctionnement d'un système automatisé</h2>
+            <p>Cette compétence consiste à <strong>valider le bon fonctionnement d'un système réel</strong> à l'aide d'outils de mesure, de tests, et de protocoles structurés.</p>
+            
+            <div class="badge-group">
+                <span class="badge competence">💡 Compétence C2a</span>
+                <span class="badge matiere">⚡ Électrotechnique</span>
+                <span class="badge matiere">⚙️ Automatisme</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🧪 Mise en situation</h3>
+            <p>Après avoir terminé le câblage et la programmation de la station de pompage, j'ai effectué des <strong>tests fonctionnels</strong> pour vérifier que le comportement du système correspondait au GRAFCET prévu.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>📸 Photo de la platine</th>
+                        <th>✅ Tests réalisés</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <img src="images/sae pompe/La_PLATINE_legende.png" alt="Platine avec légende">
+                        </td>
+                        <td>
+                            <img src="images/sae pompe/sequence_de_test.png" alt="Séquence de test">
+                            <ul>
+                                <li><strong>Vérification des tensions</strong> avec multimètre <em>(24V DC aux bornes du transformateur)</em></li>
+                                <li><strong>Contrôle des capteurs TOR</strong> simulant les niveaux d'eau</li>
+                                <li><strong>Alternance automatique des pompes</strong> selon la logique du programme</li>
+                                <li><strong>Test d'arrêt d'urgence</strong> via bouton poussoir</li>
+                                <li><strong>Identification et correction d'un court-circuit</strong> (fil mal dénudé)</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🧰 Automate utilisé</h3>
+            <img src="images/sae pompe/automate utiliser.png" alt="Automate utilisé">
+            <p class="image-caption">Utilisation d'un automate programmable industriel (API) pour exécuter et valider la séquence automatisée</p>
+
+            <h3>🧩 Lien avec la compétence C2a</h3>
+            <div class="info-box">
+                <p>Chaque test visait à <strong>valider le fonctionnement réel du système par rapport aux attentes</strong>. Cela fait pleinement partie de la compétence :</p>
+                <ul>
+                    <li>Vérification de <strong>l'alimentation et des tensions</strong></li>
+                    <li>Validation des <strong>entrées/sorties (capteurs, actionneurs)</strong></li>
+                    <li><strong>Comparaison entre comportement attendu et comportement observé</strong></li>
+                </ul>
+            </div>
+
+            <h3>📚 Lien avec les matières</h3>
+            <div class="matiere-box">
+                <ul>
+                    <li><strong>Physique appliquée</strong> : mesure des tensions, alimentation du circuit</li>
+                    <li><strong>Électronique</strong> : détection et résolution de court-circuits</li>
+                    <li><strong>Automatisme</strong> : exécution de scénarios définis dans le GRAFCET</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔹 C2b – Mettre en œuvre une stratégie d'amélioration</h2>
+            <p>Cette compétence vise à <strong>proposer et intégrer des améliorations concrètes</strong> pour rendre le système plus fiable, plus sûr ou plus performant.</p>
+
+            <div class="badge-group">
+                <span class="badge competence">💡 Compétence C2b</span>
+                <span class="badge">🔧 Amélioration continue</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🔧 Améliorations apportées</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>⚙️ Élément modifié</th>
+                        <th>🖼️ Illustration</th>
+                        <th>📌 Objectif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Commutateur 3 positions</td>
+                        <td><img src="images/sae pompe/Photoaveclecomu.png" alt="Commutateur"></td>
+                        <td>Ajout d'un <strong>mode test / arrêt / automatique</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Capteur de niveau d'eau</td>
+                        <td><img src="images/sae pompe/ameloiratio avec le capteur.png" alt="Capteur"></td>
+                        <td><strong>Sécurité anti-débordement</strong> physique</td>
+                    </tr>
+                    <tr>
+                        <td>Alternance des pompes</td>
+                        <td><img src="images/sae pompe/alternace_des_pompes.png" alt="Alternance des pompes"></td>
+                        <td>Évite l'usure prématurée d'une pompe</td>
+                    </tr>
+                    <tr>
+                        <td>Voyant lumineux</td>
+                        <td><img src="images/sae pompe/ajout_du voyant.png" alt="Voyant"></td>
+                        <td><strong>Diagnostic visuel</strong> immédiat</td>
+                    </tr>
+                    <tr>
+                        <td>Relais de surveillance de phase</td>
+                        <td><img src="images/sae pompe/Bilan_amelioration.png" alt="Relais"></td>
+                        <td>Protection contre <strong>inversion de phase</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Analyse de datasheet relais</td>
+                        <td><img src="images/sae pompe/datasheet.png" alt="Datasheet"></td>
+                        <td>Compréhension technique du composant</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>📘 Lien avec la compétence C2b</h3>
+            <div class="info-box">
+                <p>Ces modifications relèvent directement de la compétence C2b car elles :</p>
+                <ul>
+                    <li><strong>Améliorent la sécurité</strong> (voyant, capteur, relais)</li>
+                    <li><strong>Optimisent la durabilité</strong> (alternance des pompes)</li>
+                    <li><strong>Facilitent la maintenance</strong> (commutateur, visualisation)</li>
+                </ul>
+                <p style="margin-top: 15px;">Elles ont été validées par :</p>
+                <ul>
+                    <li>la <strong>mise à jour du programme automate</strong></li>
+                    <li>des <strong>tests fonctionnels complémentaires</strong></li>
+                    <li>des <strong>ajustements du câblage</strong></li>
+                </ul>
+            </div>
+
+            <h3>🛠️ Partie programmation (Ladder)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonction Ladder</th>
+                        <th>Capture</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Maintenance des pompes</td>
+                        <td><img src="images/sae pompe/Ladder.png" alt="Ladder"></td>
+                    </tr>
+                    <tr>
+                        <td>Programmation du relais</td>
+                        <td><img src="images/sae pompe/Programtion_relais.png" alt="Programmation relais"></td>
+                    </tr>
+                    <tr>
+                        <td>Gestion du capteur</td>
+                        <td><img src="images/sae pompe/Program_du_capteur.png" alt="Programme capteur"></td>
+                    </tr>
+                    <tr>
+                        <td>Alternance pompe / mode manuel</td>
+                        <td><img src="images/sae pompe/Maintenant_Pompe.png" alt="Maintenance pompe"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <img src="images/sae pompe/Maintenant_Pompe.png" alt="Maintenance Pompe" style="margin: 20px auto; display: block;">
+
+            <h3>📚 Lien avec les matières</h3>
+            <div class="matiere-box">
+                <ul>
+                    <li><strong>Automatisme</strong> : adaptation du GRAFCET et du programme</li>
+                    <li><strong>Électronique</strong> : choix et intégration des composants (capteur, relais, voyant…)</li>
+                    <li><strong>Informatique industrielle</strong> : reprogrammation via <strong>Machine Expert</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bilan">
+            <h3>🧠 Synthèse – Partie "Vérifier"</h3>
+            <p>Cette activité m'a permis de :</p>
+            <ul>
+                <li><strong>Valider le fonctionnement réel</strong> d'un système automatisé</li>
+                <li><strong>Appliquer une logique de test industrielle</strong></li>
+                <li><strong>Mettre en œuvre des améliorations ciblées</strong></li>
+                <li><strong>Travailler de manière interdisciplinaire</strong> (électronique, automatisme, programmation)</li>
+            </ul>
+            <blockquote>
+                ✅ Ces compétences sont essentielles dans les métiers liés à la maintenance, au développement et à l'optimisation des systèmes industriels automatisés.
+            </blockquote>
+        </div>
+    </div>
+
+    <script>
+        // Scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Dropdown management
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        navItems.forEach(item => {
+            const link = item.querySelector('.nav-link');
+            const dropdown = item.querySelector('.dropdown');
+            
+            if (dropdown) {
+                link.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 1024) {
+                        e.preventDefault();
+                        
+                        navItems.forEach(otherItem => {
+                            if (otherItem !== item) {
+                                otherItem.classList.remove('open');
+                            }
+                        });
+                        
+                        item.classList.toggle('open');
+                    }
+                });
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.dropdown-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    navItems.forEach(item => item.classList.remove('open'));
+                }
+            });
+        });
+
+        // Close menu on outside click
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('nav') && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                navItems.forEach(item => item.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

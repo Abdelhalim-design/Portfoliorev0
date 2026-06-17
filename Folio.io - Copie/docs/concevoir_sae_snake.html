@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concevoir - Moteur de Drone | Portfolio GEII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --primary-light: #3385FF;
+            --secondary: #00D9FF;
+            --accent: #FFB800;
+            --success: #00E676;
+            --purple: #7C3AED;
+            --pink: #EC4899;
+            
+            --dark: #0A0E27;
+            --dark-secondary: #151B35;
+            --dark-tertiary: #1F2843;
+            --gray: #8B92B0;
+            --gray-light: #C4C9E0;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--gray-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== BACKGROUNDS ===== */
+        .particles-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float-particle 20s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(100px, -100px); }
+            50% { transform: translate(-50px, -200px); }
+            75% { transform: translate(150px, -150px); }
+        }
+
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .spotlight {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.5);
+            backdrop-filter: blur(40px) saturate(180%);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 14, 39, 0.95);
+            box-shadow: 0 8px 32px rgba(0, 102, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo::before {
+            content: '⚡';
+            font-size: 1.8rem;
+            animation: pulse 2s infinite;
+            -webkit-text-fill-color: currentColor;
+            background: none;
+            filter: drop-shadow(0 0 10px rgba(0, 102, 255, 0.5));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.8; }
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.3rem;
+            color: var(--gray-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.3), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--white);
+            background: rgba(0, 102, 255, 0.15);
+            box-shadow: 0 0 25px rgba(0, 102, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 1rem);
+            left: 0;
+            min-width: 360px;
+            background: rgba(21, 27, 53, 0.98);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 20px;
+            padding: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-15px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .dropdown-title::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            padding: 0.9rem 1.1rem;
+            color: var(--gray-light);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            transform: scaleY(0);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .dropdown-link:hover {
+            background: rgba(0, 102, 255, 0.15);
+            color: var(--white);
+            transform: translateX(10px);
+        }
+
+        .dropdown-link:hover::before {
+            transform: scaleY(1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 0.7rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(0, 102, 255, 0.1);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 140px 2rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(0, 217, 255, 0.2));
+            border: 2px solid rgba(0, 102, 255, 0.4);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--purple));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 6s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: linear-gradient(135deg, rgba(21, 27, 53, 0.9), rgba(31, 40, 67, 0.9));
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--purple));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 102, 255, 0.6);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.4);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-light);
+            margin: 2.5rem 0 1.5rem;
+            font-weight: 700;
+        }
+
+        /* ===== BADGES ===== */
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(0, 102, 255, 0.15);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary-light);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            background: rgba(0, 102, 255, 0.25);
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+        }
+
+        /* ===== TABLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: rgba(10, 14, 39, 0.5);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        thead {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(0, 217, 255, 0.2));
+        }
+
+        th {
+            padding: 1.2rem;
+            text-align: left;
+            color: var(--white);
+            font-weight: 700;
+            border-bottom: 2px solid rgba(0, 102, 255, 0.3);
+        }
+
+        td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+            color: var(--gray-light);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(0, 102, 255, 0.08);
+        }
+
+        /* ===== IMAGES ===== */
+        img {
+            width: 100%;
+            border-radius: 16px;
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            margin: 2rem 0;
+            box-shadow: 0 10px 40px rgba(0, 102, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        img:hover {
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.4);
+        }
+
+        .image-caption {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== TWO COLUMNS ===== */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .column-box {
+            background: linear-gradient(135deg, rgba(21, 27, 53, 0.9), rgba(31, 40, 67, 0.9));
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .column-box:hover {
+            border-color: rgba(0, 102, 255, 0.6);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.3);
+        }
+
+        .column-box h2,
+        .column-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        /* ===== CODE & DETAILS ===== */
+        details {
+            background: rgba(10, 14, 39, 0.6);
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+
+        details:hover {
+            border-color: rgba(0, 102, 255, 0.4);
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--primary-light);
+            padding: 0.5rem;
+            user-select: none;
+            font-size: 1.1rem;
+        }
+
+        summary:hover {
+            color: var(--secondary);
+        }
+
+        /* ===== BLOCKQUOTE ===== */
+        blockquote {
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem 2rem;
+            background: rgba(0, 102, 255, 0.1);
+            border-radius: 0 12px 12px 0;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--gray-light);
+            box-shadow: 0 5px 20px rgba(0, 102, 255, 0.2);
+        }
+
+        /* ===== LISTS ===== */
+        ul, ol {
+            padding-left: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        li {
+            margin: 0.8rem 0;
+            color: var(--gray-light);
+            line-height: 1.8;
+        }
+
+        /* ===== BILAN ===== */
+        .bilan {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.15), rgba(124, 58, 237, 0.15));
+            border: 2px solid rgba(0, 102, 255, 0.4);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 4rem 0;
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        }
+
+        .bilan h2 {
+            color: var(--white);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.5);
+            z-index: 999;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.7);
+        }
+
+        .scroll-to-top::before {
+            content: '↑';
+            font-size: 1.8rem;
+            color: var(--white);
+            font-weight: 900;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(10, 14, 39, 0.98);
+                backdrop-filter: blur(40px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                transform: translateX(100%);
+                transition: all 0.4s ease;
+                height: calc(100vh - 80px);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                transform: translateX(0);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+                padding: 0;
+            }
+
+            .nav-item.open .dropdown {
+                max-height: 1000px;
+                padding: 1.2rem;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 120px 1.5rem 3rem;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            border: 2px solid var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--primary-light), var(--secondary));
+            box-shadow: 0 0 10px var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particles Background -->
+    <div class="particles-background" id="particles"></div>
+
+    <!-- Grid Background -->
+    <div class="grid-background"></div>
+
+    <!-- Spotlight -->
+    <div class="spotlight" id="spotlight"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">AZ.GEII</a>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a href="referenciel.html" class="nav-link">Référentiel</a>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link active">
+                        Projets
+                        <span>▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <div class="dropdown-title">📌 1ère année</div>
+                        <a href="Pompe.html" class="dropdown-link">💧 Station de Pompage</a>
+                        <a href="Robot_suiveur.html" class="dropdown-link">🤖 Robot Suiveur</a>
+                        <a href="sae_drone.html" class="dropdown-link">🚁 Moteur de Drone</a>
+                        <a href="sae_snake.html" class="dropdown-link">🎮 Jeu Snake</a>
+                    </div>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">
+                        Expérience
+                        <span>▾</span>
+                    </a>
+                    <div class="dropdown">
+                        <a href="projet_realiser.html" class="dropdown-link">🏆 Projets Perso</a>
+                        <a href="competence_aquise.html" class="dropdown-link">🔧 Compétences</a>
+                        <a href="alternace.html" class="dropdown-link">💼 Expérience Pro</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+        <div class="container">
+            <div class="hero">
+                <h1 class="hero-title">🎮 Portfolio SAE Arkanoid – BUT GEII 1ère Année</h1>
+                <p class="hero-subtitle">Compétence : Concevoir</p>
+            </div>
+    
+            <div class="card">
+                <h2>🔹 Contexte</h2>
+                <p>Initialement, notre projet consistait à réaliser une borne d'arcade miniature, mais après analyse des contraintes (transport, esthétique et complexité), nous avons pivoté vers une console portable inspirée de la Game Boy.</p>
+            </div>
+    
+            <div class="card">
+                <h2>🔸 Activités réalisées</h2>
+    
+                <h3>📋 Cahier des charges et planification</h3>
+                <div class="content-box">
+                    <ul>
+                        <li>Analyse des besoins réels et adaptation du projet : abandon de la borne d'arcade pour une console portable.</li>
+                        <li>Rédaction d'un cahier des charges incluant les composants (PIC16F18877, écran TFT), contraintes techniques (taille, budget) et moyens disponibles à l'IUT.</li>
+                        <li>Utilisation d'un <strong>diagramme de Gantt</strong> pour organiser les tâches et planifier le projet.</li>
+                    </ul>
+                </div>
+    
+                <img src="images/Sae snake/diagrame_de_gant.jpg" alt="Diagramme de Gantt">
+    
+                <div class="content-box">
+                    <p><strong>Apprentissage critique :</strong></p>
+                    <ul>
+                        <li>Adapter un projet aux contraintes techniques et matérielles.</li>
+                        <li>Maîtriser la gestion de projet pour assurer le respect des délais.</li>
+                    </ul>
+                    <p><strong>Lien avec les matières :</strong></p>
+                    <ul>
+                        <li><strong>Communication & PPP</strong> : présentation et argumentation des choix lors des réunions de suivi.</li>
+                        <li><strong>Automatisme & Informatique industrielle</strong> : structuration des tâches et formalisation du cahier des charges.</li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="card">
+                <h2>🔧 Conception mécanique (SolidWorks)</h2>
+                <div class="content-box">
+                    <ul>
+                        <li>Conception 3D du boîtier à partir de croquis papier et de mesures précises (pied à coulisse, datasheet).</li>
+                        <li>Réajustement des dimensions pour intégrer le PCB prototype.</li>
+                        <li>Création d'un système de fermeture vissé inspiré des calculatrices (impression 3D plus simple à réaliser).</li>
+                    </ul>
+                </div>
+    
+                <h3>PCB prototype utilisé</h3>
+                <img src="images/Sae snake/PCB_joystique.png" alt="PCB joystick">
+    
+                <h3>📸 Représentations du Projet SAE Snake</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>🔍 Vue technique</th>
+                            <th>📐 Cotation CAO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="images/Sae snake/Image du croquis.PNG" alt="Croquis"></td>
+                            <td><img src="images/Sae snake/cotation_pcb_solidworks.png" alt="Cotation"></td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <blockquote>
+                    📝 À gauche : le <strong>croquis fonctionnel initial</strong> du projet SAE Arcanoid, illustrant les composants clés et leurs connexions logiques.<br>
+                    🧰 À droite : la <strong>modélisation détaillée sous SolidWorks</strong> avec les <strong>cotes précises du PCB</strong>, utilisée pour la fabrication.
+                </blockquote>
+    
+                <h3>🎯 Boîtier final du projet SAE Snake</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>🔲 Vue avant</th>
+                            <th>🔄 Vue arrière</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="images/Sae snake/boitier_final.png" alt="Boîtier avant"></td>
+                            <td><img src="images/Sae snake/arriere_boitier.png" alt="Boîtier arrière"></td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <h4>Petite vidéo illustrative</h4>
+                <div class="video-container">
+                    <a href="https://youtu.be/8NDEZ3Jczmg" target="_blank">
+                        <img src="https://img.youtube.com/vi/8NDEZ3Jczmg/hqdefault.jpg" alt="Test du moteur">
+                    </a>
+                </div>
+    
+                <blockquote>
+                    🛠️ Le boîtier a été conçu pour <strong>protéger l'électronique</strong> tout en assurant l'accès aux connecteurs.<br>
+                    🔌 <strong>Vue avant</strong> : interfaces utilisateurs et connecteurs accessibles.<br>
+                    🔧 <strong>Vue arrière</strong> : accès aux bornes d'alimentation et éventuelles aérations.
+                </blockquote>
+    
+                <div class="content-box">
+                    <p><strong>Apprentissage critique :</strong></p>
+                    <ul>
+                        <li>Adapter la conception au fur et à mesure des tests et impressions.</li>
+                        <li>Utiliser les itérations d'impression 3D pour corriger les défauts.</li>
+                    </ul>
+                    <p><strong>Lien avec les matières :</strong></p>
+                    <ul>
+                        <li><strong>Électronique & Systèmes embarqués</strong> : intégration mécanique du PCB.</li>
+                        <li><strong>Mathématiques & Physique appliquée</strong> : calculs de dimensions, utilisation du pied à coulisse.</li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="card">
+                <h2>🖨️ Utilisation de SuperSlicer pour l'impression 3D du boîtier</h2>
+                <p>Afin de fabriquer notre boîtier conçu sur SolidWorks, j'ai utilisé <strong>SuperSlicer</strong>, un logiciel de <strong>tranchage 3D</strong> (slicer) qui permet de convertir un modèle 3D en <strong>G-code</strong> lisible par l'imprimante 3D.</p>
+    
+                <h3>📝 Étapes réalisées</h3>
+                <div class="content-box">
+                    <ul>
+                        <li>🔍 <strong>Chargement du fichier STL</strong> du boîtier (issu de SolidWorks) dans SuperSlicer.</li>
+                        <li>🔧 <strong>Paramétrage des réglages d'impression</strong> : hauteur de couche, remplissage, température de buse et plateau.</li>
+                        <li>📏 <strong>Ajustement des supports</strong> et de la première couche pour assurer une bonne adhérence.</li>
+                        <li>📄 <strong>Génération du fichier G-code</strong> prêt à être transféré sur l'imprimante 3D.</li>
+                        <li>✅ <strong>Test d'impression</strong> et vérification des dimensions réelles après fabrication.</li>
+                    </ul>
+                </div>
+    
+                <h3>📸 Illustration</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Avant du boîtier</th>
+                            <th>Arrière du boîtier (PCB)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="images/Sae snake/Imprimer vue de face.jpg" alt="Avant impression"></td>
+                            <td><img src="images/Sae snake/arriere_imprimer.jpg" alt="Arrière impression"></td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <h3>🎓 Liens pédagogiques</h3>
+    
+                <h4>Apprentissage critique</h4>
+                <div class="content-box">
+                    <ul>
+                        <li>Comprendre le lien entre <strong>modélisation CAO</strong> et <strong>fabrication réelle</strong>.</li>
+                        <li>Apprendre à régler les paramètres d'un slicer pour garantir une impression <strong>fiable et précise</strong>.</li>
+                        <li>Savoir <strong>corriger les erreurs d'adhérence ou de surchauffe</strong> en modifiant le G-code ou les paramètres.</li>
+                    </ul>
+                </div>
+    
+                <h4>Lien avec les compétences GEII</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Compétence GEII</th>
+                            <th>Détail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>C1 – Concevoir</strong></td>
+                            <td>Transformer une modélisation 3D en objet physique via impression 3D</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C4 – Mettre en œuvre</strong></td>
+                            <td>Configurer une machine à commande numérique (ici l'imprimante) pour produire une pièce</td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <h4>📚 Lien avec les matières</h4>
+                <div class="content-box">
+                    <ul>
+                        <li><strong>Conception assistée par ordinateur (CAO)</strong> : lien direct avec le logiciel SolidWorks utilisé.</li>
+                        <li><strong>Fabrication numérique</strong> : paramétrage, test et validation de l'impression 3D.</li>
+                        <li><strong>Projet SAE (Snake ou autres)</strong> : intégration complète du boîtier dans la solution matérielle du projet.</li>
+                    </ul>
+                </div>
+    
+                <blockquote>
+                    📌 Grâce à cette étape, j'ai compris que concevoir un boîtier fonctionnel ne se limite pas à la modélisation : il faut aussi anticiper les contraintes d'impression comme la dilatation, les jeux mécaniques et la stabilité du modèle pendant l'impression.
+                </blockquote>
+            </div>
+    
+            <div class="card">
+                <h2>⚡ Conception électronique (KiCad)</h2>
+                <div class="content-box">
+                    <ul>
+                        <li>Réalisation du schéma électrique complet de la carte son.</li>
+                        <li>Création des fichiers Gerber et validation auprès du constructeur.</li>
+                        <li>Résolution d'erreurs de routage (erreurs de fils, problèmes de perçage).</li>
+                    </ul>
+                </div>
+    
+                <h3>📐 Schémas KiCad – Conception et Contrôle</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>🧠 Schéma de carte son (Projet)</th>
+                            <th>📄 Schéma reçu au contrôle de SAE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="images/Sae snake/kikade_carte_son.png" alt="KiCad carte son"></td>
+                            <td><img src="images/Sae snake/Realisationd'une autre carte son.png" alt="Contrôle SAE"></td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <blockquote>
+                    🎓 Ce tableau compare :<br>
+                    - À gauche : le <strong>schéma électrique que j'ai conçu moi-même</strong> sous KiCad, pour la réalisation de la carte son du projet SAE Snake.<br>
+                    - À droite : le <strong>schéma donné lors de mon contrôle de SAE</strong>, que j'ai dû analyser et corriger en temps limité.<br><br>
+                    🔍 Cet exercice m'a permis de valider ma capacité à :<br>
+                    - Lire un schéma électronique inconnu rapidement<br>
+                    - Repérer les incohérences de routage<br>
+                    - Appliquer la même rigueur que dans mon projet personnel
+                </blockquote>
+    
+                <h3>Routage de la carte son</h3>
+                <img src="images/Sae snake/image.png" alt="Routage">
+    
+                <h3>Création de fichier gerber avec les fichiers perçage</h3>
+                <img src="images/Sae snake/Capture d'écran 2025-06-07 140221.png" alt="Fichier Gerber">
+                <img src="images/Sae snake/Capture d'écran 2025-06-07 140238.png" alt="Tracer Gerber">
+    
+                <h3>Simulation chez le constructeur</h3>
+                <img src="images/Sae snake/Simulation_constructeur.png" alt="Simulation constructeur">
+    
+                <div class="content-box">
+                    <p><strong>Apprentissage critique :</strong></p>
+                    <ul>
+                        <li>Comprendre la chaîne de conception et de validation d'un PCB.</li>
+                        <li>Apprendre à gérer les erreurs et les contraintes du fabricant.</li>
+                    </ul>
+                    <p><strong>Lien avec les matières :</strong></p>
+                    <ul>
+                        <li><strong>Électronique & Systèmes embarqués</strong> : schéma électrique, routage, validation des fichiers Gerber.</li>
+                        <li><strong>Automatisme & Informatique industrielle</strong> : interactions entre le PCB et le microcontrôleur.</li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="card">
+                <h2>🔨 Brasure des composants et réalisation d'une liste</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Composant</th>
+                            <th>Référence</th>
+                            <th>Quantité</th>
+                            <th>Fonction</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Amplificateur</td>
+                            <td>LM386N</td>
+                            <td>1</td>
+                            <td>Amplification audio</td>
+                        </tr>
+                        <tr>
+                            <td>Potentiomètre</td>
+                            <td>10kΩ linéaire</td>
+                            <td>1</td>
+                            <td>Contrôle volume</td>
+                        </tr>
+                        <tr>
+                            <td>Condensateur</td>
+                            <td>10µF électrolytique</td>
+                            <td>2</td>
+                            <td>Découplage alimentation</td>
+                        </tr>
+                        <tr>
+                            <td>Condensateur</td>
+                            <td>100nF céramique</td>
+                            <td>1</td>
+                            <td>Filtrage HF</td>
+                        </tr>
+                        <tr>
+                            <td>Condensateur</td>
+                            <td>47nF céramique</td>
+                            <td>1</td>
+                            <td>Couplage entrée</td>
+                        </tr>
+                        <tr>
+                            <td>Condensateur</td>
+                            <td>220µF électrolytique</td>
+                            <td>1</td>
+                            <td>Filtrage sortie</td>
+                        </tr>
+                        <tr>
+                            <td>Résistance</td>
+                            <td>10Ω 1/4W</td>
+                            <td>1</td>
+                            <td>Protection sortie</td>
+                        </tr>
+                        <tr>
+                            <td>Résistance</td>
+                            <td>0Ω (strap)</td>
+                            <td>1</td>
+                            <td>Liaison directe</td>
+                        </tr>
+                        <tr>
+                            <td>Interrupteur</td>
+                            <td>ON/OFF</td>
+                            <td>1</td>
+                            <td>Mise sous tension</td>
+                        </tr>
+                        <tr>
+                            <td>Connecteurs</td>
+                            <td>2.54mm</td>
+                            <td>4</td>
+                            <td>Liaisons PCB</td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <p>Une fois qu'on a dressé une liste des composants, on est parti braser la carte son sur un poste de soudage :</p>
+                <p>On a pu souder les différents composants :</p>
+    
+                <img src="images/Sae snake/PCB_carte_son.png" alt="PCB carte son">
+    
+                <div class="content-box">
+                    <p><strong>Apprentissage critique :</strong> On a appris à bien braser et détecter les éventuelles pannes.</p>
+                    <p><strong>Compétence & Lien avec la matière :</strong> ELEN</p>
+                </div>
+            </div>
+    
+            <div class="card">
+                <h2>🔌 Réalisation du câblage global et configuration du microcontrôleur</h2>
+                <p>Dans le cadre du projet SAE Snake, j'ai réalisé l'<strong>intégration matérielle</strong> complète entre les différents composants : écran LCD, carte son, PCB joystick, et carte principale. Cette étape repose sur la <strong>configuration du microcontrôleur</strong> via <strong>MCC (MPLAB Code Configurator)</strong> ainsi que sur l'interprétation de <strong>datasheets techniques</strong> pour le câblage.</p>
+    
+                <h3>📌 Configuration des entrées/sorties (MCC)</h3>
+                <p>J'ai commencé par configurer l'ensemble des <strong>broches d'E/S</strong> (entrées/sorties) de mon microcontrôleur pour chaque composant connecté :</p>
+    
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MCC – Affectation des broches</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="images/Sae snake/pINmodule1.png" alt="Pin module 1"></td>
+                        </tr>
+                        <tr>
+                            <td><img src="images/Sae snake/Pinmodule2suit.png" alt="Pin module 2"></td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <blockquote>
+                    📌 Grâce à ce pin module, j'ai défini les broches à utiliser pour :<br>
+                    - l'écran LCD (SPI/I2C),<br>
+                    - le PCB de prototypage (GPIO, alimentation),<br>
+                    - la carte son (sortie audio),<br>
+                    - les joysticks et boutons (entrées numériques).
+                </blockquote>
+    
+                <h3>📚 Câblage basé sur les documentations techniques</h3>
+                <p>Pour garantir un câblage correct, j'ai utilisé les <strong>datasheets</strong> et schémas de référence des composants :</p>
+    
+                <h3>🔧 Schémas de câblage des composants</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>🎮 Joystick Shield – PCB</th>
+                            <th>🖥️ Écran LCD – I2C</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="images/Sae snake/Capture d'écran 2025-04-24 130112.png" alt="Schéma joystick"></td>
+                            <td><img src="images/Sae snake/Ecran_Cablage.jpg" alt="Schéma écran"></td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <blockquote>
+                    🔧 Ces schémas m'ont permis de :<br>
+                    - Identifier les <strong>broches de connexion</strong> pour chaque composant.<br>
+                    - Comprendre les <strong>protocoles utilisés</strong> (I2C, entrées numériques).<br>
+                    - Réaliser un <strong>câblage fonctionnel et fiable</strong> dans le respect des tensions et niveaux logiques.
+                </blockquote>
+    
+                <h3>🎓 Liens pédagogiques</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Élément travaillé</th>
+                            <th>Détail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Compétence visée</strong></td>
+                            <td>C1 – Concevoir une solution technique (matérielle ou logicielle)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Matière associée</strong></td>
+                            <td>Informatique embarquée / TP microcontrôleur</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Apprentissage critique</strong></td>
+                            <td><strong>C1a : Produire une analyse fonctionnelle d'un système</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Justification</strong></td>
+                            <td>J'ai été capable de déterminer les fonctions d'entrées/sorties, les types de signaux, et les connexions entre composants selon les spécifications matérielles.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SAE associée</strong></td>
+                            <td>SAE Snake / Carte embarquée connectée</td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <blockquote>
+                    🎓 Cette phase de conception m'a permis d'apprendre à lire un schéma technique, configurer un microcontrôleur de façon autonome et concevoir un câblage structuré pour un système électronique embarqué.
+                </blockquote>
+            </div>
+    
+            <div class="card">
+                <h2>🔋 Choix des composants et gestion énergétique</h2>
+                <p>Dans cette phase, il a été essentiel de <strong>sélectionner des composants</strong> compatibles entre eux et optimisés pour une <strong>consommation énergétique maîtrisée</strong>, en vue d'une alimentation sur batterie rechargeable. Cette démarche a impliqué une réflexion autour des critères suivants :</p>
+    
+                <div class="content-box">
+                    <ul>
+                        <li>Compatibilité en tension (5V ou 3.3V)</li>
+                        <li>Consommation énergétique des composants</li>
+                        <li>Disponibilité des modules</li>
+                        <li>Facilité d'intégration dans le système</li>
+                        <li>Taille physique des modules</li>
+                    </ul>
+                </div>
+    
+                <h3>📊 Tableau estimatif de la consommation par composant</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Composant</th>
+                            <th>Tension (V)</th>
+                            <th>Consommation (mA)</th>
+                            <th>Puissance (W)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Microcontrôleur PIC16F18877</td>
+                            <td>5V</td>
+                            <td>40</td>
+                            <td>0.20</td>
+                        </tr>
+                        <tr>
+                            <td>Écran TFT 2.8" SPI</td>
+                            <td>5V</td>
+                            <td>60</td>
+                            <td>0.30</td>
+                        </tr>
+                        <tr>
+                            <td>Boutons poussoir (x4)</td>
+                            <td>5V</td>
+                            <td>10</td>
+                            <td>0.05</td>
+                        </tr>
+                        <tr>
+                            <td>Joystick 4 directions</td>
+                            <td>5V</td>
+                            <td>20</td>
+                            <td>0.10</td>
+                        </tr>
+                        <tr>
+                            <td>PCB Joystick Shield v1.a</td>
+                            <td>5V</td>
+                            <td>15</td>
+                            <td>0.075</td>
+                        </tr>
+                        <tr>
+                            <td>Module TP4056 (veille)</td>
+                            <td>3.7V</td>
+                            <td>10</td>
+                            <td>0.037</td>
+                        </tr>
+                        <tr>
+                            <td>Carte son (AOP LM386)</td>
+                            <td>5V</td>
+                            <td>25</td>
+                            <td>0.125</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total estimé</strong></td>
+                            <td>-</td>
+                            <td><strong>180 mA</strong></td>
+                            <td><strong>≈ 0.9 W</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <h3>🔌 Choix du module de charge et de la batterie</h3>
+                <p>Sur la base du tableau précédent, une consommation moyenne de <strong>180 mA</strong> pour le système complet a été estimée.</p>
+    
+                <h4>Choix du module de charge : <strong>TP4056</strong></h4>
+                <div class="content-box">
+                    <ul>
+                        <li>Module compact, spécialisé dans la <strong>recharge des batteries Li-ion 3.7V</strong>.</li>
+                        <li>Intègre la <strong>protection contre les surtensions</strong>, surintensités et court-circuits.</li>
+                        <li>Prend en charge un courant de charge jusqu'à <strong>1A</strong>, suffisant pour notre batterie et usage.</li>
+                    </ul>
+                </div>
+    
+                <img src="images/Sae snake/Module de charge.png" alt="Module de charge">
+    
+                <h4>Choix de la batterie : <strong>Batterie Li-ion 3.7V 1000 mAh</strong></h4>
+                <div class="content-box">
+                    <ul>
+                        <li>Récupérée d'une manette PS4 HS (économie circulaire)</li>
+                        <li>Donne une autonomie théorique ≈ <strong>5h</strong> (1000 mAh / 180 mA)</li>
+                        <li>Forme compacte, facile à intégrer dans le boîtier</li>
+                    </ul>
+                </div>
+    
+                <img src="images/Sae snake/Batteire.png" alt="Batterie">
+    
+                <h3>📚 Apprentissage critique</h3>
+                <div class="content-box">
+                    <ul>
+                        <li>Savoir <strong>estimer les besoins énergétiques</strong> d'un système embarqué.</li>
+                        <li>Savoir <strong>dimensionner une source d'énergie</strong> (batterie + module de charge) selon la <strong>consommation réelle</strong>.</li>
+                        <li>Comprendre <strong>l'équilibre entre puissance, encombrement et autonomie</strong>.</li>
+                        <li>Maîtriser la <strong>conception électronique sous contraintes physiques et énergétiques</strong>.</li>
+                        <li>Réutiliser un composant (batterie PS4) de manière responsable, en lien avec une <strong>démarche écoresponsable</strong>.</li>
+                    </ul>
+                </div>
+    
+                <h3>📖 Lien avec les matières</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matière</th>
+                            <th>Liens concrets dans le projet</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Électronique & Systèmes embarqués</strong></td>
+                            <td>Étude du schéma électrique, calcul de consommation, intégration du TP4056, conception du circuit de charge</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Automatisme & Informatique industrielle</strong></td>
+                            <td>Interaction entre l'alimentation, le microcontrôleur et les entrées/sorties du système</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Physique appliquée</strong></td>
+                            <td>Calcul de puissance, estimation d'autonomie, rendement de charge, gestion thermique</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gestion de projet / Développement durable</strong></td>
+                            <td>Réutilisation de composants, réflexion sur la durabilité du système</td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <h3>🔧 Conception du module de charge sous KiCad</h3>
+                <p>Pour valider la solution, le module de charge a été intégré dans le schéma global sous <strong>KiCad</strong>. Cela a nécessité :</p>
+    
+                <div class="content-box">
+                    <ul>
+                        <li>La création du <strong>schéma électrique</strong></li>
+                        <li>Le <strong>routage manuel</strong> du PCB</li>
+                        <li>La <strong>génération des fichiers Gerber</strong> pour fabrication</li>
+                    </ul>
+                </div>
+    
+                <h4>Schéma électrique</h4>
+                <img src="images/Sae snake/shcema modulede charge.jpg" alt="Schéma module de charge">
+            </div>
+    
+            <div class="card">
+                <h2>💻 Programmation du jeu Arkanoid – SAE Snake</h2>
+    
+                <div class="content-box">
+                    <p><strong>Compétence :</strong> C1 – Concevoir une solution matérielle ou logicielle</p>
+                    <p><strong>Matières associées :</strong> Informatique embarquée, Automatisme & Interfaces utilisateur</p>
+                    <p><strong>Apprentissage critique :</strong> Transformer un cahier des charges en code fonctionnel, corriger des bugs, organiser une structure logicielle robuste</p>
+                </div>
+    
+                <h3>⚙️ Initialisation des paramètres du jeu</h3>
+                <pre><code>#define SCREEN_WIDTH  320
+    #define SCREEN_HEIGHT 240
+    #define ROTATION      1</code></pre>
+            </div>
+    
+            <div class="card">
+                <h2>🎮 Analyse complète du code Arkanoid</h2>
+    
+                <h3>📋 Vue d'ensemble du projet</h3>
+                <p>Ce code implémente un jeu Arkanoid complet sur microcontrôleur PIC avec écran TFT, démontrant une maîtrise des <strong>systèmes embarqués</strong> et de la <strong>programmation en C</strong>.</p>
+    
+                <h3>📦 Section 1: Inclusions et définitions globales</h3>
+                <pre><code>#include "mcc_generated_files/mcc.h"
+    #include "ILI9341.h"
+    #include "GFX_Library.h"
+    #include &lt;stdbool.h&gt;
+    #include &lt;stdio.h&gt;</code></pre>
+    
+                <div class="content-box">
+                    <p><strong>💡 Explication :</strong></p>
+                    <ul>
+                        <li>Intégration des bibliothèques générées automatiquement par MCC (MPLAB Code Configurator)</li>
+                        <li>Utilisation de l'écran ILI9341 (320x240 pixels)</li>
+                        <li>Inclusion des types booléens et fonctions d'affichage</li>
+                    </ul>
+                    <p><strong>🎯 Lien compétences :</strong></p>
+                    <ul>
+                        <li><strong>Automatisme & Informatique industrielle</strong> : Utilisation d'outils de configuration automatique</li>
+                        <li><strong>Électronique & Systèmes embarqués</strong> : Interface avec composants externes (écran TFT)</li>
+                    </ul>
+                </div>
+    
+                <h3>⚙️ Section 2: Configuration écran et constantes de jeu</h3>
+                <pre><code>// === Écran ===
+    #define SCREEN_WIDTH  320
+    #define SCREEN_HEIGHT 240
+    #define ROTATION      1
+    
+    // === Raquette ===
+    #define PADDLE_WIDTH   60
+    #define PADDLE_HEIGHT  10
+    #define PADDLE_SPEED   7
+    
+    // === Balle ===
+    #define BALL_SIZE      6
+    
+    // === Briques ===
+    #define BRICK_ROWS     6
+    #define BRICK_COLS     10
+    #define BRICK_WIDTH    30
+    #define BRICK_HEIGHT   10</code></pre>
+    
+                <div class="content-box">
+                    <p><strong>💡 Explication :</strong></p>
+                    <ul>
+                        <li>Définition des constantes pour éviter les "nombres magiques"</li>
+                        <li>Paramétrage modulaire permettant des ajustements faciles</li>
+                        <li>Organisation logique par éléments de jeu</li>
+                    </ul>
+                    <p><strong>🎯 Lien compétences :</strong></p>
+                    <ul>
+                        <li><strong>Mathématiques & Physique appliquée</strong> : Calculs dimensionnels, positionnement géométrique</li>
+                        <li><strong>Communication & PPP</strong> : Code lisible et bien structuré</li>
+                    </ul>
+                </div>
+    
+                <h3>🕹️ Section 3: Lecture des entrées analogiques (Joystick)</h3>
+                <pre><code>uint16_t lireJoystickX() {
+        ADPCH = 0x02; // RA2
+        ADCON0bits.ADON = 1;
+        ADCON0bits.ADGO = 1;
+        while (ADCON0bits.ADGO);
+        return ((uint16_t)ADRESH << 8) | ADRESL;
+    }
+    
+    uint16_t lireJoystickY() {
+        ADPCH = 0x09; // RB1 = AN9
+        ADCON0bits.ADON = 1;
+        ADCON0bits.ADGO = 1;
+        while (ADCON0bits.ADGO);
+        return ((uint16_t)ADRESH << 8) | ADRESL;
+    }</code></pre>
+    
+                <div class="content-box">
+                    <p><strong>💡 Explication :</strong></p>
+                    <ul>
+                        <li>Configuration des canaux ADC pour lecture joystick 2 axes</li>
+                        <li>Gestion des registres de conversion analogique-numérique</li>
+                        <li>Reconstruction de la valeur 10 bits à partir des registres haut/bas</li>
+                    </ul>
+                    <p><strong>🎯 Lien compétences :</strong></p>
+                    <ul>
+                        <li><strong>Automatisme & Informatique industrielle</strong> : Gestion des entrées/sorties, interfaçage capteurs</li>
+                        <li><strong>Électronique & Systèmes embarqués</strong> : Conversion analogique-numérique, registres microcontrôleur</li>
+                    </ul>
+                </div>
+    
+                <h3>🎵 Section 4: Système audio et mélodies</h3>
+                <pre><code>int music[12] = {102,108,115,121,129,136,145,153,162,172,182,193};
+    // Do(C),Do#(C#),Re(D),Re#(D#),Mi(E),Fa(F),Fa#(F#),Sol(G),Sol#(G#),La(A),La#(A#),Si(B)
+    
+    void playMenuMusic(void) {
+        int menuNotes[] = {0, 4, 7, 0}; // Do, Mi, Sol, Do
+        for (int i = 0; i < 4; i++) {
+            NCO1INC = ((5 + music[menuNotes[i]] * 1.28) / 4);
+            __delay_ms(300);
+        }
+    }</code></pre>
+
+        <img src="images/Sae snake/IMG_0534.jpg" alt="Audio système">
+
+        <div class="content-box">
+            <p><strong>💡 Explication :</strong></p>
+            <ul>
+                <li>Utilisation du module NCO (Numerically Controlled Oscillator) pour générer des fréquences</li>
+                <li>Tableau de fréquences correspondant aux notes musicales</li>
+                <li>Séquences mélodiques différentes selon le contexte (menu, victoire, défaite)</li>
+            </ul>
+            <p><strong>🎯 Lien compétences :</strong></p>
+            <ul>
+                <li><strong>Mathématiques & Physique appliquée</strong> : Calculs de fréquences, génération de signaux</li>
+                <li><strong>Électronique & Systèmes embarqués</strong> : Modules spécialisés du microcontrôleur (NCO)</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>🎨 Section 5: Gestion graphique et palettes</h3>
+        <pre><code>typedef enum {
+    PALETTE_CLASSIQUE,
+    PALETTE_JUL,
+    PALETTE_PASTEL,
+    PALETTE_OCEAN,
+    PALETTE_FEU
+} PaletteType;
+
+const uint16_t palette_classique[6] = {ILI9341_RED, ILI9341_ORANGE, ILI9341_YELLOW, 
+                                       ILI9341_GREEN, ILI9341_BLUE, ILI9341_MAGENTA};
+
+void drawBorders(void) {
+    fillRect(0, 20, 5, SCREEN_HEIGHT - 20, ILI9341_BLUE);
+    fillRect(SCREEN_WIDTH - 5, 20, 5, SCREEN_HEIGHT - 20, ILI9341_BLUE);
+    fillRect(0, 20, SCREEN_WIDTH, 5, ILI9341_BLUE);
+}</code></pre>
+
+        <div class="content-box">
+            <p><strong>💡 Explication :</strong></p>
+            <ul>
+                <li>Système de palettes interchangeables pour personnalisation visuelle</li>
+                <li>Fonctions de dessin optimisées pour l'affichage TFT</li>
+                <li>Interface utilisateur attractive avec bordures et éléments graphiques</li>
+            </ul>
+            <p><strong>🎯 Lien compétences :</strong></p>
+            <ul>
+                <li><strong>Communication & PPP</strong> : Interface utilisateur intuitive et esthétique</li>
+                <li><strong>Automatisme & Informatique industrielle</strong> : Gestion d'affichage, IHM (Interface Homme-Machine)</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>🧱 Section 6: Structure des briques et niveaux</h3>
+        <pre><code>typedef struct {
+    uint16_t x, y, width, height;
+    bool active;
+    uint16_t color;
+} Brick;
+
+Brick bricks[BRICK_ROWS][BRICK_COLS];
+
+void initBricks(void) {
+    switch(level) {
+        case 1:  // Vagues décalées
+            for (uint8_t row = 0; row < BRICK_ROWS; row++) {
+                for (uint8_t col = 0; col < BRICK_COLS; col++) {
+                    if ((col + row) % 2 == 0) bricks[row][col].active = true;
+                }
+            }
+            break;
+        
+        case 3:  // Cœur
+            uint8_t pattern[6][10] = {
+                {0,1,0,0,0,0,0,0,1,0},
+                {1,1,1,0,0,0,0,1,1,1},
+                // ...
+            };
+            break;
+    }
+}</code></pre>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Image 1</th>
+                    <th>Image 2</th>
+                    <th>Image 3</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="images/Sae snake/IMG_0690.jpg" alt="Niveau 1"></td>
+                    <td><img src="images/Sae snake/IMG_0691.jpg" alt="Niveau 2"></td>
+                    <td><img src="images/Sae snake/IMG_0696.jpg" alt="Niveau 3"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="content-box">
+            <p><strong>💡 Explication :</strong></p>
+            <ul>
+                <li>Structure de données optimisée pour les briques (position, état, couleur)</li>
+                <li>Algorithmes de génération de motifs variés selon le niveau</li>
+                <li>Système de progression avec difficulté croissante</li>
+            </ul>
+            <p><strong>🎯 Lien compétences :</strong></p>
+            <ul>
+                <li><strong>Mathématiques & Physique appliquée</strong> : Algorithmique, motifs géométriques, modulo</li>
+                <li><strong>Automatisme & Informatique industrielle</strong> : Structures de données, gestion mémoire</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>⚽ Section 7: Physique de la balle et collisions</h3>
+        <pre><code>void updateBall(void) {
+    // Effacement position précédente
+    drawBall(ballX, ballY, ILI9341_BLACK);
+    
+    // Calcul nouvelle position
+    int16_t newX = ballX + ballSpeedX;
+    int16_t newY = ballY + ballSpeedY;
+    
+    // Collisions avec bordures
+    if (newX <= BALL_SIZE || newX >= SCREEN_WIDTH - BALL_SIZE) 
+        ballSpeedX = -ballSpeedX;
+    if (newY <= BALL_SIZE) 
+        ballSpeedY = -ballSpeedY;
+    
+    // Collision avec raquette
+    if (checkCollision(newX, newY, BALL_SIZE*2, BALL_SIZE*2,
+                       paddleX, paddleY, PADDLE_WIDTH, PADDLE_HEIGHT)) {
+        ballSpeedY = -level;
+        int16_t offset = newX - (paddleX + PADDLE_WIDTH / 2);
+        ballSpeedX = offset / 6; // Effet directionnel
+    }
+}</code></pre>
+
+        <p><strong>Voici le lien vers une vidéo illustrative :</strong></p>
+        <div class="content-box">
+            <p><a href="https://youtube.com/shorts/9vQg8wK_2AU?feature=share" target="_blank" style="color: #00bfff;">- Vidéo 1</a></p>
+        </div>
+
+        <div class="content-box">
+            <p><strong>💡 Explication :</strong></p>
+            <ul>
+                <li>Implémentation de la physique basique : rebonds, vitesse, direction</li>
+                <li>Détection de collisions rectangulaires optimisée</li>
+                <li>Effet directionnel sur la raquette pour contrôle avancé</li>
+            </ul>
+            <p><strong>🎯 Lien compétences :</strong></p>
+            <ul>
+                <li><strong>Mathématiques & Physique appliquée</strong> : Vecteurs, cinématique, détection de collisions</li>
+                <li><strong>Automatisme & Informatique industrielle</strong> : Algorithmes temps réel, optimisation</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>🎮 Section 8: Contrôle de la raquette</h3>
+        <pre><code>void updatePaddle(void) {
+    uint16_t valeurX = lireJoystickX();
+    uint16_t valeurY = lireJoystickY();
+    
+    int16_t newX = paddleX;
+    int16_t newY = paddleY;
+
+    // Seuils de détection joystick
+    if (valeurX < 400) newX -= PADDLE_SPEED;
+    if (valeurX > 624) newX += PADDLE_SPEED;
+    
+    // Contraintes de mouvement
+    if (newX < 0) newX = 0;
+    if (newX > SCREEN_WIDTH - PADDLE_WIDTH) 
+        newX = SCREEN_WIDTH - PADDLE_WIDTH;
+    
+    // Mise à jour graphique
+    if (newX != paddleX || newY != paddleY) {
+        clearPaddle();
+        paddleX = newX;
+        paddleY = newY;
+        drawPaddle();
+    }
+}</code></pre>
+
+        <p><strong>Voici le lien vers une vidéo illustrative :</strong></p>
+        <div class="content-box">
+            <p><a href="https://youtube.com/shorts/9vQg8wK_2AU?feature=share" target="_blank" style="color: #00bfff;">- Vidéo 1</a></p>
+        </div>
+
+        <div class="content-box">
+            <p><strong>💡 Explication :</strong></p>
+            <ul>
+                <li>Conversion des valeurs analogiques en mouvements discrets</li>
+                <li>Gestion des limites d'écran et contraintes physiques</li>
+                <li>Optimisation graphique (redessinage uniquement si changement)</li>
+            </ul>
+            <p><strong>🎯 Lien compétences :</strong></p>
+            <ul>
+                <li><strong>Automatisme & Informatique industrielle</strong> : Interface homme-machine, temps réel</li>
+                <li><strong>Mathématiques & Physique appliquée</strong> : Conversion analogique-numérique, seuillage</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>📊 Section 9: Interface utilisateur et informations</h3>
+        <pre><code>void drawGameInfo(void) {
+    char info[32];
+    sprintf(info, "Score: %u  Vies: %u", score, lives);
+    
+    // Effacement zone d'affichage
+    fillRect(0, 0, SCREEN_WIDTH, 20, ILI9341_BLACK);
+    
+    // Affichage texte
+    display_setCursor(10, 5);
+    display_setTextColor(ILI9341_WHITE, ILI9341_BLACK);
+    for (uint8_t i = 0; info[i]; i++) {
+        display_print(info[i]);
+    }
+    
+    // Barre de vie graphique
+    for (uint8_t i = 0; i < maxVies; i++) {
+        uint16_t color = (i < lives) ? ILI9341_RED : ILI9341_DARKGREY;
+        fillRect(baseX + i * (segmentW + spacing), baseY, segmentW, segmentH, color);
+    }
+}</code></pre>
+
+        <img src="images/Sae snake/Vie et score.png" alt="Vie et score">
+
+        <div class="content-box">
+            <p><strong>💡 Explication :</strong></p>
+            <ul>
+                <li>Affichage temps réel des informations de jeu</li>
+                <li>Interface graphique claire avec barres de vie visuelles</li>
+                <li>Gestion efficace du rafraîchissement d'écran</li>
+            </ul>
+            <p><strong>🎯 Lien compétences :</strong></p>
+            <ul>
+                <li><strong>Communication & PPP</strong> : Design d'interface utilisateur claire</li>
+                <li><strong>Automatisme & Informatique industrielle</strong> : IHM, affichage temps réel</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>📋 Section 10: Menu interactif et sélection</h3>
+        <pre><code>void showMenu(void) {
+    uint8_t paletteIndex = 0;
+    bool confirmed = false;
+    level = 1;
+    
+    const char* paletteNames[] = {
+        "Classique", "Jul", "Pastel", "Ocean", "Feu"
+    };
+    
+    while (!confirmed) {
+        if (refresh) {
+            fillScreen(ILI9341_BLACK);
+            drawText(60, 20, "Choix du Niveau", ILI9341_WHITE);
+            // ... affichage menu
+        }
+        
+        // Gestion boutons
+        if (BP_B_GetValue() == 0 && level < 9) level++;
+        if (BP_D_GetValue() == 0 && level > 1) level--;
+        if (BP_C_GetValue() == 0) {
+            paletteIndex = (paletteIndex + 1) % 5;
+            currentPalette = (PaletteType)paletteIndex;
+        }
+        if (BP_A_GetValue() == 0) confirmed = true;
+    }
+}</code></pre>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Menu</th>
+                    <th>Image</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="images/Sae snake/menu.jpg" alt="Menu"></td>
+                    <td><img src="images/Sae snake/IMG_0693.jpg" alt="Image menu"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="content-box">
+            <p><strong>💡 Explication :</strong></p>
+            <ul>
+                <li>Menu de configuration complet avec boutons physiques</li>
+                <li>Système de navigation intuitive</li>
+                <li>Personnalisation du gameplay (niveau, palette)</li>
+            </ul>
+            <p><strong>🎯 Lien compétences :</strong></p>
+            <ul>
+                <li><strong>Communication & PPP</strong> : Interface utilisateur ergonomique</li>
+                <li><strong>Automatisme & Informatique industrielle</strong> : Gestion des entrées, configuration système</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>🔄 Section 11: Boucle principale et états de jeu</h3>
+        <pre><code>void main(void) {
+    // Initialisation système
+    SYSTEM_Initialize();
+    SPI1_Open(SPI1_DEFAULT);
+    tft_begin();
+    
+    // Séquence de démarrage
+    showIntroScreen();
+    showMenu();
+    
+    // Boucle principale
+    while (1) {
+        // Gestion pause
+        if (BP_E_GetValue() == 0) {
+            isPaused = !isPaused;
+            // ...
+        }
+        
+        if (!isPaused) {
+            updatePaddle();
+            updateBall();
+            
+            // Conditions de victoire/défaite
+            if (allDestroyed) {
+                playVictoryMelody();
+                // Reset niveau suivant
+            }
+            if (lives == 0) {
+                playGameOverMelody();
+                // Retour menu
+            }
+        }
+        
+        __delay_ms(16); // ~60 FPS
+    }
+}</code></pre>
+
+        <p><strong>Voici le lien vers une vidéo illustrative :</strong></p>
+        <div class="content-box">
+            <p><a href="https://youtube.com/shorts/vCBqcKI-Fcc?feature=share" target="_blank" style="color: #00bfff;">- Vidéo 2</a></p>
+        </div>
+
+        <div class="content-box">
+            <p><strong>💡 Explication :</strong></p>
+            <ul>
+                <li>Architecture en machine à états (intro→menu→jeu→fin)</li>
+                <li>Boucle de jeu optimisée à ~60 FPS</li>
+                <li>Gestion complète du cycle de vie du jeu</li>
+            </ul>
+            <p><strong>🎯 Lien compétences :</strong></p>
+            <ul>
+                <li><strong>Automatisme & Informatique industrielle</strong> : Architecture logicielle, temps réel</li>
+                <li><strong>Communication & PPP</strong> : Expérience utilisateur fluide</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>📚 Synthèse des compétences développées</h2>
+
+        <h3>🧮 Mathématiques & Physique appliquée</h3>
+        <div class="content-box">
+            <ul>
+                <li>✅ Calculs de positions et collisions rectangulaires</li>
+                <li>✅ Génération de fréquences audio (NCO)</li>
+                <li>✅ Algorithmes de motifs géométriques</li>
+                <li>✅ Gestion des vecteurs vitesse/direction</li>
+            </ul>
+        </div>
+
+        <h3>⚙️ Automatisme & Informatique industrielle</h3>
+        <div class="content-box">
+            <ul>
+                <li>✅ Programmation microcontrôleur PIC en C</li>
+                <li>✅ Gestion temps réel (boucle 60 FPS)</li>
+                <li>✅ Interface avec périphériques (ADC, SPI, GPIO)</li>
+                <li>✅ Architecture logicielle modulaire</li>
+            </ul>
+        </div>
+
+        <h3>🔌 Électronique & Systèmes embarqués</h3>
+        <div class="content-box">
+            <ul>
+                <li>✅ Interface écran TFT via SPI</li>
+                <li>✅ Lecture capteurs analogiques (joystick)</li>
+                <li>✅ Génération audio par NCO</li>
+                <li>✅ Gestion des entrées numériques (boutons pull-up)</li>
+            </ul>
+        </div>
+
+        <h3>💬 Communication & PPP</h3>
+        <div class="content-box">
+            <ul>
+                <li>✅ Code documenté et structuré</li>
+                <li>✅ Interface utilisateur intuitive</li>
+                <li>✅ Menu de configuration ergonomique</li>
+                <li>✅ Expérience de jeu engageante</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>🌟 Points forts du projet</h2>
+        <div class="content-box">
+            <ol>
+                <li><strong>Intégration complète</strong> : Audio, vidéo, contrôles, tout fonctionne ensemble</li>
+                <li><strong>Code modulaire</strong> : Fonctions bien séparées, réutilisables</li>
+                <li><strong>Interface riche</strong> : Menus, palettes, niveaux progressifs</li>
+                <li><strong>Optimisation</strong> : Gestion efficace de l'affichage et des ressources</li>
+                <li><strong>Gameplay varié</strong> : Différents patterns de briques, difficulté croissante</li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <h2>🎯 Apprentissage critique démontré</h2>
+        <div class="content-box">
+            <p><strong>✅ Transformation cahier des charges → code fonctionnel</strong></p>
+            <ul>
+                <li>Analyse des besoins du jeu Arkanoid</li>
+                <li>Implémentation de toutes les fonctionnalités demandées</li>
+            </ul>
+
+            <p><strong>✅ Débogage et correction</strong></p>
+            <ul>
+                <li>Gestion des collisions complexes</li>
+                <li>Optimisation de l'affichage pour éviter les scintillements</li>
+                <li>Calibrage des seuils du joystick analogique</li>
+            </ul>
+
+            <p><strong>✅ Intégration matériel/logiciel</strong></p>
+            <ul>
+                <li>Maîtrise de l'écosystème MPLAB X / MCC</li>
+                <li>Interface avec multiples périphériques simultanément</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>⚠️ Problèmes rencontrés et solutions</h2>
+        <div class="content-box">
+            <ul>
+                <li>Ajustement des dimensions du boîtier après la première impression 3D.</li>
+                <li>Mauvais câblage initial du PCB : correction après analyse du schéma.</li>
+                <li>Problème de brasage du PCB (surchauffe, détérioration) : recommencer le brasage.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>🎓 Compétences développées</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Matière</th>
+                    <th>Compétence développée</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Automatisme & Informatique industrielle</td>
+                    <td>Organisation de projet, programmation microcontrôleur</td>
+                </tr>
+                <tr>
+                    <td>Électronique & Systèmes embarqués</td>
+                    <td>Schéma, routage, conception PCB</td>
+                </tr>
+                <tr>
+                    <td>Mathématiques & Physique appliquée</td>
+                    <td>Calculs dimensionnels, ajustements de mesures</td>
+                </tr>
+                <tr>
+                    <td>Communication & PPP</td>
+                    <td>Argumentation, justification technique</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+        // ===== NAVIGATION SCROLL =====
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(15, 32, 39, 0.98)';
+            } else {
+                navbar.style.background = 'linear-gradient(135deg, rgba(15, 32, 39, 0.95), rgba(44, 83, 100, 0.95))';
+            }
+        });
+
+        // ===== HAMBURGER MENU =====
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>

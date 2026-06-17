@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étude AutoCAD — Coffrets Électriques — Portfolio GEII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── hero page interne ── */
+        .page-hero {
+            min-height: 52vh;
+            display: flex;
+            align-items: flex-end;
+            padding: 7rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Fil d'Ariane */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.88rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        .breadcrumb a { color: var(--primary-light); transition: color .2s; }
+        .breadcrumb a:hover { color: var(--secondary); }
+        .breadcrumb span { opacity: .5; }
+
+        /* Pill compétence */
+        .comp-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .5rem 1.2rem;
+            background: linear-gradient(135deg,rgba(0,102,255,.2),rgba(0,217,255,.2));
+            border: 1.5px solid rgba(0,102,255,.4);
+            border-radius: 50px;
+            font-size: .82rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        .comp-pill-dot {
+            width:8px;height:8px;
+            background:var(--primary);
+            border-radius:50%;
+            box-shadow:0 0 8px var(--primary);
+            animation:pulse 2s infinite;
+        }
+        .comp-pill-text {
+            background:linear-gradient(135deg,var(--primary-light),var(--secondary));
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .page-hero-title {
+            font-size: clamp(2.8rem,6vw,5rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.05;
+            letter-spacing: -.03em;
+            margin-bottom: 1.2rem;
+        }
+        .page-hero-sub {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            line-height: 1.9;
+            margin-bottom: 2.5rem;
+        }
+
+        .meta-row { display:flex; flex-wrap:wrap; gap:1rem; }
+        .meta-chip {
+            display:flex; align-items:center; gap:.5rem;
+            padding:.55rem 1.1rem;
+            background:rgba(255,255,255,.05);
+            border:1px solid rgba(255,255,255,.1);
+            border-radius:50px;
+            font-size:.88rem; font-weight:600;
+            color:var(--gray-light);
+        }
+
+        .glow-divider {
+            height:1px;
+            background:linear-gradient(90deg,transparent,rgba(0,102,255,.5),rgba(0,217,255,.3),transparent);
+        }
+
+        /* ── BLOCS COMMUNS ── */
+        .project-block {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            margin-bottom: .8rem;
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+        .project-number::after {
+            content:'';
+            flex:1; max-width:80px; height:1px;
+            background:linear-gradient(90deg,var(--primary),transparent);
+        }
+
+        .project-title {
+            font-size: clamp(1.8rem,3.5vw,2.8rem);
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: -.02em;
+            margin-bottom: .8rem;
+        }
+        .project-context {
+            font-size: 1rem;
+            color: var(--gray);
+            max-width: 820px;
+            line-height: 1.9;
+            margin-bottom: 3rem;
+        }
+
+        .tags-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:3rem; }
+        .tag { padding:.35rem .9rem; border-radius:50px; font-size:.8rem; font-weight:700; border:1px solid; }
+        .tag-blue   { background:rgba(0,102,255,.15);  border-color:rgba(0,102,255,.4);  color:var(--primary-light); }
+        .tag-cyan   { background:rgba(0,217,255,.12);  border-color:rgba(0,217,255,.4);  color:var(--secondary); }
+        .tag-orange { background:rgba(255,184,0,.12);  border-color:rgba(255,184,0,.4);  color:var(--accent); }
+        .tag-purple { background:rgba(124,58,237,.15); border-color:rgba(124,58,237,.4); color:#a78bfa; }
+        .tag-green  { background:rgba(0,230,118,.12);  border-color:rgba(0,230,118,.3);  color:var(--success); }
+
+        /* ── ÉTAPES ── */
+        .etape-wrapper {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: start;
+        }
+
+        .etape-sidebar {
+            position: sticky;
+            top: 100px;
+        }
+
+        .etape-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .8rem;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg,rgba(0,102,255,.15),rgba(0,217,255,.1));
+            border: 2px solid rgba(0,102,255,.3);
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+        .etape-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg,var(--primary-light),var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+        .etape-label {
+            font-size: .75rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: .1em;
+        }
+
+        .etape-nav {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+        }
+        .etape-nav-item {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            padding: .7rem 1rem;
+            border-radius: 10px;
+            font-size: .88rem;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: default;
+            transition: all .2s;
+        }
+        .etape-nav-item.active {
+            background: rgba(0,102,255,.12);
+            color: var(--white);
+            border: 1px solid rgba(0,102,255,.3);
+        }
+        .etape-nav-dot {
+            width:8px; height:8px;
+            border-radius:50%;
+            background: rgba(0,102,255,.3);
+            flex-shrink:0;
+        }
+        .etape-nav-item.active .etape-nav-dot {
+            background: var(--primary);
+            box-shadow: 0 0 8px var(--primary);
+        }
+        .etape-nav-item.done .etape-nav-dot {
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+        .etape-nav-item.done { color: var(--gray-light); }
+
+        .etape-content { display: flex; flex-direction: column; gap: 2rem; }
+
+        /* Card résultat */
+        .result-card {
+            background: linear-gradient(135deg,rgba(21,27,53,.95),rgba(31,40,67,.95));
+            border: 2px solid rgba(0,102,255,.2);
+            border-radius: 20px;
+            padding: 2.2rem;
+            transition: all .35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .result-card::before {
+            content:'';
+            position:absolute;
+            top:0;left:0;right:0;
+            height:3px;
+            background:linear-gradient(90deg,var(--primary),var(--secondary));
+            transform:scaleX(0);
+            transform-origin:left;
+            transition:transform .35s ease;
+        }
+        .result-card:hover { border-color:rgba(0,102,255,.45); transform:translateY(-5px); box-shadow:0 15px 40px rgba(0,102,255,.25); }
+        .result-card:hover::before { transform:scaleX(1); }
+
+        .result-card-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+        }
+        .result-card-title span { font-size: 1.2rem; }
+
+        .result-card p {
+            color: var(--gray);
+            font-size: .93rem;
+            line-height: 1.8;
+        }
+
+        /* Liste checkmarks */
+        .check-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .6rem;
+            margin-top: 1rem;
+        }
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: .8rem;
+            font-size: .93rem;
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+        .check-list li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 900;
+            flex-shrink: 0;
+            margin-top: 1px;
+            font-size: .9rem;
+        }
+
+        /* Bloc code AutoLISP */
+        .code-block {
+            background: #0d1117;
+            border: 1px solid rgba(0,102,255,.25);
+            border-radius: 14px;
+            padding: 1.8rem;
+            margin-top: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top:0; left:0; right:0;
+            height:2px;
+            background:linear-gradient(90deg,var(--primary),var(--secondary));
+        }
+        .code-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .72rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            margin-bottom: .8rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+        .code-label::before { content:'⚡'; }
+        pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .82rem;
+            color: #e6edf3;
+            line-height: 1.7;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        .kw  { color: #ff7b72; }   /* mots-clés */
+        .fn  { color: #79c0ff; }   /* fonctions */
+        .str { color: #a5d6ff; }   /* strings */
+        .cm  { color: #8b949e; font-style:italic; } /* commentaires */
+        .nb  { color: #f0883e; }   /* nombres */
+
+        /* Bloc astuce / conseil */
+        .tip-box {
+            display: flex;
+            gap: 1rem;
+            padding: 1.4rem 1.6rem;
+            background: linear-gradient(135deg,rgba(255,184,0,.08),rgba(255,107,0,.05));
+            border: 1.5px solid rgba(255,184,0,.25);
+            border-radius: 14px;
+            margin-top: 1.2rem;
+        }
+        .tip-icon { font-size: 1.4rem; flex-shrink:0; margin-top:1px; }
+        .tip-text { font-size: .9rem; color: var(--gray-light); line-height: 1.75; }
+        .tip-text strong { color: var(--accent); }
+
+        /* Vues plans */
+        .vues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        .vue-item {
+            background: rgba(0,0,0,.25);
+            border: 1px solid rgba(0,102,255,.2);
+            border-radius: 14px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all .3s ease;
+        }
+        .vue-item:hover { border-color:rgba(0,102,255,.5); background:rgba(0,102,255,.07); transform:translateY(-4px); }
+        .vue-emoji { font-size: 2rem; margin-bottom: .7rem; display:block; }
+        .vue-name { font-size: .9rem; font-weight: 800; color: var(--white); margin-bottom: .3rem; }
+        .vue-desc { font-size: .78rem; color: var(--gray); line-height: 1.5; }
+
+        /* Résultat final highlight */
+        .result-highlight {
+            background: linear-gradient(135deg,rgba(0,230,118,.08),rgba(0,102,255,.06));
+            border: 2px solid rgba(0,230,118,.25);
+            border-radius: 16px;
+            padding: 1.4rem 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+        .result-highlight-icon { font-size: 1.6rem; flex-shrink:0; }
+        .result-highlight-text { font-size: .93rem; color: var(--gray-light); line-height: 1.7; }
+        .result-highlight-text strong { color: var(--success); }
+
+        /* Section compétences mobilisées */
+        .competences-mobilisees {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem 5rem;
+            position: relative;
+            z-index: 2;
+        }
+        .cm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+        .cm-card {
+            background: linear-gradient(135deg,rgba(21,27,53,.95),rgba(31,40,67,.95));
+            border: 2px solid rgba(0,102,255,.18);
+            border-radius: 16px;
+            padding: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transition: all .3s ease;
+        }
+        .cm-card:hover { border-color:rgba(0,102,255,.5); transform:translateY(-4px); box-shadow:0 10px 25px rgba(0,102,255,.25); }
+        .cm-letter {
+            width:44px; height:44px;
+            border-radius:12px;
+            display:flex; align-items:center; justify-content:center;
+            font-weight:900; font-size:1.1rem; color:white; flex-shrink:0;
+        }
+        .cm-name  { font-size:1rem; font-weight:800; color:var(--white); margin-bottom:.3rem; }
+        .cm-desc  { font-size:.82rem; color:var(--gray); line-height:1.5; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .etape-wrapper { grid-template-columns:1fr; }
+            .etape-sidebar { position:static; }
+        }
+        @media (max-width: 768px) {
+            .page-hero { padding:6rem 1.5rem 3rem; min-height:auto; }
+            .project-block { padding:3.5rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="particles-background" id="particles"></div>
+<div class="grid-background"></div>
+<div class="spotlight" id="spotlight"></div>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">AZ.GEII</a>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-item"><a href="index.html" class="nav-link">🏠 Accueil</a></li>
+            <li class="nav-item has-dropdown">
+                <a href="#" class="nav-link">🎯 Compétences <span class="dropdown-arrow">▾</span></a>
+                <div class="dropdown">
+                    <div class="dropdown-title">📋 BUT 2 — 4 compétences à valider</div>
+                    <div class="dropdown-info"><span>🎓</span> Semestre 3 · Formation par apprentissage · IUT Nîmes</div>
+                    <a href="concevoir.html"  class="dropdown-link"><span class="competence-badge badge-concevoir">C</span><span><strong style="color:var(--white);display:block;">Concevoir</strong><small style="color:var(--gray);font-size:.8rem;">Conception d'un système GEII</small></span></a>
+                    <a href="verifier.html"   class="dropdown-link"><span class="competence-badge badge-verifier">V</span><span><strong style="color:var(--white);display:block;">Vérifier</strong><small style="color:var(--gray);font-size:.8rem;">Validation du fonctionnement</small></span></a>
+                    <a href="maintenir.html"  class="dropdown-link"><span class="competence-badge badge-maintenir">M</span><span><strong style="color:var(--white);display:block;">Maintenir</strong><small style="color:var(--gray);font-size:.8rem;">Maintien en condition opérationnelle</small></span></a>
+                    <a href="integrer.html"   class="dropdown-link"><span class="competence-badge badge-integrer">I</span><span><strong style="color:var(--white);display:block;">Intégrer</strong><small style="color:var(--gray);font-size:.8rem;">Intégration commande/contrôle industriel</small></span></a>
+                    <div class="dropdown-divider"></div>
+                    <a href="referenciel.html" class="dropdown-link" style="font-size:.88rem;opacity:.8;"><span>📄</span> Voir le référentiel complet</a>
+                </div>
+            </li>
+            <li class="nav-item has-dropdown">
+                <a href="#" class="nav-link">🚀 Projets <span class="dropdown-arrow">▾</span></a>
+                <div class="dropdown">
+                    <div class="dropdown-title">📌 1ère année</div>
+                    <a href="Pompe.html"         class="dropdown-link"><span>💧</span> Station de Pompage</a>
+                    <a href="Robot_suiveur.html"  class="dropdown-link"><span>🤖</span> Robot Suiveur</a>
+                    <a href="sae_drone.html"      class="dropdown-link"><span>🚁</span> Moteur de Drone</a>
+                    <a href="sae_snake.html"      class="dropdown-link"><span>🎮</span> Jeu Snake</a>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-title">🎓 2ème année</div>
+                    <a href="dialux.html"    class="dropdown-link"><span>💡</span> Étude DIALux</a>
+                    <a href="autocad.html"   class="dropdown-link active"><span>📐</span> Coffrets AutoCAD</a>
+                </div>
+            </li>
+            <li class="nav-item has-dropdown">
+                <a href="#" class="nav-link">💼 Expérience <span class="dropdown-arrow">▾</span></a>
+                <div class="dropdown">
+                    <a href="projet_realiser.html"   class="dropdown-link"><span>🏆</span> Projets Perso</a>
+                    <a href="competence_aquise.html" class="dropdown-link"><span>🔧</span> Compétences Acquises</a>
+                    <a href="alternace.html"         class="dropdown-link"><span>💼</span> Expérience Professionnelle</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="Somaires.html" class="nav-link">📑 Sommaire</a></li>
+            <li class="nav-item"><a href="contact.html"  class="nav-link">✉️ Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ── PAGE HERO ── -->
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <div class="breadcrumb">
+            <a href="index.html">Accueil</a>
+            <span>/</span>
+            <a href="#">Projets</a>
+            <span>/</span>
+            <span style="color:var(--white);">Coffrets Électriques — AutoCAD</span>
+        </div>
+
+        <div class="comp-pill">
+            <div class="comp-pill-dot"></div>
+            <span class="comp-pill-text">Compétence · Concevoir</span>
+        </div>
+
+        <h1 class="page-hero-title">
+            Coffrets électriques<br>
+            <span class="gradient-text">sous AutoCAD</span>
+        </h1>
+
+        <p class="page-hero-sub">
+            Réalisation complète des plans AutoCAD de coffrets électriques prise du bâtiment secteur THF1 — du recensement d'appareillage jusqu'aux plans d'emboîtement avec développement de scripts AutoLISP personnalisés.
+        </p>
+
+        <div class="meta-row">
+            <div class="meta-chip"><span>🛠️</span> AutoCAD</div>
+            <div class="meta-chip"><span>⚡</span> AutoLISP (.lsp)</div>
+            <div class="meta-chip"><span>🏭</span> Orano — Site du Tricastin</div>
+            <div class="meta-chip"><span>🔌</span> Secteur THF1</div>
+            <div class="meta-chip"><span>📅</span> Alternance 2024</div>
+        </div>
+    </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- ── CONTENU PRINCIPAL ── -->
+<section class="project-block">
+
+    <div class="project-number">— Mission</div>
+    <h2 class="project-title">Étude technique — Coffrets électriques</h2>
+    <p class="project-context">
+        Dans le cadre de mon alternance chez Orano (projet W4F, site du Tricastin), j'ai eu à utiliser AutoCAD pour réaliser les plans électriques des coffrets de prise du bâtiment secteur THF1.
+        Ce projet m'a permis de solliciter et développer plusieurs compétences techniques, allant de la lecture de cahiers des charges à la création de scripts AutoLISP personnalisés.
+    </p>
+
+    <div class="tags-row">
+        <span class="tag tag-blue">AutoCAD</span>
+        <span class="tag tag-orange">AutoLISP</span>
+        <span class="tag tag-cyan">Schémas électriques</span>
+        <span class="tag tag-purple">Synoptique coffret</span>
+        <span class="tag tag-green">Plans d'emboîtement</span>
+        <span class="tag tag-blue">Orano — THF1</span>
+    </div>
+
+    <!-- ══ ÉTAPE 1 ══ -->
+    <div class="etape-wrapper">
+        <div class="etape-sidebar">
+            <div class="etape-badge">
+                <div class="etape-num">01</div>
+                <div class="etape-label">Étape 1<br><span style="color:var(--white);font-size:.9rem;font-weight:700;">Recensement<br>de l'appareillage</span></div>
+            </div>
+            <div class="etape-nav">
+                <div class="etape-nav-item active">
+                    <div class="etape-nav-dot"></div> Recensement appareillage
+                </div>
+                <div class="etape-nav-item">
+                    <div class="etape-nav-dot"></div> Réalisation synoptiques
+                </div>
+                <div class="etape-nav-item">
+                    <div class="etape-nav-dot"></div> Plans d'emboîtement
+                </div>
+            </div>
+        </div>
+
+        <div class="etape-content">
+            <div class="result-card">
+                <div class="result-card-title"><span>📋</span> Tableau d'appareillage</div>
+                <p>
+                    À partir du <strong style="color:var(--white);">cahier des charges</strong>, de la <strong style="color:var(--white);">note technique</strong> et des <strong style="color:var(--white);">spécifications transmises par Orano Projet</strong>,
+                    j'ai constitué un tableau répertoriant l'ensemble des composants nécessaires à la réalisation des coffrets électriques :
+                    références, marques et caractéristiques techniques de chaque élément.
+                </p>
+                <ul class="check-list" style="margin-top:1.2rem;">
+                    <li>Lecture et analyse du cahier des charges Orano</li>
+                    <li>Identification de chaque composant (disjoncteurs, transformateurs, presse-étoupes…)</li>
+                    <li>Recherche des références et fiches techniques fabricant</li>
+                    <li>Constitution d'un tableau d'appareillage complet et structuré</li>
+                </ul>
+                <div class="result-highlight">
+                    <div class="result-highlight-icon">✅</div>
+                    <div class="result-highlight-text"><strong>Résultat obtenu :</strong> Tableau d'appareillage complet validé — base de travail pour les étapes suivantes</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ ÉTAPE 2 ══ -->
+    <div class="etape-wrapper">
+        <div class="etape-sidebar">
+            <div class="etape-badge">
+                <div class="etape-num">02</div>
+                <div class="etape-label">Étape 2<br><span style="color:var(--white);font-size:.9rem;font-weight:700;">Réalisation des<br>synoptiques</span></div>
+            </div>
+            <div class="etape-nav">
+                <div class="etape-nav-item done">
+                    <div class="etape-nav-dot"></div> Recensement appareillage
+                </div>
+                <div class="etape-nav-item active">
+                    <div class="etape-nav-dot"></div> Réalisation synoptiques
+                </div>
+                <div class="etape-nav-item">
+                    <div class="etape-nav-dot"></div> Plans d'emboîtement
+                </div>
+            </div>
+        </div>
+
+        <div class="etape-content">
+
+            <!-- Synoptiques -->
+            <div class="result-card">
+                <div class="result-card-title"><span>🗂️</span> Synoptiques des 3 coffrets</div>
+                <p>
+                    À partir du tableau d'appareillage, j'ai réalisé sous AutoCAD le synoptique de chaque coffret en intégrant l'ensemble des composants recensés.
+                    Au total, <strong style="color:var(--white);">3 coffrets ont été traités</strong> selon la même méthode, dont le coffret référencé <strong style="color:var(--white);">591.30.00.c36</strong>.
+                </p>
+                <ul class="check-list" style="margin-top:1.2rem;">
+                    <li>Insertion et modification de blocs AutoCAD</li>
+                    <li>Application des numérotations pour les disjoncteurs</li>
+                    <li>Création des renvois vers autres câbles et équipements</li>
+                    <li>Réalisation de 3 synoptiques complets selon la même méthodologie</li>
+                </ul>
+                <div class="result-highlight">
+                    <div class="result-highlight-icon">✅</div>
+                    <div class="result-highlight-text"><strong>Résultat obtenu :</strong> Synoptique du coffret 591.30.00.c36 et des 2 autres coffrets livrés au client</div>
+                </div>
+            </div>
+
+            <!-- AutoLISP numérotation -->
+            <div class="result-card">
+                <div class="result-card-title"><span>⚡</span> Script AutoLISP — Numérotation automatique des fils</div>
+                <p>
+                    AutoCAD ne proposant pas nativement la numérotation automatique des fils, j'ai développé ma propre commande en rédigeant un fichier <strong style="color:var(--white);">.lsp (AutoLISP)</strong>.
+                    Le script est chargé dans AutoCAD via la commande <code style="color:var(--primary-light);background:rgba(0,102,255,.1);padding:.1rem .4rem;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:.85rem;">APPLOAD</code> dans le terminal.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-label">AutoLISP — Numérotation automatique des fils</div>
+<pre><span class="cm">; Numérotation automatique des fils — coffrets THF1</span>
+<span class="cm">; Chargement : commande APPLOAD dans le terminal AutoCAD</span>
+
+(<span class="kw">defun</span> <span class="fn">c:NUMFIL</span> ( / num pt txt)
+  (<span class="kw">setq</span> num (<span class="fn">getint</span> <span class="str">"\nNuméro de départ : "</span>))
+  (<span class="kw">while</span> (<span class="kw">setq</span> pt (<span class="fn">getpoint</span> <span class="str">"\nCliquer position du fil : "</span>))
+    (<span class="kw">setq</span> txt (<span class="fn">itoa</span> num))
+    (<span class="fn">command</span> <span class="str">"TEXT"</span> pt <span class="nb">2.5</span> <span class="nb">0</span> txt)
+    (<span class="kw">setq</span> num (+ num <span class="nb">1</span>))
+  )
+  (<span class="fn">princ</span>)
+)</pre>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-icon">💡</div>
+                    <div class="tip-text">
+                        <strong>Démarche clé :</strong> Identifier un manque dans l'outil, concevoir une solution programmatique, puis l'intégrer directement dans le flux de travail AutoCAD via <code style="color:var(--accent);">APPLOAD</code>. Cette approche m'a permis de gagner un temps significatif sur la numérotation répétitive des fils.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blocs symboles personnalisés -->
+            <div class="result-card">
+                <div class="result-card-title"><span>🔧</span> Création de symboles personnalisés (.dxf)</div>
+                <p>
+                    La bibliothèque de blocs disponible ne contenait pas tous les symboles nécessaires — notamment le <strong style="color:var(--white);">transformateur</strong> et le <strong style="color:var(--white);">presse-étoupe</strong>.
+                    J'ai donc conçu ces symboles moi-même directement sous AutoCAD à l'aide des fonctions de dessin natives (cercles, lignes, arcs…).
+                </p>
+                <ul class="check-list" style="margin-top:1.2rem;">
+                    <li>Dessin des symboles avec les outils natifs AutoCAD (cercles, lignes, polyligne…)</li>
+                    <li>Accès à la palette de dessin via <code style="color:var(--primary-light);background:rgba(0,102,255,.1);padding:.1rem .3rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.82rem;">Ctrl + 0</code></li>
+                    <li>Export au format <strong style="color:var(--white);">.dxf</strong> pour réutilisation sur d'autres plans</li>
+                    <li>Intégration dans la bibliothèque locale de blocs du projet</li>
+                </ul>
+                <div class="tip-box">
+                    <div class="tip-icon">📁</div>
+                    <div class="tip-text">
+                        Contrairement à l'AutoLISP, les symboles ont été créés <strong>uniquement avec les outils graphiques d'AutoCAD</strong>, sans programmation — puis sauvegardés en <strong>.dxf</strong> pour être insérés comme blocs réutilisables dans n'importe quel dessin du projet.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ══ ÉTAPE 3 ══ -->
+    <div class="etape-wrapper">
+        <div class="etape-sidebar">
+            <div class="etape-badge">
+                <div class="etape-num">03</div>
+                <div class="etape-label">Étape 3<br><span style="color:var(--white);font-size:.9rem;font-weight:700;">Plans<br>d'emboîtement</span></div>
+            </div>
+            <div class="etape-nav">
+                <div class="etape-nav-item done">
+                    <div class="etape-nav-dot"></div> Recensement appareillage
+                </div>
+                <div class="etape-nav-item done">
+                    <div class="etape-nav-dot"></div> Réalisation synoptiques
+                </div>
+                <div class="etape-nav-item active">
+                    <div class="etape-nav-dot"></div> Plans d'emboîtement
+                </div>
+            </div>
+        </div>
+
+        <div class="etape-content">
+            <div class="result-card">
+                <div class="result-card-title"><span>📐</span> Plans dimensionnels & positionnement</div>
+                <p>
+                    La dernière étape consistait à réaliser les <strong style="color:var(--white);">plans d'emboîtement</strong> des coffrets : intégration des dimensions réelles du coffret, positionnement précis de chaque appareil
+                    (disjoncteurs, transformateurs…) et indication des <strong style="color:var(--white);">trous de perçage</strong>.
+                    Une attention particulière a été portée à la précision dimensionnelle pour garantir la faisabilité du montage en atelier.
+                </p>
+
+                <div class="vues-grid">
+                    <div class="vue-item">
+                        <span class="vue-emoji">🖥️</span>
+                        <div class="vue-name">Vue de face</div>
+                        <div class="vue-desc">Disposition frontale des appareils sur la porte et le châssis</div>
+                    </div>
+                    <div class="vue-item">
+                        <span class="vue-emoji">🔙</span>
+                        <div class="vue-name">Vue arrière</div>
+                        <div class="vue-desc">Positionnement des éléments montés en face arrière du boîtier</div>
+                    </div>
+                    <div class="vue-item">
+                        <span class="vue-emoji">✂️</span>
+                        <div class="vue-name">Vue en coupe</div>
+                        <div class="vue-desc">Section transversale révélant la profondeur et l'encombrement interne</div>
+                    </div>
+                    <div class="vue-item">
+                        <span class="vue-emoji">🔩</span>
+                        <div class="vue-name">Châssis plein</div>
+                        <div class="vue-desc">Implantation de l'appareillage sur châssis avec cotes de perçage</div>
+                    </div>
+                </div>
+
+                <div class="result-highlight" style="margin-top:1.5rem;">
+                    <div class="result-highlight-icon">✅</div>
+                    <div class="result-highlight-text">
+                        <strong>Résultat obtenu :</strong> Dossier complet de plans d'emboîtement (4 vues) pour les 3 coffrets — transmis pour fabrication en atelier
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- ── COMPÉTENCES MOBILISÉES ── -->
+<section class="competences-mobilisees">
+    <div class="project-number">— Compétences mobilisées</div>
+    <h2 class="project-title" style="font-size:2rem;margin-bottom:.5rem;">Ce que ce projet valide</h2>
+    <p style="color:var(--gray);margin-bottom:0;font-size:.95rem;">Référentiel BUT GEII — compétences et apprentissages critiques associés</p>
+
+    <div class="cm-grid">
+        <div class="cm-card">
+            <div class="cm-letter" style="background:linear-gradient(135deg,#0066FF,#3385FF);">C</div>
+            <div>
+                <div class="cm-name">Concevoir</div>
+                <div class="cm-desc">Réalisation des plans électriques d'un coffret industriel à partir d'un cahier des charges Orano</div>
+            </div>
+        </div>
+        <div class="cm-card">
+            <div class="cm-letter" style="background:linear-gradient(135deg,#00D9FF,#0066FF);">V</div>
+            <div>
+                <div class="cm-name">Vérifier</div>
+                <div class="cm-desc">Contrôle de conformité des synoptiques et plans vis-à-vis des spécifications techniques transmises</div>
+            </div>
+        </div>
+        <div class="cm-card">
+            <div class="cm-letter" style="background:linear-gradient(135deg,#FFB800,#FF6B00);">M</div>
+            <div>
+                <div class="cm-name">Maintenir</div>
+                <div class="cm-desc">Documentation complète (synoptiques + plans d'emboîtement) facilitant la maintenance future des coffrets</div>
+            </div>
+        </div>
+        <div class="cm-card">
+            <div class="cm-letter" style="background:linear-gradient(135deg,#7C3AED,#EC4899);">I</div>
+            <div>
+                <div class="cm-name">Intégrer</div>
+                <div class="cm-desc">Intégration des coffrets dans le lot contrôle-commande BT du projet industriel Orano W4F</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="scroll-to-top" id="scrollToTop"></div>
+
+<script>
+    // Particles
+    const pc = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*20}s;animation-duration:${15+Math.random()*10}s`;
+        pc.appendChild(p);
+    }
+
+    // Spotlight
+    document.addEventListener('mousemove', e => {
+        document.getElementById('spotlight').style.transform = `translate(${e.clientX-300}px,${e.clientY-300}px)`;
+    });
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+        document.getElementById('scrollToTop').classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // Scroll to top
+    document.getElementById('scrollToTop').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Hamburger
+    const hb = document.getElementById('hamburger');
+    const nm = document.getElementById('navMenu');
+    hb.addEventListener('click', () => {
+        nm.classList.toggle('active');
+        const s = hb.querySelectorAll('span');
+        const open = nm.classList.contains('active');
+        s[0].style.transform = open ? 'rotate(45deg) translate(7px,7px)' : 'none';
+        s[1].style.opacity   = open ? '0' : '1';
+        s[2].style.transform = open ? 'rotate(-45deg) translate(8px,-8px)' : 'none';
+    });
+
+    // Dropdown mobile
+    document.querySelectorAll('.has-dropdown > .nav-link').forEach(link => {
+        link.addEventListener('click', e => {
+            if (window.innerWidth <= 1024) { e.preventDefault(); link.parentElement.classList.toggle('open'); }
+        });
+    });
+    document.querySelectorAll('.nav-menu a:not(.has-dropdown > .nav-link)').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 1024) {
+                nm.classList.remove('active');
+                const s = hb.querySelectorAll('span');
+                s[0].style.transform = s[2].style.transform = 'none';
+                s[1].style.opacity = '1';
+            }
+        });
+    });
+
+    // Fade-in on scroll
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                }, i * 80);
+                obs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.result-card, .vue-item, .cm-card, .tip-box, .result-highlight').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(25px)';
+        el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+        obs.observe(el);
+    });
+
+    // Page fade-in
+    window.addEventListener('load', () => {
+        document.body.style.opacity = '0';
+        setTimeout(() => { document.body.style.transition = 'opacity 0.4s ease'; document.body.style.opacity = '1'; }, 80);
+    });
+</script>
+</body>
+</html>

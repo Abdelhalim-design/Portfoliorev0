@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ── SEO ── -->
+    <title>Abdelhalim Zouggagh — Portfolio GEII</title>
+    <meta name="description" content="Portfolio de Abdelhalim Zouggagh, étudiant BUT GEII en alternance à l'IUT de Nîmes. Projets en électronique, automatisme et systèmes embarqués.">
+    <meta name="author" content="Abdelhalim Zouggagh">
+    <meta name="keywords" content="GEII, électronique, automatisme, systèmes embarqués, IUT Nîmes, portfolio, alternance">
+
+    <!-- ── Open Graph (partage réseaux sociaux) ── -->
+    <meta property="og:title" content="Abdelhalim Zouggagh — Portfolio GEII">
+    <meta property="og:description" content="Étudiant BUT GEII passionné par l'électronique, l'automatisme et les systèmes embarqués.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://az-geii.fr">
+
+    <!-- ── Favicon ── -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230066FF'/><text y='.9em' font-size='80' x='10' fill='white' font-weight='900' font-family='monospace'>A</text></svg>">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+    /* ── Accordion nav (1ère année) ── */
+    .accordion-wrap {
+        border: 1px solid rgba(0,102,255,.2);
+        border-radius: 8px;
+        margin: .3rem 0;
+    }
+    .accordion-btn {
+        width: 100%;
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: .7rem 1.1rem;
+        border-radius: 8px;
+        color: var(--gray-light);
+        font-size: .82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        font-family: inherit;
+        transition: background .15s, color .15s;
+    }
+    .accordion-btn:hover { background: rgba(0,102,255,.1); color: var(--white); }
+    .accordion-icon { font-size: .65rem; opacity: .5; transition: transform .2s; }
+    .accordion-btn.open .accordion-icon { transform: rotate(180deg); }
+    .accordion-body { overflow: hidden; max-height: 0; transition: max-height .3s ease; }
+    .accordion-body.open { max-height: 400px; }
+
+    /* ── badge-active ── */
+    .badge-active {
+        display: inline-block;
+        background: rgba(0,230,118,.15);
+        color: var(--success);
+        font-size: .68rem;
+        padding: 1px 7px;
+        border-radius: 4px;
+        font-weight: 700;
+        margin-left: auto;
+        letter-spacing: .04em;
+    }
+
+    /* ── Photo placeholder hero ── */
+    .hero-photo-placeholder {
+        width: 100%; height: 100%;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(0,102,255,.2), rgba(0,217,255,.2));
+        border: 4px solid rgba(0,102,255,.4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .8rem;
+        font-size: .9rem;
+        color: var(--gray);
+        font-weight: 600;
+        box-shadow: 0 20px 60px rgba(0,102,255,.4);
+        animation: floatHero 6s ease-in-out infinite;
+        position: relative;
+    }
+    .hero-photo-placeholder .initials {
+        font-size: 4rem;
+        font-weight: 900;
+        font-family: 'JetBrains Mono', monospace;
+        background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1;
+    }
+    .hero-photo-placeholder .placeholder-label {
+        font-size: .78rem;
+        color: var(--gray);
+        font-family: 'JetBrains Mono', monospace;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        opacity: .7;
+    }
+
+    /* ── Timeline ── */
+    .timeline-section {
+        padding: 7rem 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+    .timeline-wrapper {
+        position: relative;
+        padding-left: 3rem;
+        margin-top: 3rem;
+    }
+    .timeline-wrapper::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, var(--primary), var(--secondary), transparent);
+        border-radius: 3px;
+    }
+    .tl-item {
+        position: relative;
+        margin-bottom: 2.5rem;
+        padding: 2rem 2.2rem;
+        background: linear-gradient(135deg, rgba(21,27,53,.9), rgba(31,40,67,.9));
+        border: 2px solid rgba(0,102,255,.18);
+        border-radius: 20px;
+        transition: all .35s ease;
+    }
+    .tl-item:hover {
+        border-color: rgba(0,102,255,.5);
+        transform: translateX(8px);
+        box-shadow: 0 10px 30px rgba(0,102,255,.25);
+    }
+    .tl-item::before {
+        content: '';
+        position: absolute;
+        left: -3.6rem; top: 2rem;
+        width: 14px; height: 14px;
+        background: var(--primary);
+        border-radius: 50%;
+        border: 3px solid var(--dark);
+        box-shadow: 0 0 15px var(--primary);
+    }
+    .tl-item.current::before { background: var(--success); box-shadow: 0 0 15px var(--success); }
+    .tl-date {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .8rem;
+        font-weight: 700;
+        color: var(--primary-light);
+        margin-bottom: .4rem;
+        letter-spacing: .06em;
+    }
+    .tl-item.current .tl-date { color: var(--success); }
+    .tl-title { font-size: 1.15rem; font-weight: 800; color: var(--white); margin-bottom: .3rem; }
+    .tl-sub { font-size: .92rem; color: var(--secondary); font-weight: 600; margin-bottom: .8rem; }
+    .tl-desc { color: var(--gray); font-size: .9rem; line-height: 1.8; }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .tl-tag {
+        padding: .25rem .8rem;
+        background: rgba(0,102,255,.12);
+        border: 1px solid rgba(0,102,255,.3);
+        border-radius: 50px;
+        font-size: .75rem;
+        font-weight: 700;
+        color: var(--primary-light);
+    }
+
+    /* ── Footer ── */
+    footer {
+        position: relative;
+        z-index: 2;
+        background: linear-gradient(180deg, transparent, rgba(10,14,39,.98));
+        border-top: 1px solid rgba(0,102,255,.15);
+        padding: 5rem 2rem 2.5rem;
+        margin-top: 0;
+    }
+    .footer-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    .footer-top {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 4rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid rgba(0,102,255,.12);
+    }
+    .footer-brand .nav-logo {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.6rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1.2rem;
+    }
+    .footer-brand p {
+        color: var(--gray);
+        font-size: .92rem;
+        line-height: 1.8;
+        max-width: 320px;
+        margin-bottom: 1.8rem;
+    }
+    .footer-socials {
+        display: flex;
+        gap: .8rem;
+        flex-wrap: wrap;
+    }
+    .social-btn {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .55rem 1.1rem;
+        background: rgba(255,255,255,.04);
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 8px;
+        color: var(--gray-light);
+        text-decoration: none;
+        font-size: .85rem;
+        font-weight: 600;
+        transition: all .25s ease;
+    }
+    .social-btn:hover {
+        background: rgba(0,102,255,.15);
+        border-color: rgba(0,102,255,.4);
+        color: var(--white);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,102,255,.25);
+    }
+    .social-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .footer-col-title {
+        font-size: .72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        color: var(--primary-light);
+        margin-bottom: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+    }
+    .footer-col-title::before {
+        content: '';
+        width: 3px; height: 14px;
+        background: linear-gradient(180deg, var(--primary), var(--secondary));
+        border-radius: 3px;
+        flex-shrink: 0;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .footer-links a {
+        color: var(--gray);
+        text-decoration: none;
+        font-size: .9rem;
+        font-weight: 500;
+        transition: color .2s, transform .2s;
+        display: inline-block;
+    }
+    .footer-links a:hover { color: var(--white); transform: translateX(5px); }
+
+    .footer-contact-item {
+        display: flex;
+        align-items: center;
+        gap: .8rem;
+        color: var(--gray);
+        font-size: .88rem;
+        margin-bottom: .9rem;
+        font-weight: 500;
+    }
+    .footer-contact-item svg { width: 16px; height: 16px; color: var(--primary-light); flex-shrink: 0; }
+    .footer-contact-item a { color: var(--gray); text-decoration: none; transition: color .2s; }
+    .footer-contact-item a:hover { color: var(--white); }
+
+    .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-top: 2rem;
+        font-size: .83rem;
+        color: var(--gray);
+    }
+    .footer-bottom a { color: var(--primary-light); text-decoration: none; }
+    .footer-bottom-right { display: flex; align-items: center; gap: .4rem; }
+    .status-dot {
+        width: 7px; height: 7px;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 8px var(--success);
+        animation: pulse 2s infinite;
+    }
+
+    /* ── CV Button ── */
+    .btn-cv {
+        display: inline-flex;
+        align-items: center;
+        gap: .7rem;
+        padding: .9rem 1.8rem;
+        background: linear-gradient(135deg, rgba(0,230,118,.15), rgba(0,102,255,.15));
+        border: 2px solid rgba(0,230,118,.35);
+        border-radius: 12px;
+        color: var(--success);
+        font-weight: 700;
+        font-size: .95rem;
+        text-decoration: none;
+        transition: all .3s ease;
+        cursor: pointer;
+    }
+    .btn-cv:hover {
+        background: linear-gradient(135deg, rgba(0,230,118,.25), rgba(0,102,255,.2));
+        border-color: var(--success);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0,230,118,.25);
+        color: var(--white);
+    }
+    .btn-cv svg { width: 18px; height: 18px; }
+
+    @media (max-width: 900px) {
+        .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    </style>
+</head>
+<body>
+
+<div class="particles-background" id="particles"></div>
+<div class="grid-background"></div>
+<div class="spotlight" id="spotlight"></div>
+
+<!-- ════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════ -->
+<nav id="navbar">
+    <div class="nav-container">
+
+        <a href="index.html" class="nav-logo">AZ.GEII</a>
+
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+
+        <ul class="nav-menu" id="navMenu">
+
+            <li class="nav-item">
+                <a href="index.html" class="nav-link active">Accueil</a>
+            </li>
+
+            <!-- Compétences -->
+            <li class="nav-item has-dropdown">
+                <a href="#" class="nav-link">Compétences <span class="dropdown-arrow">▾</span></a>
+                <div class="dropdown">
+                    <div class="dropdown-title">BUT 2 — 4 compétences à valider</div>
+                    <div class="dropdown-info">Semestre 3 · Apprentissage · IUT Nîmes</div>
+                    <a href="concevoir.html" class="dropdown-link">
+                        <span class="competence-badge badge-concevoir">C</span>
+                        <span><strong style="color:var(--white);display:block;">Concevoir</strong><small style="color:var(--gray);font-size:.8rem;">Conception d'un système GEII</small></span>
+                    </a>
+                    <a href="verifier.html" class="dropdown-link">
+                        <span class="competence-badge badge-verifier">V</span>
+                        <span><strong style="color:var(--white);display:block;">Vérifier</strong><small style="color:var(--gray);font-size:.8rem;">Validation du fonctionnement</small></span>
+                    </a>
+                    <a href="maintenir.html" class="dropdown-link">
+                        <span class="competence-badge badge-maintenir">M</span>
+                        <span><strong style="color:var(--white);display:block;">Maintenir</strong><small style="color:var(--gray);font-size:.8rem;">Maintien en condition opérationnelle</small></span>
+                    </a>
+                    <a href="integrer.html" class="dropdown-link">
+                        <span class="competence-badge badge-integrer">I</span>
+                        <span><strong style="color:var(--white);display:block;">Intégrer</strong><small style="color:var(--gray);font-size:.8rem;">Intégration commande/contrôle industriel</small></span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="referenciel.html" class="dropdown-link" style="font-size:.88rem;opacity:.8;">Voir le référentiel complet →</a>
+                </div>
+            </li>
+
+            <!-- Projets -->
+            <li class="nav-item has-dropdown">
+                <a href="#" class="nav-link">Projets <span class="dropdown-arrow">▾</span></a>
+                <div class="dropdown">
+                    <div class="dropdown-title">2ème année</div>
+                    <a href="dialux.html"               class="dropdown-link">Étude DIALux</a>
+                    <a href="projet_autocad.html"        class="dropdown-link">Coffrets AutoCAD</a>
+                    <a href="ajout_capteur_secu.html"    class="dropdown-link">Barrière Automatique</a>
+                    <a href="documentation.html"         class="dropdown-link">Documentation Nucléaire</a>
+                    <a href="Realisation_TQC.html"       class="dropdown-link">TQC Coffret Groupe Froid</a>
+                    <div class="dropdown-divider"></div>
+                    <div class="accordion-wrap">
+                        <button class="accordion-btn" id="acc1">1ère année <span class="accordion-icon">▾</span></button>
+                        <div class="accordion-body" id="acc1-body">
+                            <a href="Pompe.html"          class="dropdown-link">Station de Pompage</a>
+                            <a href="Robot_suiveur.html"   class="dropdown-link">Robot Suiveur</a>
+                            <a href="sae_drone.html"       class="dropdown-link">Moteur de Drone</a>
+                            <a href="sae_snake.html"       class="dropdown-link">Jeu Snake</a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Expérience -->
+            <li class="nav-item has-dropdown">
+                <a href="#" class="nav-link">Expérience <span class="dropdown-arrow">▾</span></a>
+                <div class="dropdown">
+                    <a href="projet_realiser.html"   class="dropdown-link">Projets Perso</a>
+                    <a href="competence_aquise.html" class="dropdown-link">Compétences Acquises</a>
+                    <a href="alternace.html"         class="dropdown-link">Expérience Professionnelle</a>
+                </div>
+            </li>
+
+            <li class="nav-item"><a href="Somaires.html" class="nav-link">Sommaire</a></li>
+            <li class="nav-item"><a href="contact.html"  class="nav-link">Contact</a></li>
+
+        </ul>
+    </div>
+</nav>
+
+<!-- ════════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section class="hero" id="accueil">
+    <div class="hero-grid">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-text">Étudiant BUT GEII — IUT de Nîmes</span>
+            </div>
+            <h1 class="hero-title">
+                Salut, je suis<br>
+                <span class="gradient-text">Abdelhalim Zouggagh</span>
+            </h1>
+            <p class="hero-subtitle">
+                Passionné par l'innovation technologique, je conçois des solutions intelligentes en électronique, automatisme et systèmes embarqués. Mon objectif : transformer les idées en réalités technologiques.
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label">Projets Réalisés</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Langages Maîtrisés</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label">Logiciels Pro</span>
+                </div>
+            </div>
+
+            <div class="hero-cta">
+                <a href="#about" class="btn btn-primary">Découvrir mon profil →</a>
+                <a href="CV.pdf" download class="btn-cv">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                    Télécharger mon CV
+                </a>
+                <a href="contact.html" class="btn btn-secondary">Me contacter</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-image-container">
+                <div class="hero-image-bg"></div>
+                <!-- Remplace ce bloc par <img src="ta-photo.jpg"> quand tu auras ta photo -->
+                <div class="hero-photo-placeholder">
+                    <span class="initials">AZ</span>
+                    <span class="placeholder-label">Ta photo ici</span>
+                </div>
+                <div class="floating-tech">C/C++</div>
+                <div class="floating-tech">Arduino</div>
+                <div class="floating-tech">Python</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════
+     À PROPOS
+════════════════════════════════════ -->
+<section class="section" id="about">
+    <div class="section-header">
+        <div class="section-badge"><span class="section-badge-text">Qui suis-je ?</span></div>
+        <h2 class="section-title">À Propos de Moi</h2>
+        <p class="section-subtitle">Étudiant passionné avec une vision claire : devenir un expert en systèmes embarqués et intelligence artificielle appliquée à l'industrie</p>
+    </div>
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon">🎓</div>
+            <h3 class="card-title">Formation</h3>
+            <p class="card-text">Parcours académique solide avec une spécialisation pointue en systèmes embarqués et automatisme industriel à l'IUT de Nîmes.</p>
+            <ul class="card-list">
+                <li>Baccalauréat Mathématiques & SES — 2022</li>
+                <li>BUT GEII — IUT Nîmes (en cours)</li>
+                <li>Spécialisation Systèmes Embarqués</li>
+                <li>Formation en Automatisation & IA</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon">💡</div>
+            <h3 class="card-title">Expertise Technique</h3>
+            <p class="card-text">Compétences techniques diversifiées en programmation, conception électronique et automatisation de systèmes industriels complexes.</p>
+            <ul class="card-list">
+                <li>Programmation C/C++, Python, Arduino</li>
+                <li>Automatisme Ladder & GRAFCET</li>
+                <li>Conception CAO avec KiCad & SolidWorks</li>
+                <li>Systèmes embarqués & IoT</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3 class="card-title">Vision & Objectifs</h3>
+            <p class="card-text">Ambition claire orientée vers l'excellence en systèmes embarqués et intelligence artificielle appliquée à l'industrie 4.0.</p>
+            <ul class="card-list">
+                <li>Maîtrise des systèmes embarqués avancés</li>
+                <li>Intégration IA embarquée & Machine Learning</li>
+                <li>École d'ingénieur (objectif 2025)</li>
+                <li>Recherche appliquée en robotique intelligente</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════
+     TIMELINE — PARCOURS
+════════════════════════════════════ -->
+<section class="timeline-section" id="parcours">
+    <div class="section-header">
+        <div class="section-badge"><span class="section-badge-text">Mon parcours</span></div>
+        <h2 class="section-title">Expérience & Formation</h2>
+        <p class="section-subtitle">De la classe prépa au terrain industriel nucléaire — mon chemin jusqu'ici</p>
+    </div>
+
+    <div class="timeline-wrapper">
+
+        <div class="tl-item current">
+            <div class="tl-date">2023 — Aujourd'hui</div>
+            <div class="tl-title">Alternant Technicien GEII</div>
+            <div class="tl-sub">SNEF Power Services — Site du Tricastin (Orano)</div>
+            <div class="tl-desc">Réalisation de la documentation technique et de sûreté du projet nucléaire W4F : certificats CE, recueils matériels, fiches de conformité, LOFC/DPQ. Vérifications hors tension et sous tension en présence du client Framatome.</div>
+            <div class="tl-tags">
+                <span class="tl-tag">Sûreté nucléaire</span>
+                <span class="tl-tag">Documentation technique</span>
+                <span class="tl-tag">Conformité CE</span>
+                <span class="tl-tag">AutoCAD</span>
+            </div>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-date">2022 — Aujourd'hui</div>
+            <div class="tl-title">BUT Génie Électrique et Informatique Industrielle</div>
+            <div class="tl-sub">IUT de Nîmes — Université de Montpellier</div>
+            <div class="tl-desc">Formation en alternance couvrant l'électronique, l'automatisme, les systèmes embarqués et la programmation industrielle. Validation de 4 compétences BUT : Concevoir, Vérifier, Maintenir, Intégrer.</div>
+            <div class="tl-tags">
+                <span class="tl-tag">C/C++</span>
+                <span class="tl-tag">Ladder / GRAFCET</span>
+                <span class="tl-tag">Systèmes embarqués</span>
+                <span class="tl-tag">Alternance</span>
+            </div>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-date">2022</div>
+            <div class="tl-title">Baccalauréat Mathématiques & SES</div>
+            <div class="tl-sub">Lycée — Mention obtenue</div>
+            <div class="tl-desc">Obtention du baccalauréat avec spécialité Mathématiques et Sciences Économiques et Sociales. Premiers projets personnels en électronique et programmation Arduino.</div>
+            <div class="tl-tags">
+                <span class="tl-tag">Mathématiques</span>
+                <span class="tl-tag">Arduino</span>
+                <span class="tl-tag">Projets perso</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ════════════════════════════════════
+     COMPÉTENCES
+════════════════════════════════════ -->
+<section class="section">
+    <div class="section-header">
+        <div class="section-badge"><span class="section-badge-text">Mes Capacités</span></div>
+        <h2 class="section-title">Compétences Techniques</h2>
+        <p class="section-subtitle">Maîtrise avancée des technologies clés en génie électrique et informatique industrielle, acquise à travers de nombreux projets pratiques</p>
+    </div>
+    <div class="skills-grid">
+        <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">C / C++</span><span class="skill-percent">90%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:0%" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Ladder / GRAFCET</span><span class="skill-percent">85%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:0%" data-width="85"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Python</span><span class="skill-percent">80%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:0%" data-width="80"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Arduino</span><span class="skill-percent">75%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:0%" data-width="75"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">HTML / CSS / JS</span><span class="skill-percent">80%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:0%" data-width="80"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Java</span><span class="skill-percent">70%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:0%" data-width="70"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════
+     LOGICIELS
+════════════════════════════════════ -->
+<section class="section">
+    <div class="section-header">
+        <div class="section-badge"><span class="section-badge-text">Outils Professionnels</span></div>
+        <h2 class="section-title">Logiciels Maîtrisés</h2>
+        <p class="section-subtitle">Environnements de développement et outils de conception professionnels utilisés quotidiennement dans mes projets GEII</p>
+    </div>
+    <div class="software-grid">
+        <a href="https://www.autodesk.fr/products/autocad" target="_blank" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/autocad.png" alt="AutoCAD"></div>
+            <div class="software-name">AutoCAD</div>
+            <div class="software-category">CAO/DAO</div>
+        </a>
+        <a href="https://www.alpi-software.com/canneco-bt/" target="_blank" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/canneco.png" alt="Caneco BT"></div>
+            <div class="software-name">Caneco BT</div>
+            <div class="software-category">Électricité</div>
+        </a>
+        <a href="https://www.microchip.com/en-us/tools-resources/develop/mplab-x-ide" target="_blank" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/mplabx.png" alt="MPLAB X"></div>
+            <div class="software-name">MPLAB X</div>
+            <div class="software-category">Microcontrôleurs</div>
+        </a>
+        <a href="https://powersimtech.com/products/psim/" target="_blank" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/Psim.png" alt="PSIM"></div>
+            <div class="software-name">PSIM</div>
+            <div class="software-category">Simulation</div>
+        </a>
+        <a href="https://www.dialux.com/" target="_blank" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/dialux.png" alt="DIALux"></div>
+            <div class="software-name">DIALux</div>
+            <div class="software-category">Éclairage</div>
+        </a>
+        <a href="https://www.arduino.cc/en/software" target="_blank" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/arduino-logo-0.png" alt="Arduino IDE"></div>
+            <div class="software-name">Arduino IDE</div>
+            <div class="software-category">Embarqué</div>
+        </a>
+        <a href="https://code.visualstudio.com/" target="_blank" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/vscode.png" alt="VS Code"></div>
+            <div class="software-name">VS Code</div>
+            <div class="software-category">Dev-web</div>
+        </a>
+        <a href="#" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/controle_expert.png" alt="Contrôle Expert"></div>
+            <div class="software-name">Contrôle Expert</div>
+            <div class="software-category">Programmation</div>
+        </a>
+        <a href="#" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/machine_expert.jpg" alt="Machine Expert"></div>
+            <div class="software-name">Machine Expert</div>
+            <div class="software-category">Interface automate</div>
+        </a>
+        <a href="https://www.kicad.org/" target="_blank" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/KIKAD.png" alt="KiCad"></div>
+            <div class="software-name">KiCad</div>
+            <div class="software-category">PCB Design</div>
+        </a>
+        <a href="https://www.solidworks.com/" target="_blank" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/solidworks.png" alt="SolidWorks"></div>
+            <div class="software-name">SolidWorks</div>
+            <div class="software-category">CAO 3D</div>
+        </a>
+        <a href="#" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/scilabe.jpg" alt="Scilab"></div>
+            <div class="software-name">Scilab</div>
+            <div class="software-category">Calcul & Simulation</div>
+        </a>
+        <a href="#" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/excel.png" alt="Excel"></div>
+            <div class="software-name">Excel</div>
+            <div class="software-category">Tableau</div>
+        </a>
+        <a href="#" class="software-card">
+            <div class="software-icon"><img src="images/logo_logiciel/word.png" alt="Word"></div>
+            <div class="software-name">Word</div>
+            <div class="software-category">Documentation</div>
+        </a>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════
+     CARTE
+════════════════════════════════════ -->
+<section class="section">
+    <div class="section-header">
+        <div class="section-badge"><span class="section-badge-text">Localisation</span></div>
+        <h2 class="section-title">Mon Campus</h2>
+        <p class="section-subtitle">IUT de Nîmes — Université de Montpellier | 8 Rue Jules Raimu, 30900 Nîmes</p>
+    </div>
+    <div id="map"></div>
+</section>
+
+<div class="scroll-to-top" id="scrollToTop"></div>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+
+            <!-- Brand -->
+            <div class="footer-brand">
+                <div class="nav-logo">AZ.GEII</div>
+                <p>Étudiant BUT GEII en alternance à l'IUT de Nîmes, passionné par l'électronique, l'automatisme et les systèmes embarqués. Ouvert aux opportunités professionnelles.</p>
+                <div class="footer-socials">
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com/in/ton-profil" target="_blank" class="social-btn">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        LinkedIn
+                    </a>
+                    <!-- Email -->
+                    <a href="mailto:ton.email@example.com" class="social-btn">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        Email
+                    </a>
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/33XXXXXXXXX" target="_blank" class="social-btn">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        WhatsApp
+                    </a>
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/ton-compte" target="_blank" class="social-btn">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        Instagram
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div>
+                <div class="footer-col-title">Navigation</div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#parcours">Parcours</a></li>
+                    <li><a href="concevoir.html">Compétences</a></li>
+                    <li><a href="Somaires.html">Sommaire</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <div class="footer-col-title">Contact</div>
+                <div class="footer-contact-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <a href="mailto:ton.email@example.com">ton.email@example.com</a>
+                </div>
+                <div class="footer-contact-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <a href="tel:+33XXXXXXXXX">+33 X XX XX XX XX</a>
+                </div>
+                <div class="footer-contact-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Nîmes, France
+                </div>
+                <div style="margin-top:1.5rem;">
+                    <a href="CV.pdf" download class="btn-cv" style="font-size:.85rem;padding:.7rem 1.2rem;">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                        Télécharger le CV
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer bottom -->
+        <div class="footer-bottom">
+            <span>© 2024 Abdelhalim Zouggagh — Portfolio BUT GEII</span>
+            <div class="footer-bottom-right">
+                <div class="status-dot"></div>
+                <span>Disponible pour une alternance</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════ -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ── Particles ──
+const pc = document.getElementById('particles');
+for (let i = 0; i < 50; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top  = Math.random() * 100 + '%';
+    p.style.animationDelay    = Math.random() * 20 + 's';
+    p.style.animationDuration = (15 + Math.random() * 10) + 's';
+    pc.appendChild(p);
+}
+
+// ── Spotlight ──
+document.addEventListener('mousemove', e => {
+    document.getElementById('spotlight').style.transform = `translate(${e.clientX-300}px,${e.clientY-300}px)`;
+});
+
+// ── Navbar scroll ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('scrollToTop').classList.toggle('visible', window.scrollY > 500);
+});
+
+// ── Scroll to top ──
+document.getElementById('scrollToTop').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+// ── Hamburger ──
+const hb = document.getElementById('hamburger');
+const nm = document.getElementById('navMenu');
+hb.addEventListener('click', () => {
+    nm.classList.toggle('active');
+    const s = hb.querySelectorAll('span');
+    const open = nm.classList.contains('active');
+    s[0].style.transform = open ? 'rotate(45deg) translate(7px,7px)' : 'none';
+    s[1].style.opacity   = open ? '0' : '1';
+    s[2].style.transform = open ? 'rotate(-45deg) translate(8px,-8px)' : 'none';
+});
+
+// ── Dropdowns ──
+document.querySelectorAll('.has-dropdown').forEach(item => {
+    const link = item.querySelector(':scope > .nav-link');
+    link.addEventListener('click', e => {
+        if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.has-dropdown.open').forEach(i => i.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        }
+    });
+    item.addEventListener('mouseenter', () => { if (window.innerWidth > 1024) item.classList.add('open'); });
+    item.addEventListener('mouseleave', () => { if (window.innerWidth > 1024) item.classList.remove('open'); });
+});
+
+document.addEventListener('click', e => {
+    if (!e.target.closest('.has-dropdown'))
+        document.querySelectorAll('.has-dropdown.open').forEach(i => i.classList.remove('open'));
+});
+
+document.querySelectorAll('.nav-menu a:not(.has-dropdown > .nav-link)').forEach(link => {
+    link.addEventListener('click', () => {
+        if (window.innerWidth <= 1024) {
+            nm.classList.remove('active');
+            const s = hb.querySelectorAll('span');
+            s[0].style.transform = s[2].style.transform = 'none';
+            s[1].style.opacity = '1';
+        }
+    });
+});
+
+// ── Accordéon 1ère année ──
+document.getElementById('acc1').addEventListener('click', () => {
+    document.getElementById('acc1').classList.toggle('open');
+    document.getElementById('acc1-body').classList.toggle('open');
+});
+
+// ── Map ──
+const map = L.map('map').setView([43.807772, 4.360149], 15);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+const icon = L.divIcon({
+    className: 'custom-marker',
+    html: '<div style="background:linear-gradient(135deg,#0066FF,#00D9FF);width:35px;height:35px;border-radius:50%;border:3px solid white;box-shadow:0 4px 20px rgba(0,102,255,.6);"></div>',
+    iconSize:[35,35], iconAnchor:[17,17]
+});
+L.marker([43.807772, 4.360149], {icon}).addTo(map)
+ .bindPopup('<div style="text-align:center;font-weight:700;font-size:.95rem;"><strong>IUT de Nîmes</strong><br><span style="color:#666;">8 Rue Jules Raimu, 30900 Nîmes</span></div>')
+ .openPopup();
+
+// ── Skill bars ──
+const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.skill-progress').forEach((bar, i) => {
+                setTimeout(() => bar.style.width = bar.dataset.width + '%', i * 150);
+            });
+            skillObs.unobserve(entry.target);
+        }
+    });
+}, {threshold: .3});
+const sg = document.querySelector('.skills-grid');
+if (sg) skillObs.observe(sg.parentElement);
+
+// ── Cards animation ──
+const cardObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }, i * 80);
+            cardObs.unobserve(entry.target);
+        }
+    });
+}, {threshold: .1});
+document.querySelectorAll('.card, .skill-item, .software-card, .tl-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .7s ease, transform .7s ease';
+    cardObs.observe(el);
+});
+
+// ── Stats counter ──
+const statsObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.stat-number').forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let cur = 0;
+                const inc = target / 50;
+                const t = setInterval(() => {
+                    cur += inc;
+                    if (cur >= target) { stat.textContent = target + '+'; clearInterval(t); }
+                    else stat.textContent = Math.floor(cur) + '+';
+                }, 30);
+            });
+            statsObs.unobserve(entry.target);
+        }
+    });
+}, {threshold: .5});
+const hs = document.querySelector('.hero-stats');
+if (hs) statsObs.observe(hs);
+
+// ── Parallax hero ──
+window.addEventListener('scroll', () => {
+    const s = window.pageYOffset;
+    const hc = document.querySelector('.hero-content');
+    const hv = document.querySelector('.hero-visual');
+    if (hc && s < window.innerHeight) {
+        hc.style.transform = `translateY(${s*.3}px)`;
+        hc.style.opacity = 1 - s/1000;
+    }
+    if (hv && s < window.innerHeight) hv.style.transform = `translateY(${s*.2}px)`;
+});
+
+// ── 3D tilt ──
+document.querySelectorAll('.card, .software-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const rx = (e.clientY - r.top  - r.height/2) / 10;
+        const ry = (r.width/2 - (e.clientX - r.left)) / 10;
+        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-10px) scale(1.02)`;
+    });
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0) scale(1)';
+    });
+});
+
+// ── Logo couleur dynamique par image ──
+function getDominantColor(img, cb) {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    img.onload = function() {
+        canvas.width = img.width; canvas.height = img.height;
+        ctx.drawImage(img,0,0);
+        const d = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+        let r=0,g=0,b=0,n=0;
+        for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++;}
+        cb(`rgb(${Math.floor(r/n)},${Math.floor(g/n)},${Math.floor(b/n)})`);
+    };
+}
+document.querySelectorAll('.software-icon img').forEach(img => {
+    getDominantColor(img, color => {
+        img.parentElement.style.background = color;
+        img.parentElement.style.boxShadow  = `0 0 20px ${color}`;
+    });
+});
+
+// ── Typing hero ──
+const gt = document.querySelector('.gradient-text');
+if (gt) {
+    const txt = gt.textContent; gt.textContent = ''; let i = 0;
+    setTimeout(() => {
+        const t = setInterval(() => {
+            if (i < txt.length) { gt.textContent += txt.charAt(i++); }
+            else clearInterval(t);
+        }, 80);
+    }, 400);
+}
+
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && href.length > 1) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) window.scrollTo({top: target.offsetTop - 80, behavior:'smooth'});
+        }
+    });
+});
+
+// ── Page load fade ──
+window.addEventListener('load', () => {
+    document.body.style.opacity = '0';
+    setTimeout(() => {
+        document.body.style.transition = 'opacity .5s ease';
+        document.body.style.opacity = '1';
+    }, 100);
+});
+
+// ── Konami code ──
+let kc = [];
+const ks = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+document.addEventListener('keydown', e => {
+    kc.push(e.key); kc = kc.slice(-10);
+    if (kc.join('') === ks.join('')) {
+        document.body.style.animation = 'rainbow 2s ease infinite';
+        setTimeout(() => document.body.style.animation = '', 5000);
+    }
+});
+</script>
+
+<style>
+@keyframes rainbow { 0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(360deg)} }
+</style>
+</body>
+</html>

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étude DIALux — Portfolio GEII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── styles spécifiques à cette page ── */
+
+        /* Hero page interne */
+        .page-hero {
+            min-height: 52vh;
+            display: flex;
+            align-items: flex-end;
+            padding: 7rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Fil d'Ariane */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.88rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        .breadcrumb a { color: var(--primary-light); transition: color 0.2s; }
+        .breadcrumb a:hover { color: var(--secondary); }
+        .breadcrumb span { opacity: 0.5; }
+
+        /* Bandeau compétence */
+        .comp-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, rgba(0,102,255,0.2), rgba(0,217,255,0.2));
+            border: 1.5px solid rgba(0,102,255,0.4);
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        .comp-pill-dot {
+            width: 8px; height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--primary);
+            animation: pulse 2s infinite;
+        }
+        .comp-pill-text {
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-hero-title {
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.2rem;
+        }
+        .page-hero-sub {
+            font-size: 1.15rem;
+            color: var(--gray);
+            max-width: 700px;
+            line-height: 1.9;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Méta-infos en ligne */
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .meta-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--gray-light);
+        }
+        .meta-chip span { font-size: 1rem; }
+
+        /* Ligne de séparation lumineuse */
+        .glow-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,102,255,0.5), rgba(0,217,255,0.3), transparent);
+            margin: 0;
+        }
+
+        /* ── PROJETS ── */
+        .project-block {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Numéro projet */
+        .project-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .project-number::after {
+            content: '';
+            flex: 1;
+            max-width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+        }
+
+        .project-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.8rem;
+        }
+        .project-context {
+            font-size: 1rem;
+            color: var(--gray);
+            max-width: 750px;
+            line-height: 1.9;
+            margin-bottom: 3rem;
+        }
+
+        /* Tags */
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 3rem;
+        }
+        .tag {
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid;
+        }
+        .tag-blue   { background: rgba(0,102,255,0.15); border-color: rgba(0,102,255,0.4); color: var(--primary-light); }
+        .tag-cyan   { background: rgba(0,217,255,0.12); border-color: rgba(0,217,255,0.4); color: var(--secondary); }
+        .tag-orange { background: rgba(255,184,0,0.12); border-color: rgba(255,184,0,0.4); color: var(--accent); }
+        .tag-purple { background: rgba(124,58,237,0.15); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+
+        /* Grille étapes */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 4rem;
+        }
+        .step-card {
+            background: linear-gradient(135deg, rgba(21,27,53,0.95), rgba(31,40,67,0.95));
+            border: 2px solid rgba(0,102,255,0.15);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+        .step-card:hover { border-color: rgba(0,102,255,0.45); transform: translateY(-6px); box-shadow: 0 15px 40px rgba(0,102,255,0.25); }
+        .step-card:hover::before { transform: scaleX(1); }
+
+        .step-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, rgba(0,102,255,0.2), rgba(0,217,255,0.2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+        .step-title { font-size: 1.1rem; font-weight: 800; color: var(--white); margin-bottom: 0.7rem; }
+        .step-text  { font-size: 0.92rem; color: var(--gray); line-height: 1.75; }
+
+        /* Section résultats visuels */
+        .results-section {
+            background: linear-gradient(135deg, rgba(21,27,53,0.7), rgba(31,40,67,0.7));
+            border: 2px solid rgba(0,102,255,0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            backdrop-filter: blur(20px);
+        }
+        .results-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .results-title::before {
+            content: '';
+            width: 4px; height: 22px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        /* Zones étudiées (Orano) */
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .zone-card {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(0,102,255,0.2);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .zone-card:hover { border-color: rgba(0,102,255,0.5); background: rgba(0,102,255,0.07); }
+        .zone-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+        .zone-name { font-size: 1rem; font-weight: 800; color: var(--white); margin-bottom: 0.5rem; }
+        .zone-detail { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+        .zone-result {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0,230,118,0.12);
+            border: 1px solid rgba(0,230,118,0.3);
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+        .zone-result::before { content: '✓'; }
+
+        /* Bloc contexte Orano */
+        .orano-context {
+            background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(236,72,153,0.08));
+            border: 2px solid rgba(124,58,237,0.25);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .orano-logo-line {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .orano-badge {
+            padding: 0.4rem 1.1rem;
+            background: linear-gradient(135deg, #7C3AED, #EC4899);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: white;
+            letter-spacing: 0.05em;
+        }
+        .orano-title { font-size: 1.1rem; font-weight: 800; color: var(--white); }
+        .orano-text { color: var(--gray); line-height: 1.85; font-size: 0.95rem; }
+
+        /* Avantages Navisworks */
+        .avantages-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .avantage-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            padding: 1rem 1.2rem;
+            background: rgba(0,102,255,0.08);
+            border: 1px solid rgba(0,102,255,0.2);
+            border-radius: 12px;
+            font-size: 0.88rem;
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+        .avantage-item::before {
+            content: '→';
+            color: var(--primary);
+            font-weight: 900;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* Séparateur projet */
+        .project-separator {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .sep-inner {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0,102,255,0.4), rgba(0,217,255,0.3), transparent);
+            border-radius: 2px;
+            position: relative;
+        }
+        .sep-inner::after {
+            content: '◆';
+            position: absolute;
+            left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary);
+            font-size: 0.7rem;
+            background: var(--dark);
+            padding: 0 0.8rem;
+        }
+
+        /* Section compétences mobilisées */
+        .competences-mobilisees {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem 5rem;
+            position: relative;
+            z-index: 2;
+        }
+        .cm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+        .cm-card {
+            background: linear-gradient(135deg, rgba(21,27,53,0.95), rgba(31,40,67,0.95));
+            border: 2px solid rgba(0,102,255,0.18);
+            border-radius: 16px;
+            padding: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        .cm-card:hover { border-color: rgba(0,102,255,0.5); transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,102,255,0.25); }
+        .cm-letter {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .cm-info { flex: 1; }
+        .cm-name { font-size: 1rem; font-weight: 800; color: var(--white); margin-bottom: 0.3rem; }
+        .cm-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+
+        /* ── Image placeholder ── */
+        .img-placeholder {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(21,27,53,.8), rgba(31,40,67,.8));
+            border: 2px dashed rgba(0,102,255,.3);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .8rem;
+            color: var(--gray);
+            font-size: .88rem;
+            font-weight: 600;
+            transition: all .3s ease;
+            cursor: pointer;
+        }
+        .img-placeholder:hover { border-color: rgba(0,102,255,.6); background: rgba(0,102,255,.05); }
+        .img-placeholder-icon  { font-size: 2.2rem; opacity: .5; }
+        .img-placeholder-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .75rem;
+            color: var(--primary-light);
+            opacity: .7;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            text-align: center;
+        }
+        .img-sm { height: 180px; }
+        .img-md { height:500px; }
+        .img-lg { height: 340px; }
+        .img-xl { height: 420px; }
+        .img-m  { height: 300px; }
+
+        
+.img-placeholder img + .img-placeholder-icon {
+    display: none;
+}
+
+
+        /* ── Grille 2 colonnes ── */
+        .two-col-img { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+        @media (max-width: 768px) { .two-col-img { grid-template-columns: 1fr; } }
+
+        @media (max-width: 768px) {
+            .page-hero { padding: 6rem 1.5rem 3rem; min-height: auto; }
+            .project-block { padding: 3.5rem 1.5rem; }
+            .results-section { padding: 2rem; }
+            .orano-context { padding: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles-background" id="particles"></div>
+    <div class="grid-background"></div>
+    <div class="spotlight" id="spotlight"></div>
+
+    <!-- ── NAVIGATION ── -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">AZ.GEII</a>
+
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">🏠 Accueil</a>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">🎯 Compétences <span class="dropdown-arrow">▾</span></a>
+                    <div class="dropdown">
+                        <div class="dropdown-title">📋 BUT 2 — 4 compétences à valider</div>
+                        <div class="dropdown-info"><span>🎓</span> Semestre 3 · Formation par apprentissage · IUT Nîmes</div>
+                        <a href="concevoir.html" class="dropdown-link"><span class="competence-badge badge-concevoir">C</span><span><strong style="color:var(--white);display:block;">Concevoir</strong><small style="color:var(--gray);font-size:.8rem;">Conception d'un système GEII</small></span><span class="competence-progress"><span class="progress-dot active"></span><span class="progress-dot active"></span><span class="progress-dot"></span></span></a>
+                        <a href="verifier.html"  class="dropdown-link"><span class="competence-badge badge-verifier">V</span><span><strong style="color:var(--white);display:block;">Vérifier</strong><small style="color:var(--gray);font-size:.8rem;">Validation du fonctionnement</small></span><span class="competence-progress"><span class="progress-dot active"></span><span class="progress-dot active"></span><span class="progress-dot"></span></span></a>
+                        <a href="maintenir.html" class="dropdown-link"><span class="competence-badge badge-maintenir">M</span><span><strong style="color:var(--white);display:block;">Maintenir</strong><small style="color:var(--gray);font-size:.8rem;">Maintien en condition opérationnelle</small></span><span class="competence-progress"><span class="progress-dot active"></span><span class="progress-dot"></span><span class="progress-dot"></span></span></a>
+                        <a href="integrer.html"  class="dropdown-link"><span class="competence-badge badge-integrer">I</span><span><strong style="color:var(--white);display:block;">Intégrer</strong><small style="color:var(--gray);font-size:.8rem;">Intégration commande/contrôle industriel</small></span><span class="competence-progress"><span class="progress-dot active"></span><span class="progress-dot"></span><span class="progress-dot"></span></span></a>
+                        <div class="dropdown-divider"></div>
+                        <a href="referenciel.html" class="dropdown-link" style="font-size:.88rem;opacity:.8;"><span style="font-size:1rem;">📄</span> Voir le référentiel complet</a>
+                    </div>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">🚀 Projets <span class="dropdown-arrow">▾</span></a>
+                    <div class="dropdown">
+                        <div class="dropdown-title">📌 1ère année</div>
+                        <a href="Pompe.html"        class="dropdown-link"><span>💧</span> Station de Pompage</a>
+                        <a href="Robot_suiveur.html" class="dropdown-link"><span>🤖</span> Robot Suiveur</a>
+                        <a href="sae_drone.html"    class="dropdown-link"><span>🚁</span> Moteur de Drone</a>
+                        <a href="sae_snake.html"    class="dropdown-link"><span>🎮</span> Jeu Snake</a>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-title">🎓 2ème année</div>
+                        <a href="dialux.html" class="dropdown-link active"><span>💡</span> Étude DIALux</a>
+                    </div>
+                </li>
+
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">💼 Expérience <span class="dropdown-arrow">▾</span></a>
+                    <div class="dropdown">
+                        <a href="projet_realiser.html"   class="dropdown-link"><span>🏆</span> Projets Perso</a>
+                        <a href="competence_aquise.html" class="dropdown-link"><span>🔧</span> Compétences Acquises</a>
+                        <a href="alternace.html"         class="dropdown-link"><span>💼</span> Expérience Professionnelle</a>
+                    </div>
+                </li>
+
+                <li class="nav-item"><a href="Somaires.html" class="nav-link">📑 Sommaire</a></li>
+                <li class="nav-item"><a href="contact.html"  class="nav-link">✉️ Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ── PAGE HERO ── -->
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb">
+                <a href="index.html">Accueil</a>
+                <span>/</span>
+                <a href="#">Projets</a>
+                <span>/</span>
+                <span style="color:var(--white);">Étude DIALux</span>
+            </div>
+
+            <div class="comp-pill">
+                <div class="comp-pill-dot"></div>
+                <span class="comp-pill-text">Compétence · Concevoir</span>
+            </div>
+
+            <h1 class="page-hero-title">
+                Étude d'éclairage<br>
+                <span class="gradient-text">sous DIALux evo</span>
+            </h1>
+
+            <p class="page-hero-sub">
+                Conception et simulation d'installations d'éclairage en environnements scolaire et industriel nucléaire — de la prise de mesures à la note de calcul client.
+            </p>
+
+            <div class="meta-row">
+                <div class="meta-chip"><span>🛠️</span> DIALux evo</div>
+                <div class="meta-chip"><span>📐</span> Navisworks</div>
+                <div class="meta-chip"><span>🎓</span> IUT Nîmes — BUT GEII</div>
+                <div class="meta-chip"><span>🏭</span> Orano — Site du Tricastin</div>
+                <div class="meta-chip"><span>📅</span> 2023 — 2024</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <!-- ══════════════════════════════════════════
+         PROJET 1 — Salle IUT
+    ══════════════════════════════════════════ -->
+    <section class="project-block">
+
+        <div class="project-number">— Projet 01</div>
+        <h2 class="project-title">Étude d'éclairage — Salle 21 IUT</h2>
+        <p class="project-context">
+            Dans le cadre de ma formation, chaque étudiant du département GEII s'est vu attribuer une salle à étudier.
+            J'ai été chargé de la <strong style="color:var(--white);">salle 21 (salle des professeurs)</strong>.
+            L'objectif était de réaliser une étude d'éclairage complète : prise de mesures sur site, puis simulation sous DIALux evo pour récupérer les données photométriques.
+        </p>
+
+        <div class="tags-row">
+            <span class="tag tag-blue">DIALux evo</span>
+            <span class="tag tag-cyan">Éclairage intérieur</span>
+            <span class="tag tag-orange">Mesures terrain</span>
+            <span class="tag tag-purple">Étude académique</span>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <span class="step-num">01</span>
+                <div class="step-title">Prise de mesures sur site</div>
+                <div class="step-text">Utilisation d'un outil de mesure laser pour relever les dimensions précises de la salle (longueur, largeur, hauteur sous plafond, position des luminaires existants).</div>
+            </div>
+            <div class="step-card">
+                <span class="step-num">02</span>
+                <div class="step-title">Modélisation sous DIALux</div>
+                <div class="step-text">Création du modèle 3D de la salle à partir des mesures relevées. Intégration des luminaires, des surfaces et des matériaux avec leurs coefficients de réflexion.</div>
+            </div>
+            <div class="step-card">
+                <span class="step-num">03</span>
+                <div class="step-title">Simulation & analyse</div>
+                <div class="step-text">Calcul de l'éclairement moyen, des valeurs d'uniformité et de la courbe isoplux. Vérification de la conformité aux normes EN 12464 pour les locaux de travail.</div>
+            </div>
+        </div>
+
+        <!-- Images — Projet 1 IUT -->
+        <div class="two-col-img">
+            <div class="img-placeholder img-md">
+                <div class="img-placeholder-icon">🖼️</div>
+                <span>Insérer ici : modélisation 3D DIALux — Salle 21</span>
+                <div class="img-placeholder-label">Vue 3D DIALux evo — salle des profs</div>
+            </div>
+            <div class="img-placeholder img-md">
+                <div class="img-placeholder-icon">🖼️</div>
+                <span>Insérer ici : résultats de calcul — fausse couleur isoplux</span>
+                <div class="img-placeholder-label">Résultat calcul photométrique — salle 21</div>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div class="results-title">Résultats & apprentissages clés</div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:1.2rem;">
+                <div class="avantage-item">Maîtrise de l'interface DIALux evo en contexte intérieur (salle de bureau / enseignement)</div>
+                <div class="avantage-item">Compréhension des normes d'éclairage EN 12464 et des niveaux d'éclairement requis selon l'activité</div>
+                <div class="avantage-item">Lecture et interprétation d'une fausse couleur isoplux et d'un rapport de calcul photométrique</div>
+                <div class="avantage-item">Maîtrise des outils de mesure laser pour la prise de cotes in situ</div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Séparateur -->
+    <div class="project-separator"><div class="sep-inner"></div></div>
+
+    <!-- ══════════════════════════════════════════
+         PROJET 2 — Orano W4F
+    ══════════════════════════════════════════ -->
+    <section class="project-block">
+
+        <div class="project-number">— Projet 02</div>
+        <h2 class="project-title">Projet W4F — Orano Tricastin</h2>
+        <p class="project-context">
+            Dans le cadre de mon alternance, j'ai participé à un projet industriel majeur pour le client
+            <strong style="color:var(--white);">Orano Chimie-Enrichissement</strong> sur le site du Tricastin.
+            Mon entreprise intervenait sur le <strong style="color:var(--white);">lot contrôle-commande basse tension</strong>
+            dans le cadre de la rénovation complète de l'usine W4F.
+            J'ai été chargé de l'<strong style="color:var(--white);">étude d'éclairage extérieur et industriel</strong> des bâtiments THF1 et W1, 
+            avec production d'une note de calcul sous DIALux evo conforme au cahier des charges client.
+        </p>
+
+        <div class="tags-row">
+            <span class="tag tag-blue">DIALux evo</span>
+            <span class="tag tag-purple">Navisworks</span>
+            <span class="tag tag-orange">Éclairage industriel</span>
+            <span class="tag tag-cyan">Orano — Nucléaire</span>
+            <span class="tag tag-blue">Note de calcul client</span>
+        </div>
+
+        <!-- Contexte Orano -->
+        <div class="orano-context">
+            <div class="orano-logo-line">
+                <div class="orano-badge">ORANO</div>
+                <div class="orano-title">Projet W4F — Usine de défluoration UF₆ → U₃O₈</div>
+            </div>
+            <p class="orano-text">
+                L'usine W, implantée sur le site Orano du Tricastin, transforme par défluoration l'hexafluorure d'uranium appauvri (UF₆) issu des usines d'enrichissement en oxydes d'uranium (U₃O₈), 
+                tout en produisant de l'acide fluorhydrique aqueux de haute pureté à usage industriel.
+                Le projet W4F vise à remettre en service le bâtiment W1 et ses deux fours afin d'atteindre une capacité de <strong style="color:var(--white);">7 000 tonnes d'uranium par an à l'horizon 2026</strong>, 
+                avec le fonctionnement simultané de quatre fours. Dans ce contexte, j'ai réalisé l'étude d'éclairage des bâtiments THF1 et W1.
+            </p>
+        </div>
+
+        <!-- Méthodologie -->
+        <div class="results-section">
+            <div class="results-title">Méthodologie de travail</div>
+
+            <div class="steps-grid" style="margin-bottom:1.8rem;">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <div class="step-title">Relevé via Navisworks</div>
+                    <div class="step-text">Utilisation du maquette numérique complète des bâtiments THF1 et W1 dans Navisworks — modèle entièrement à l'échelle, permettant de relever cotes et hauteurs sans déplacement sur site.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <div class="step-title">Modélisation DIALux evo</div>
+                    <div class="step-text">Reconstitution des bâtiments à partir des données Navisworks. Respect des dimensions réelles, des hauteurs de montage et de l'environnement industriel pour des résultats de calcul exploitables.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <div class="step-title">Choix et implantation des luminaires</div>
+                    <div class="step-text">Sélection des luminaires adaptés à chaque zone (montage mural, néon Philips, projecteurs sur potence). Réglage précis des angles d'orientation pour optimiser la couverture lumineuse.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">04</span>
+                    <div class="step-title">Itérations avec le client</div>
+                    <div class="step-text">Envoi d'une première version au client Orano. Intégration des retours transmis au format AUC (cotes supplémentaires, hauteurs manquantes, ajustements) pour affiner l'étude.</div>
+                </div>
+                
+            </div>
+            <div class="step-card">
+                <span class="step-num">05</span>
+                <div class="step-title">Note de calcul finale</div>
+                <div class="step-text">Production du rapport de calcul complet conforme au cahier des charges : niveaux d'éclairement moyens, uniformités, vues 3D et résultats chiffrés pour chaque zone étudiée.</div>
+            </div>
+
+            <!-- Image Navisworks -->
+            <div class="two-col-img">
+                <div class="img-placeholder img-md">
+                    <div class="img-placeholder-icon"></div>
+                    <img src="images/alternance_image/dialux/vue_navisworks.png" width="500" height="300" />
+                    <div class="img-placeholder-label">Modèle numérique Navisworks — prise de cotes</div>
+                    
+                </div>
+                
+                
+                <div class="img-placeholder img-md">
+                    <div class="img-placeholder-icon"></div>
+                    <img src="images/alternance_image/dialux/vue_2d_naviswork.png" width="500" height="400" />
+                    <div class="img-placeholder-label">Vue 2D DIALux evo — projet global THF1 + W1</div>
+                </div>
+                
+            </div>
+            
+        </div>
+
+        <!-- Avantages Navisworks -->
+        <div class="results-section">
+            <div class="results-title">Avantages de l'utilisation de Navisworks</div>
+            <div class="avantages-list">
+                <div class="avantage-item">Gain de temps considérable — pas de déplacement sur le site industriel</div>
+                <div class="avantage-item">Précision des cotes et hauteurs grâce au modèle numérique à l'échelle</div>
+                <div class="avantage-item">Vérification rapide d'une incohérence ou d'un doute géométrique</div>
+                <div class="avantage-item">Meilleure compréhension de l'environnement global des bâtiments</div>
+            </div>
+        </div>
+
+        <!-- Zones étudiées -->
+        <div class="results-section">
+            <div class="results-title">Zones d'éclairage étudiées</div>
+            <div class="zones-grid">
+
+                <div class="zone-card">
+                    <span class="zone-icon">🏗️</span>
+                    <div class="zone-name">Terrasse THF1</div>
+                    <div class="zone-detail">
+                        Luminaires en montage mural aux bornes du refroidisseur, positionnés le plus haut possible. 
+                        Objectif : éclairement moyen optimal sur la terrasse et couverture des escaliers adjacents.
+                    </div>
+                    <div class="zone-result">Éclairement conforme cahier des charges</div>
+                    <div class="img-placeholder img-sm" style="margin-top:1.2rem;">
+                        <div class="img-placeholder-icon"></div>
+                       <img src="images/alternance_image/dialux/terasse.png" alt="">
+                        <div class="img-placeholder-label">Terrasse — vue DIALux + isoplux</div>
+                    </div>
+                </div>
+
+                <div class="zone-card">
+                    <span class="zone-icon">🪜</span>
+                    <div class="zone-name">Escaliers THF1</div>
+                    <div class="zone-detail">
+                        Ajout d'un néon Philips incliné à ~45° pour compléter l'éclairage insuffisant des marches. 
+                        Plusieurs réglages d'orientation effectués pour une répartition homogène.
+                    </div>
+                    <div class="zone-result">Sécurité & visibilité améliorées</div>
+                    <div class="img-placeholder img-sm" style="margin-top:1.2rem;">
+                        <div class="img-placeholder-icon"></div>
+                        <img src="images/alternance_image/dialux/ESCALIER.png" alt="escaliers">
+                        <div class="img-placeholder-label">Escaliers — luminaire incliné 45°</div>
+                    </div>
+                </div>
+
+                <div class="zone-card">
+                    <span class="zone-icon">🏭</span>
+                    <div class="zone-name">Bâtiment W1 — Niveaux 0, 1 & 2</div>
+                    <div class="zone-detail">
+                        Implantation de luminaires sur les trois niveaux du bâtiment W1 pour assurer une continuité lumineuse et des conditions de travail conformes aux exigences industrielles.
+                    </div>
+                    <div class="zone-result">Niveaux conformes sur les 3 étages</div>
+                    <div class="img-placeholder img-sm" style="margin-top:1.2rem;">
+                        <div class="img-placeholder-icon"></div>
+                        
+                        <img src="images/alternance_image/dialux/Etages.png" alt="ETAGES">
+                        <div class="img-placeholder-label">W1 — résultats par niveau</div>
+                    </div>
+                </div>
+
+                <div class="zone-card">
+                    <span class="zone-icon">⚓</span>
+                    <div class="zone-name">Toiture THF1 — Portique & Potence</div>
+                    <div class="zone-detail">
+                        Luminaire positionné en hauteur dans l'angle du poteau, angle de rotation ajusté pour couvrir l'intégralité du portique et de la potence. 
+                        Vérification sur la vue 3D DIALux.
+                    </div>
+                    <div class="zone-result">Couverture totale portique + potence</div>
+                    <div class="img-placeholder img-sm" style="margin-top:1.2rem;">
+                        <div class="img-placeholder-icon"></div>
+                        <img src="images/alternance_image/dialux/toiture dialux.png" alt="Toiture">
+                        <div class="img-placeholder-label">Toiture THF1 — portique + potence</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         COMPÉTENCES MOBILISÉES
+    ══════════════════════════════════════════ -->
+    <div class="glow-divider"></div>
+    <section class="competences-mobilisees">
+        <div class="project-number">— Compétences mobilisées</div>
+        <h2 class="project-title" style="font-size:2rem; margin-bottom:0.5rem;">Ce que ces projets valident</h2>
+        <p style="color:var(--gray); margin-bottom:0; font-size:0.95rem;">Référentiel BUT GEII — compétences et apprentissages critiques associés</p>
+
+        <div class="cm-grid">
+            <div class="cm-card">
+                <div class="cm-letter" style="background:linear-gradient(135deg,#0066FF,#3385FF);">C</div>
+                <div class="cm-info">
+                    <div class="cm-name">Concevoir</div>
+                    <div class="cm-desc">Proposition et dimensionnement d'une installation d'éclairage conforme à un cahier des charges client</div>
+                </div>
+            </div>
+            <div class="cm-card">
+                <div class="cm-letter" style="background:linear-gradient(135deg,#00D9FF,#0066FF);">V</div>
+                <div class="cm-info">
+                    <div class="cm-name">Vérifier</div>
+                    <div class="cm-desc">Validation des niveaux d'éclairement via simulation et analyse des résultats de calcul photométrique</div>
+                </div>
+            </div>
+            <div class="cm-card">
+                <div class="cm-letter" style="background:linear-gradient(135deg,#FFB800,#FF6B00);">M</div>
+                <div class="cm-info">
+                    <div class="cm-name">Maintenir</div>
+                    <div class="cm-desc">Compréhension des contraintes d'exploitation et de maintenance des équipements d'éclairage industriel</div>
+                </div>
+            </div>
+            <div class="cm-card">
+                <div class="cm-letter" style="background:linear-gradient(135deg,#7C3AED,#EC4899);">I</div>
+                <div class="cm-info">
+                    <div class="cm-name">Intégrer</div>
+                    <div class="cm-desc">Intégration de la solution d'éclairage dans un procédé industriel complexe (site nucléaire Orano)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="scroll-to-top" id="scrollToTop"></div>
+
+    <!-- ── SCRIPTS ── -->
+    <script>
+        // Particles
+        const pc = document.getElementById('particles');
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*20}s;animation-duration:${15+Math.random()*10}s`;
+            pc.appendChild(p);
+        }
+
+        // Spotlight
+        document.addEventListener('mousemove', e => {
+            document.getElementById('spotlight').style.transform = `translate(${e.clientX-300}px,${e.clientY-300}px)`;
+        });
+
+        // Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+            document.getElementById('scrollToTop').classList.toggle('visible', window.scrollY > 400);
+        });
+
+        // Scroll to top
+        document.getElementById('scrollToTop').addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+        // Hamburger
+        const hb = document.getElementById('hamburger');
+        const nm = document.getElementById('navMenu');
+        hb.addEventListener('click', () => {
+            nm.classList.toggle('active');
+            const s = hb.querySelectorAll('span');
+            const open = nm.classList.contains('active');
+            s[0].style.transform = open ? 'rotate(45deg) translate(7px,7px)' : 'none';
+            s[1].style.opacity   = open ? '0' : '1';
+            s[2].style.transform = open ? 'rotate(-45deg) translate(8px,-8px)' : 'none';
+        });
+
+        // Dropdown mobile
+        document.querySelectorAll('.has-dropdown > .nav-link').forEach(link => {
+            link.addEventListener('click', e => {
+                if (window.innerWidth <= 1024) { e.preventDefault(); link.parentElement.classList.toggle('open'); }
+            });
+        });
+
+        // Fermer menu au clic lien mobile
+        document.querySelectorAll('.nav-menu a:not(.has-dropdown > .nav-link)').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    nm.classList.remove('active');
+                    const s = hb.querySelectorAll('span');
+                    s[0].style.transform = s[2].style.transform = 'none';
+                    s[1].style.opacity = '1';
+                }
+            });
+        });
+
+        // Fade-in on scroll
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    setTimeout(() => {
+                        e.target.style.opacity = '1';
+                        e.target.style.transform = 'translateY(0)';
+                    }, i * 80);
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.step-card, .zone-card, .cm-card, .avantage-item, .img-placeholder').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            obs.observe(el);
+        });
+
+        // Fade-in page
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => { document.body.style.transition = 'opacity 0.4s ease'; document.body.style.opacity = '1'; }, 80);
+        });
+    </script>
+</body>
+</html>
